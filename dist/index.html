@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduzeer</title>
+<meta name="claude:search" content="Eduzeer is a school learning-gap platform prototype in Uzbek. It opens with a sample unit test where a student scores 12 of 20 and shows what the 8 mistakes have in common, then offers working screens for checking handwritten or typed homework with similarity and AI-writing checks, a teacher's annual plan, a teacher dashboard, student progress, a parent report, a regional gap map and three AI assistants. White and deep navy design with notebook-blue and red-pen accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Hanken+Grotesk:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M11 8 L29 32" stroke="#3358D4"/><path d="M29 8 L11 32" stroke="#06B6D4"/></g><circle cx="20" cy="6" r="3.5" fill="#3358D4"/><circle cx="6" cy="20" r="3.5" fill="#2563EB"/><circle cx="34" cy="20" r="3.5" fill="#06B6D4"/><circle cx="20" cy="34" r="3.5" fill="#2563EB"/></svg><b>Edu<i>zeer</i></b></a>
+    <span class="sim" id="sim">Demo versiya</span>
+    <button class="btn ghost small" id="pwBtn" type="button" hidden>Parol</button>
+    <button class="btn ghost small" id="authBtn" type="button" hidden>Kirish</button>
+    <div class="psw" role="group" aria-label="Panel"><button data-panel="teacher" aria-pressed="false">Ustoz</button><button data-panel="student" aria-pressed="true">O'quvchi</button></div>
+  </div>
+  <nav class="wrap" aria-label="Bo'limlar">
+    <a href="#home" data-p="teacher student">Bosh sahifa</a><a href="#work" data-p="teacher student">Amaliy ish</a><a href="#plan" data-p="teacher">Yillik reja</a><a href="#teacher" data-p="teacher">Sinf paneli</a><a href="#student" data-p="student">Mening natijalarim</a><a href="#bsb" data-p="teacher student">Alining BSB'si</a><a href="#check" data-p="teacher">Uy vazifasi</a><a href="#parent" data-p="student">Ota-onamga hisobot</a><a href="#map" data-p="teacher">Xarita</a><a href="#agents" data-p="teacher student">Yordamchi</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section id="v-home" class="view on">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Ali 12 ta savolni topdi. Bizni qolgan 8 tasi qiziqtiradi</h1>
+      <p>O'quvchi daftarda yoki telefonda ishlaydi. Eduzeer ishni tekshiradi, xato qayerdan boshlanganini topadi va buni o'quvchiga, ustozga va ota-onaga tushunarli qilib ko'rsatadi. Hammasi ustozning o'z yillik rejasi asosida.</p>
+      <div class="cta"><a class="btn pink" href="#bsb">Alining BSB'sini ko'rish</a><a class="btn ghost" href="#work">Daftarni tekshirib ko'rish</a></div>
+    </div>
+    <div class="sheets" aria-hidden="true">
+      <div class="paper p1"><h4>1-varaq: BSB, 7-sinf matematika</h4><div id="heroQs"></div></div>
+      <div class="paper p2"><h4>2-varaq: Alining javoblari, 7B</h4><div id="heroAns"></div><span class="ring">12/20</span></div>
+    </div>
+  </div></div>
+
+  <section class="band"><div class="wrap">
+    <h2>Bo'shliqlar odatda juda kech bilinadi</h2>
+    <div class="grid3">
+      <div class="card tint stat"><b>35</b>o'quvchigacha bitta sinfda, maktablarning qariyb 73 foizi ikki-uch smenada ishlaydi. Ustoz har bir daftardagi xatoning sababini qidirishga ulgurmaydi.</div>
+      <div class="card tint stat"><b>48 / 91</b>PISA 2025 da O'zbekiston tabiiy fanlar bo'yicha 48-o'rinda (438 ball). O'sish bor, lekin hali o'rtachadan pastmiz.</div>
+      <div class="card tint stat"><b>37%</b>o'quvchi yozma ishini AI yordamida tayyorlaydi. Ustozga buni ko'ra oladigan vosita kerak.</div>
+    </div>
+    <p class="src">Manbalar: OECD PISA 2025 (gov.uz, daryo.uz), The Diplomat (2024), Research Square (2026).</p>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2>Qanday ishlaydi</h2>
+    <p class="lead">Ustoz yillik ish rejasini bir marta kiritadi. Shundan keyin Eduzeer faqat o'tilgan mavzular bilan ishlaydi. 7-sinf o'quvchisidan 8-sinf mavzusini hech kim so'ramaydi.</p>
+    <div class="flow">
+      <div class="side">
+        <div class="card step"><span class="num" style="--c:var(--purple)">0</span><div><b>O'qituvchi</b><br><span class="muted">Yillik ish rejasini kiritadi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--blue)">1</span><div><b>O'quvchi</b><br><span class="muted">Vazifani qo'lda (rasm) yoki elektron yuboradi</span></div></div>
+      </div>
+      <div class="hub"><b style="font-size:22px">Eduzeer</b><div class="small" style="color:#8fd3ff">ustozning rejasi bo'yicha</div>
+        <div class="chips"><span style="--c:var(--blue)">Xatolarni tekshirish</span><span style="--c:var(--purple)">Plagiat va o'xshashlik</span><span style="--c:var(--purple)">AI yozganmi?</span><span style="--c:var(--pink)">Xato ildizi</span><span style="--c:var(--green)">O'sish tarixi</span><span style="--c:var(--cyan)">Yordamchi ustoz</span></div></div>
+      <div class="side">
+        <div class="card step"><span class="num" style="--c:var(--purple)">2</span><div><b>O'qituvchi</b><br><span class="muted">Natijani ko'rib chiqadi va tasdiqlaydi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--green)">3</span><div><b>O'quvchi va ota-ona</b><br><span class="muted">Xatosini, izohni va o'sishini ko'radi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--pink)">4</span><div><b>Maktab va vazirlik</b><br><span class="muted">Qaysi hududda qaysi mavzu og'irligini ko'radi</span></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>O'zingiz sinab ko'ring</h2>
+    <div class="grid4" id="featGrid"></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Bu nega muhim</h2>
+    <div class="grid4">
+      <div class="card stat"><b>52,9%</b>ustozlar qishloqda ishlaydi, tajribalilari esa ko'proq shaharda. Qishloqdagi ustoz ham xuddi shunday tahlilni oladi.</div>
+      <div class="card stat"><b>26,2%</b>daromadini xususiy maktabdagi oilalar ta'limga sarflaydi. Davlat maktabi ustozlari uchun Eduzeer bepul.</div>
+      <div class="card stat p"><b>2027/28</b>4 va 7-sinfda diagnostika, 9-sinfda ADI, 11-sinfda YDI sinovi boshlanadi. Bo'shliqni imtihongacha, iloji boricha 5-sinfdayoq topish kerak.</div>
+      <div class="card stat p"><b>6,87 mln</b>o'quvchi, 577,7 ming ustoz, 11 118 maktab. Bitta mavzudagi bo'shliq minglab sinfda takrorlanadi.</div>
+    </div>
+    <p class="src">Manbalar: Research Square (2026), CEEOL tadqiqoti, president.uz va daryo.uz (2026-yil dekabr), stat.uz (2025/2026).</p>
+  </div></section>
+  <details class="biz"><summary><div class="wrap"><div><h2>Biznes tomoni</h2><p class="muted" style="margin:6px 0 0">Raqobatchilar, narxlar va keyingi qadamlarimiz</p></div><span class="plus" aria-hidden="true">+</span></div></summary>
+  <section class="band"><div class="wrap">
+    <h2>Daftarni hali hech kim tekshirmayapti</h2>
+    <div class="scroll"><table class="cmp"><thead><tr><th>Raqobatchi</th><th>Nima qiladi</th><th>Eduzeer farqi</th></tr></thead><tbody>
+      <tr><td><b>ChatGPT Edu</b></td><td>Universal AI yordamchi; O'zbekiston bilan hamkorlik</td><td>Umumiy chatbot: milliy dastur, daftar va sinf ma'lumotlari bilan ishlamaydi</td></tr>
+      <tr><td><b>Efekta (Addi)</b></td><td>AI orqali ingliz tili; OTM va kasb-hunar ta'limi</td><td>Asosan ingliz tili; biz maktab fanlari, o'zbek tilida</td></tr>
+      <tr><td><b>Eduten</b></td><td>AI matematika; UNICEF bilan pilot</td><td>Raqamli mashqlar; biz qo'lyozma va sinflararo bo'shliq</td></tr>
+      <tr><td><b>Makon AI</b></td><td>Imtihonga tayyorlov, shaxsiy reja</td><td>O'quvchiga yo'naltirilgan; biz o'qituvchi, ota-ona va maktab ham</td></tr>
+      <tr><td><b>eMaktab</b></td><td>Elektron jurnal</td><td>Raqib emas, integratsiya hamkori</td></tr>
+    </tbody></table></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Bir o'quvchi uchun darslikdan arzon</h2>
+    <div class="tiers">
+      <div class="tier" style="--c:var(--green)"><h3>Boshlang'ich</h3><div class="pr">129 000 so'm</div><p class="muted small">oyiga · 30 o'quvchigacha</p><div class="per">≈ 4 300</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--blue)"><h3>Standart</h3><div class="pr">169 000 so'm</div><p class="muted small">oyiga · 40 o'quvchigacha</p><div class="per">≈ 4 225</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--purple)"><h3>Professional</h3><div class="pr">229 000 so'm</div><p class="muted small">oyiga · 60 o'quvchigacha</p><div class="per">≈ 3 820</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--navy)"><h3>Davlat maktabi</h3><div class="pr">Bepul</div><p class="muted small">o'qituvchilar uchun · grantlar hisobidan</p><div class="per" style="color:var(--green)">0</div><p class="muted small">ijtimoiy model</p></div>
+    </div>
+    <p class="lead"><b>Bozor:</b> 551 xususiy maktab, 157 471 o'quvchi (+40% yiliga) ≈ yiliga 6 mlrd so'm. <b>Start:</b> Sirdaryo, 17 xususiy maktab, 4 249 o'quvchi.</p>
+    <p class="src">Manba: stat.uz, siat.stat.uz (2025/2026). Dollar ekvivalenti ≈ $3–4 / o'quvchi / yil.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Imtihonlar boshlanguncha tayyor bo'lamiz</h2>
+    <div class="road">
+      <div class="card" style="--c:var(--green)"><b>Hozir</b>Demo tayyor: test, ustoz va o'quvchi paneli, xarita</div>
+      <div class="card" style="--c:var(--purple)"><b>Yan–fev 2027</b>Daftar va elektron vazifani tekshirish, Telegram bot</div>
+      <div class="card" style="--c:var(--purple)"><b>Mar–apr 2027</b>Gulistondagi 3 maktabda sinov, natijani o'lchaymiz</div>
+      <div class="card" style="--c:var(--blue)"><b>6 oy</b>500 o'qituvchi, 3 000 o'quvchi, Sirdaryo</div>
+      <div class="card" style="--c:var(--blue)"><b>1 yil</b>1 500 o'qituvchi, 10 000+ o'quvchi, 5 viloyat</div>
+      <div class="card" style="--c:var(--blue)"><b>1,5–2 yil</b>Butun O'zbekiston: 50 000+ o'quvchi</div>
+    </div>
+    <div class="card tint" style="margin-top:16px"><b style="color:var(--purple)">Bizga nima kerak:</b> Guliston va Sirdaryoda sinov uchun 3 ta maktab, ta'lim va biznes bo'yicha maslahatchi, server xarajatlari uchun grant, eMaktab jamoasi bilan tanishuv.</div>
+  </div></section>
+  </details>
+</section>
+
+<!-- ================= BSB ================= -->
+<section id="v-bsb" class="view">
+  <div class="wrap pagehead"><div class="kicker">BSB, 7-sinf matematika, 2-chorak</div><h1>Hamma ikki varoqdan olsin, bugun BSB yozamiz</h1>
+    <p class="lead">Ali 20 savoldan 12 tasini topdi. Odatda baho qo'yamiz-u, shu bilan tugaydi. Eduzeer esa qolgan 8 ta xatoga qaraydi. Xohlasangiz, o'zingiz ham yechib ko'ring.</p>
+    <div class="mode" role="group" aria-label="Rejim"><button id="modeAli" aria-pressed="true">Alining varaqasi</button><button id="modeMe" aria-pressed="false">O'zim yechaman</button></div>
+  </div>
+  <div class="wrap two">
+    <div class="sheet"><h3>1-varaq: 20 ta savol, hammasi o'tilgan mavzulardan</h3><ol class="qlist" id="qlist"></ol></div>
+    <div class="sheet"><h3 id="ansTitle">2-varaq: Alining javoblari, 7B</h3><div class="ansgrid" id="ansgrid"></div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:16px"><span class="ring" id="score">12/20</span><button class="btn" id="analyze">8 ta xatoni tahlil qilish</button></div></div>
+  </div>
+  <div class="wrap reveal" id="analysis" style="padding-block:34px">
+    <div class="two">
+      <div><h2 id="anTitle">12 emas, 8 muhim</h2><div style="display:grid;gap:10px;margin-top:16px" id="groups"></div><p style="font-weight:700;color:var(--pink);font-size:18px" id="anLine"></p></div>
+      <div><h3 class="muted" style="margin-top:8px">Xato qayerdan boshlangan</h3><div class="chain" style="margin-top:14px" id="chain"></div>
+        <div class="card" style="background:var(--greenbg);border:0;margin-top:14px"><b style="color:#0E8A62">Keyin nima qilamiz</b><div id="actions" style="margin-top:6px"></div></div></div>
+    </div>
+    <div class="card tint" style="margin-top:28px"><h2>Ali yolg'iz emas</h2><p class="muted">"Kasrlarni qo'shish" ko'nikmasi yetishmaydigan 7-sinf o'quvchilari ulushi</p><div id="zoom"></div>
+      <p class="src">Bu foizlar demo uchun o'ylab topilgan. Haqiqiy BSB natijalari ochiq e'lon qilinmaydi.</p></div>
+  </div>
+</section>
+
+<!-- ================= WORK (Amaliy ish) ================= -->
+<section id="v-work" class="view">
+  <div class="wrap pagehead"><div class="kicker" id="wKicker"></div><h1 id="wTitle"></h1><p class="lead" id="wLead"></p></div>
+
+  <!-- student layout -->
+  <div class="wrap" id="wStudent">
+    <div class="two">
+      <div class="card"><h3>Topshiriq: <span id="wsTaskTitle"></span></h3><div class="tasks6" id="wsTasks" style="margin-top:12px"></div>
+        <p class="muted small" style="margin-top:10px">Hamma misollar ustozning rejasida o'tilgan mavzulardan.</p></div>
+      <div class="card"><h3>Ishimni yuborish</h3>
+        <div class="drop camwrap" style="margin-top:12px"><input type="file" id="wsPhoto" accept="image/*" capture="environment"><label class="btn up" for="wsPhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Daftarni rasmga olish</label><span class="muted small">Telefonda kamera ochiladi, kompyuterda rasm tanlaysiz</span><img id="wsPreview" alt="Yuborilgan ish rasmi" hidden></div>
+        <div class="toolbar" style="margin-top:12px"><button class="btn" id="wsCheck" disabled>Tekshirish</button><button class="btn ghost" id="wsSample">Namuna: Alining ishi</button></div>
+        <details class="typedbox" style="margin-top:14px"><summary><b>Yoki javoblarni yozing</b> <span class="muted small">(internet va AI kerak emas)</span></summary>
+          <div id="wsTyped" class="typedgrid"></div><button class="btn" id="wsTypedCheck" type="button" style="margin-top:10px">Javoblarni tekshirish</button></details>
+        <p class="note" id="wsNote" style="margin-top:12px">Rasm aniq chiqsin: daftar to'liq ko'rinsin, soya tushmasin. "Namuna" tugmasi Alining ishini ko'rsatadi.</p></div>
+    </div>
+    <div class="card" style="margin-top:20px" id="wsResult"><h2>Natija</h2><p class="muted">Ishingizni yuborsangiz, har bir misol bo'yicha izoh shu yerda chiqadi.</p></div>
+  </div>
+
+  <!-- teacher layout -->
+  <div class="wrap" id="wTeacher" hidden>
+    <div class="card" id="wtCapture" style="margin-bottom:20px"><h3>O'quvchi ishini rasmga olish</h3>
+      <div class="two" style="margin-top:12px">
+        <div><label for="wtStudent" class="small muted">O'quvchi</label><br><select id="wtStudent" style="width:100%"></select>
+          <div class="drop camwrap" style="margin-top:10px"><input type="file" id="wtPhoto" accept="image/*" capture="environment"><label class="btn up" for="wtPhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Daftarni rasmga olish</label><span class="muted small">Telefonda kamera ochiladi, kompyuterda rasm tanlaysiz</span><img id="wtPreview" alt="O'quvchi ishi" hidden></div>
+          <div class="toolbar" style="margin-top:10px"><button class="btn" id="wtAI" hidden disabled>Tekshirish</button></div>
+          <p class="note" id="wtNote" style="margin-top:10px">Rasmni yuklang. Avtomatik tekshiruv ishlamasa, o'ngda har bir misolni ✓ yoki ✗ qilib belgilang. Izoh va maslahatni Eduzeer o'zi yozadi.</p></div>
+        <div><b>Tez belgilash</b><div id="wtMarks" style="display:grid;gap:8px;margin-top:8px"></div>
+          <button class="btn" id="wtSave" style="margin-top:12px">Saqlash va o'quvchiga yuborish</button></div>
+      </div></div>
+    <div class="two">
+      <div class="card"><h3>Topshiriq: <span id="wtTaskTitle"></span></h3><div class="tasks6" id="wtTasks" style="margin-top:12px"></div>
+        <p class="muted small" style="margin-top:10px">Rejadagi joriy hafta: <b id="wtWeek"></b>. Izohlarda faqat o'tilgan mavzular ishlatiladi. <a href="#plan">Yillik rejani o'zgartirish</a></p></div>
+      <div class="card"><div class="toolbar" style="justify-content:space-between"><h3>Kelgan ishlar</h3><div class="toolbar"><button class="btn ghost small" id="wtExport" type="button">eMaktab uchun yuklab olish (Excel)</button><button class="btn ghost small" id="wtTgSend" type="button" hidden>Ota-onalarga hisobot (Telegram)</button><button class="btn ghost small" id="wtTgSetup" type="button" hidden>Telegram botni ulash</button></div></div><div class="inbox" id="wtInbox" style="margin-top:12px"></div>
+        <div class="card tint" style="margin-top:14px"><b style="color:var(--purple)">Sinf bo'yicha eng ko'p xato</b><div id="wtSummary" style="margin-top:6px"></div></div></div>
+    </div>
+    <div class="card" style="margin-top:20px" id="wtDetail"></div>
+  </div>
+</section>
+
+<!-- ================= CHECK ================= -->
+<section id="v-check" class="view">
+  <div class="wrap pagehead"><div class="kicker">Vazifa tekshiruvi</div><h1>Daftarda yoki telefonda: farqi yo'q</h1>
+    <p class="lead">Daftar rasmini yuklang yoki matnni qo'ying. Eduzeer javoblarni o'qiydi, xatolarni guruhlaydi, sinfdoshlarnikidan ko'chirilmaganini va AI yozmaganini tekshiradi. Oxirgi so'z baribir ustozda.</p>
+    <div class="mode" role="group" aria-label="Turi"><button id="ckPhoto" aria-pressed="true">Rasm (qo'lyozma)</button><button id="ckText" aria-pressed="false">Elektron matn</button></div></div>
+  <div class="wrap two" id="ckPhotoPane">
+    <div class="card"><h3>BSB javoblar varaqasining rasmi</h3>
+      <div class="drop" id="drop" style="margin-top:12px"><input type="file" id="photo" accept="image/*"><label class="btn up" for="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Javoblar varaqasini yuklash</label><span class="muted small">JPG yoki PNG rasm</span><img id="preview" alt="" hidden></div>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="readPhoto" disabled>Tekshirish</button><button class="btn ghost" id="sampleAli">Namuna: Alining varaqasi</button></div>
+      <p class="note" id="photoNote" style="margin-top:12px">"Namuna" tugmasi Alining varaqasini ko'rsatadi.</p></div>
+    <div class="card res" id="photoRes"><h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p></div>
+  </div>
+  <div class="wrap two" id="ckTextPane" hidden>
+    <div class="card"><h3>Ona tili · insho: "Mening sevimli faslim"</h3>
+      <label class="small muted" for="essay">O'quvchi matni</label><textarea id="essay" placeholder="Insho matnini shu yerga kiriting…"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="checkText">Tekshirish</button><button class="btn ghost" id="sampleEssay">Namuna matn</button></div>
+      <p class="note" style="margin-top:12px">Matn sinfdagi yana 6 ta insho bilan solishtiriladi. "AI yozganmi" degan baho taxminiy, shuning uchun qarorni ustoz qiladi.</p></div>
+    <div class="card res" id="textRes"><h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p></div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="v-plan" class="view">
+  <div class="wrap pagehead"><div class="kicker">Yillik ish reja, 7-sinf algebra</div><h1>Eduzeer ustozning rejasiga qarab ishlaydi</h1>
+    <p class="lead">Qaysi haftada ekaningizni belgilang. Vazifalar faqat o'tilgan mavzulardan tuziladi, hali o'tilmaganlari tegilmaydi.</p></div>
+  <div class="wrap two">
+    <div class="card"><label for="week"><b>Joriy hafta: <span id="weekLbl"></span></b></label><input type="range" id="week" min="1" max="16" value="12"><div class="weeks" id="weeks"></div></div>
+    <div class="card"><h3>Shu hafta uchun uy vazifasi</h3><p class="muted small" id="planInfo"></p>
+      <button class="btn" id="genTasks">5 ta topshiriq tuzish</button><div id="tasks" style="display:grid;gap:10px;margin-top:14px"></div></div>
+  </div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section id="v-teacher" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ustoz paneli, 7B sinf, Gulistondagi 14-maktab</div><h1 id="tTitle"></h1></div>
+  <div class="wrap"><div class="card" style="background:var(--purplebg);border:0"><b style="color:var(--purple)">Ertangi darsni shundan boshlang</b><p id="warmup" style="margin:6px 0 0"></p></div>
+    <div class="card" style="margin-top:16px"><h2>Kim bilan nima ustida ishlash kerak</h2><div class="groups" id="tGroups"></div></div>
+    <div class="two" style="margin-top:16px"><div class="card"><h2>O'zlashtirish</h2><div class="scroll"><table class="heat" id="heat"></table></div></div><div class="card"><h2>Qaysi mavzu ko'pchilikka qiyin</h2><div class="bars" id="classBars"></div></div></div>
+  </div>
+</section>
+
+<!-- ================= STUDENT ================= -->
+<section id="v-student" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ali, 7B sinf</div><h1>Mening xatolarim va o'sishim</h1></div>
+  <div class="wrap two">
+    <div class="card"><h2>Kasrlar bo'yicha o'sish</h2><p class="muted small">Har haftalik natija, foizda. Eduzeer 3-haftadan boshlab ishlatilgan (demo ma'lumot).</p><svg id="prog" viewBox="0 0 560 240" role="img" aria-label="O'sish grafigi"></svg></div>
+    <div class="card"><h2>BSB'dagi xatolarim</h2><div class="mist" id="mist" style="margin-top:10px"></div><a class="btn" href="#agents" id="toTutor" style="margin-top:12px">Yordamchi bilan tushunib olish</a></div>
+  </div>
+  <div class="wrap" style="margin-top:20px"><div class="card quiz"><h2>Qayerda qolib ketganimni topish</h2><p class="muted">7-sinf tenglamasidan boshlaymiz. Xato bo'lsa, bir qadam orqaga, oldingi mavzuga qaytamiz.</p><div id="quiz"></div><svg id="skillmap" role="img" aria-label="Ko'nikmalar xaritasi"></svg></div></div>
+</section>
+
+<!-- ================= PARENT ================= -->
+<section id="v-parent" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ota-ona uchun</div><h1>Haftalik Telegram hisobot</h1><p class="lead">Faqat baho emas: farzandingiz nimada qiynalayotgani va uyda 10 daqiqada qanday yordam bera olishingiz.</p></div>
+  <div class="wrap two" style="align-items:start">
+    <div class="phone" aria-label="Telegram hisobot namunasi"><div class="screen"><div class="tg-h">Eduzeer · Ali (7B)</div><div class="tg-b" id="tg"></div></div></div>
+    <div class="card"><h3>Hisobotda nima bor</h3><ul style="margin:10px 0 0;padding-left:20px;display:grid;gap:8px"><li>Hafta qanday o'tgani: davomat, o'sish, eng qiyin mavzu</li><li>Uyda birga qilsa bo'ladigan 10 daqiqalik bitta mashq</li><li>Matematikadan uzoq ota-onaga ham tushunarli tushuntirish</li><li>Keyinchalik: o'zbekcha ovozli xabar</li></ul><div class="card tint" id="tgConnect" style="margin-top:14px"><b>Ota-onani Telegram'ga ulash</b>
+        <p class="small muted" id="tgInfo" style="margin:6px 0 10px">Hisobotni haqiqiy Telegram bot orqali olish uchun o'quvchi sifatida tizimga kiring.</p>
+        <div class="toolbar"><button class="btn" id="tgLinkBtn" type="button" hidden>Ulash havolasini olish</button><a class="btn ghost" id="tgOpen" hidden target="_blank" rel="noopener">Telegram'da ochish</a></div></div></div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="v-map" class="view">
+  <div class="wrap pagehead"><div class="kicker">Maktab va vazirlik uchun</div><h1>Bo'shliqlar xaritasi</h1><p class="lead">Rasmiy statistikadagi maktab, o'quvchi va o'qituvchi soni bilan o'zlashtirish bo'shlig'ini bir joyda ko'ring. Hududni bosing yoki rangni "Ochiq ma'lumot" bo'yicha almashtiring.</p></div>
+  <div class="wrap two">
+    <div class="card"><label for="colorBy" class="muted">Xarita rangi: </label><select id="colorBy"></select><svg id="tiles" role="img" aria-label="Hududlar"></svg><p class="muted small">Xarita sxematik. Maktab, o'quvchi va o'qituvchi soni haqiqiy ochiq ma'lumot (stat.uz, 2025/2026). Bo'shliq foizlari demo: 60 balldan past olgan o'quvchilar ulushi.</p></div>
+    <div class="card" id="regionPanel"></div>
+  </div>
+</section>
+
+<!-- ================= AGENTS ================= -->
+<section id="v-agents" class="view">
+  <div class="wrap pagehead"><div class="kicker">Yordamchi</div><h1>O'quvchiga, ustozga va vazirlikka bittadan yordamchi</h1></div>
+  <div class="wrap"><div class="roles" id="roles"></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="roleName"></h2><button class="btn ghost small" id="newChat">Yangi suhbat</button></div>
+      <div class="log" id="log" aria-live="polite"></div><div class="chips" id="chips"></div>
+      <form class="ask" id="askForm"><input id="askInput" autocomplete="off" placeholder="Savolingizni yozing" aria-label="Xabar"><button class="btn">Yuborish</button></form></div>
+  </div>
+</section>
+</main>
+
+<dialog id="loginDlg" aria-labelledby="loginTitle">
+  <form id="loginForm" class="login">
+    <h2 id="loginTitle">Tizimga kirish</h2>
+    <label for="loginUser">Login</label><input id="loginUser" autocomplete="username" required>
+    <label for="loginPass">Parol</label><input id="loginPass" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <div class="toolbar"><button class="btn" id="loginGo">Kirish</button><button class="btn ghost" type="button" id="loginCancel">Bekor qilish</button></div>
+    <div class="demo" id="demoBox" hidden><span class="muted small">Demo hisoblar (7B sinf):</span>
+      <button type="button" class="btn ghost small" data-demo="ustoz:ustoz2027">Ustoz: ustoz / ustoz2027</button>
+      <button type="button" class="btn ghost small" data-demo="ali:ali2027">O'quvchi: ali / ali2027</button></div>
+  </form>
+</dialog>
+
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form id="pwForm" class="login">
+    <h2 id="pwTitle">Parolni o'zgartirish</h2>
+    <label for="pwOld">Eski parol</label><input id="pwOld" type="password" autocomplete="current-password" required>
+    <label for="pwNew">Yangi parol (kamida 8 ta belgi)</label><input id="pwNew" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="pwNew2">Yangi parolni takrorlang</label><input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required>
+    <p class="err" id="pwErr" role="alert"></p>
+    <div class="toolbar"><button class="btn">Saqlash</button><button class="btn ghost" type="button" id="pwCancel">Bekor qilish</button></div>
+  </form>
+</dialog>
+
+<footer class="wrap muted small" style="padding-block:30px;border-top:1px solid var(--line);margin-top:40px">Eduzeer hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

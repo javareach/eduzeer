@@ -1,0 +1,8 @@
+# Netlify: publish the built site from dist/ and deploy the server functions.
+# Build locally first:  python build_site.py   then:  netlify deploy --prod
+[build]
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

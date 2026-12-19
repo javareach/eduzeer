@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduzeer</title>
+<meta name="claude:search" content="Eduzeer is a school learning-gap platform prototype in Uzbek. It opens with a sample unit test where a student scores 12 of 20 and shows what the 8 mistakes have in common, then offers working screens for checking handwritten or typed homework with similarity and AI-writing checks, a teacher's annual plan, a teacher dashboard, student progress, a parent report, a regional gap map and three AI assistants. White and deep navy design with notebook-blue and red-pen accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Hanken+Grotesk:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Eduzeer styles. Colors: notebook blue (--purple) and red pen (--pink). */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#141A33;--soft:#4A5578;--panel:#F4F5FB;--line:#E1E3EF;--navy:#141A33;--purple:#3358D4;--cyan:#06B6D4;--pink:#D1342A;--green:#10B981;--amber:#F59E0B;--blue:#2563EB;--pinkbg:#FDE8E5;--greenbg:#DDF7EC;--purplebg:#E8EEFC}
+:root{--ld0:#FFF7F9;--ld1:#F3FCF8;--ld2:#fff;--ld3:#FEF3C7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1326;--ink:#eef0fa;--soft:#a9b0cf;--panel:#182040;--line:#2a3358;--pinkbg:#3a1f1b;--greenbg:#123a2e;--purplebg:#1d2a55;--ld0:#2a1822;--ld1:#11291f;--ld2:#0e1326;--ld3:#3a2f12}}
+:root[data-theme=dark]{--bg:#0e1326;--ink:#eef0fa;--soft:#a9b0cf;--panel:#182040;--line:#2a3358;--pinkbg:#3a1f1b;--greenbg:#123a2e;--purplebg:#1d2a55;--ld0:#2a1822;--ld1:#11291f;--ld2:#0e1326;--ld3:#3a2f12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:700}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+[hidden]{display:none!important}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.muted{color:var(--soft)}.small{font-size:13px}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}.brand b{font-size:22px;letter-spacing:-.4px}.brand b i{font-style:normal;color:var(--purple)}
+nav{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:inset 0 -3px 0 var(--purple)}
+.psw{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}.psw button{border:0;background:none;padding:8px 14px;min-height:42px;font-weight:700;color:var(--soft)}.psw button[aria-pressed=true]{background:var(--purple);color:#fff}
+@media(max-width:560px){.top .sim{display:none}}
+.sim{display:inline-block;font-size:13px;background:var(--purplebg);color:var(--purple);border-radius:6px;padding:2px 8px;font-weight:600}
+
+.view{display:none}.view.on{display:block}
+.hero{background:var(--navy);color:#fff}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding-block:56px;align-items:center}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}}
+.hero p{font-size:19px;color:#c9cde8;max-width:34em}.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--purple);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.pink{background:var(--pink)}.btn.small{min-height:40px;padding:8px 14px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.sheets{position:relative;height:340px}
+.paper{position:absolute;background:#fff;color:#141A33;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:18px 20px;width:56%;font-size:14px}
+.paper h4{margin:0 0 8px;font-size:13px;color:#3358D4}.paper.p1{left:0;top:10px;transform:rotate(-3deg)}.paper.p2{right:0;top:40px;transform:rotate(2.5deg)}
+.paper,.sheet{background-image:linear-gradient(#e3e9f6 1px,transparent 1px),linear-gradient(90deg,#e3e9f6 1px,transparent 1px);background-size:22px 22px}
+.paper .ln{margin:3px 0}.paper .ok{color:#0E8A62}.paper .bad{color:#D1342A;font-weight:700}
+.ring{display:inline-flex;align-items:center;justify-content:center;width:86px;height:86px;border:3px solid #D1342A;border-radius:50%;color:#D1342A;font-weight:800;font-size:24px;background:#fff}
+.paper .ring{position:absolute;right:14px;top:56px}
+section.band{padding-block:56px}section.band.alt{background:var(--panel)}
+.kicker{color:var(--purple);font-weight:700;font-size:15px;margin-bottom:8px}
+.lead{font-size:18px;color:var(--soft);max-width:44em;margin:12px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}.alt .card{background:var(--bg)}
+.card.tint{background:var(--panel);border-color:transparent}
+.stat b{display:block;font-size:40px;font-weight:800;color:var(--pink);line-height:1.05}.stat.p b{color:var(--purple)}
+.feat{display:grid;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s}.feat:hover{transform:translateY(-2px);border-color:var(--purple)}
+.ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.src{font-size:13px;color:var(--soft);margin-top:18px;font-style:italic}
+
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:28px}
+  @media(max-width:880px){.flow{grid-template-columns:minmax(0,1fr)}}
+  .hub{background:var(--navy);color:#fff;border-radius:20px;padding:22px}.hub .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .hub .chips span{border:1.5px solid var(--c);background:#232B4D;border-radius:10px;padding:9px;text-align:center;font-weight:700;font-size:14px}
+  .side{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c,var(--purple));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+table.cmp{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}table.cmp th,table.cmp td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp th{background:var(--navy);color:#fff;font-size:14px}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
+  .tier{border-radius:16px;overflow:hidden;border:1px solid var(--line);text-align:center}.tier h3{background:var(--c);color:#fff;padding:12px;font-size:17px}.tier .pr{font-size:26px;font-weight:800;margin-top:14px}.tier .per{font-size:30px;font-weight:800;color:var(--c);margin-top:10px}
+  .tier p{margin:4px 0 16px}
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}.road .card b{color:var(--c);font-size:19px;display:block}
+
+details.biz>summary{list-style:none;cursor:pointer}details.biz>summary::-webkit-details-marker{display:none}details.biz>summary .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px}details.biz>summary .plus{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s}details.biz[open]>summary .plus{transform:rotate(45deg)}
+
+.pagehead{padding-block:34px 18px}.pagehead p{max-width:46em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:#fff;color:#141A33;border:1px solid #D9DCEC;border-radius:8px;padding:20px;box-shadow:0 8px 24px rgba(20,26,51,.08)}
+.sheet h3{color:#3358D4;font-size:15px;margin-bottom:10px}.qlist{columns:2;column-gap:20px;margin:0;padding-left:26px;font-size:14px}.qlist li{break-inside:avoid;margin-bottom:8px}
+.qlist .opt{display:inline-block;margin-right:10px;color:#4A5578}
+@media(max-width:600px){.qlist{columns:1}}
+.ansgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:6px 18px}
+.ans{display:flex;align-items:center;gap:6px;border:1px solid #E1E3EF;border-radius:8px;padding:5px 8px;font-size:14px}.ans.x{background:#FDF1F4;border-color:#f6c5d2}
+.ans .n{width:22px;font-weight:700}.ans i{font-style:normal;width:22px;height:22px;border:1px solid #9aa;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#141A33}
+.ans i.on{background:#141A33;color:#fff;border-color:#141A33}.ans .m{margin-left:auto;font-weight:800}.ans.v .m{color:#0E8A62}.ans.x .m{color:#D1342A}
+.ans button{width:22px;height:22px;border-radius:50%;border:1px solid #9aa;background:#fff;color:#141A33;font-size:12px;padding:0}.ans button.on{background:#3358D4;color:#fff;border-color:#3358D4}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.mode button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:42px;font-weight:600}.mode button[aria-pressed=true]{border-color:var(--purple);background:var(--purplebg);color:var(--purple)}
+.grp{display:flex;gap:16px;align-items:center;border-radius:14px;padding:14px 18px;background:var(--c)}.grp b.n{font-size:40px;font-weight:800;color:var(--k);line-height:1;width:44px}
+.chain{display:grid;gap:10px}.ch{border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pinkbg)}.ch.root{background:var(--pink);color:#fff}.ch.ok{background:var(--greenbg)}
+.ch small{display:block;opacity:.8}.ch b{font-size:18px}
+.hbar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin:10px 0}.hbar .t{height:18px;background:var(--panel);border-radius:9px;overflow:hidden}.hbar .t i{display:block;height:100%;background:var(--c);border-radius:9px}.hbar b{color:var(--c);font-size:18px}
+.reveal{display:none}.reveal.on{display:block}
+
+.tasks6{display:grid;gap:8px}.t6{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 12px;border-radius:10px;background:var(--panel)}
+.t6 .tp{font-size:12px;font-weight:700;color:var(--purple);white-space:nowrap}
+.fb{display:grid;gap:10px}.fbc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}.fbc.bad{border-color:#f3b8c7;background:var(--ld0)}.fbc.good{background:var(--ld1)}
+.fbc .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fbc .mk{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none}
+.wrongline{font-family:"Caveat",cursive;font-size:22px;background:var(--ld2);border:1.5px dashed var(--pink);border-radius:8px;padding:4px 10px;text-decoration:underline wavy var(--pink);text-underline-offset:5px}
+.hint{background:var(--purplebg);border-radius:10px;padding:10px 12px}.hint b{color:var(--purple)}
+.sol{background:var(--greenbg);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.inbox{display:grid;gap:8px}.sub{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;width:100%}
+.sub[aria-pressed=true]{border-color:var(--purple);background:var(--purplebg)}.sub .sc{font-weight:800;font-size:18px}
+.st{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--c);color:#fff;white-space:nowrap}
+.camwrap img{max-width:100%;max-height:340px;border-radius:12px;display:block;margin:0 auto;border:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.switch input{width:22px;height:22px;accent-color:var(--purple)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mrow{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel)}.mrow select{grid-column:2/4;width:100%}
+.seg{display:flex;gap:4px}.seg button{width:44px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:800}.seg button.on[data-v=ok]{background:var(--green);border-color:var(--green);color:#fff}.seg button.on[data-v=bad]{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;display:grid;gap:10px;justify-items:center}
+.drop img{max-width:100%;max-height:260px;border-radius:10px}
+.drop{position:relative}.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.btn.up{min-height:54px;padding:12px 22px;font-size:17px;cursor:pointer}.drop input[type=file]:focus-visible+label{outline:2px solid var(--purple);outline-offset:3px}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
+.res{display:grid;gap:12px}.meter{height:14px;border-radius:7px;background:var(--panel);overflow:hidden}.meter i{display:block;height:100%;background:var(--c)}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--soft);font-size:14px}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--c);color:#fff}
+table.res-t{width:100%;border-collapse:collapse;font-size:14px}table.res-t td,table.res-t th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.approve{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.weeks{display:grid;gap:6px}.wk{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--panel)}
+.wk.future{opacity:.45}.wk.now{outline:2px solid var(--purple)}.wk .badge{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--c);color:#fff}
+input[type=range]{width:100%;accent-color:var(--purple);min-height:44px}
+.task{border:1px solid var(--line);border-radius:12px;padding:12px}.task small{color:var(--purple);font-weight:700}
+
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px}.heat td,.heat th{padding:0;text-align:center}
+.heat th.sk{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;font-weight:400;color:var(--soft);white-space:nowrap;padding:4px 0}
+.heat td.c{width:32px;height:26px;border-radius:5px;color:#141A33;font-weight:600}.heat td.n{text-align:left;white-space:nowrap;padding-right:10px}.heat td.r{text-align:left;white-space:nowrap;padding-left:10px;color:var(--pink);font-weight:700}
+.bars{display:grid;gap:8px}.bar-r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}.bar-r .t{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.bar-r .t i{display:block;height:100%;background:var(--blue)}.bar-r .t i.hot{background:var(--pink)}.bar-r b{text-align:right}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}.group{background:var(--panel);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}.group b.n{font-size:32px;color:var(--pink);line-height:1}
+
+#prog{width:100%;height:auto;display:block}
+.mist{display:grid;gap:10px}.mist .card{padding:14px}
+.quiz .qtext{font-size:clamp(22px,3vw,30px);font-weight:300;line-height:1.2;margin:8px 0 14px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.opts button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:19px;min-height:56px}.opts button:hover{border-color:var(--purple)}
+#skillmap{width:100%;height:auto;display:block}#skillmap text{font-size:12px;fill:#141A33;font-weight:600}#skillmap path{stroke:#9aa3c7;stroke-width:2;fill:none}
+
+.phone{max-width:380px;margin:0 auto;border-radius:34px;background:#141A33;padding:14px}.screen{background:#E6EBEF;border-radius:24px;overflow:hidden}
+.tg-h{background:#2AABEE;color:#fff;padding:12px 16px;font-weight:700}.tg-b{padding:14px;display:grid;gap:10px}
+.bub{background:#fff;color:#141A33;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.08)}.bub .tm{font-size:11px;color:#8a93a6;text-align:right}
+.voice{display:flex;align-items:center;gap:8px}.voice span{flex:1;height:22px;background:repeating-linear-gradient(90deg,#2AABEE 0 3px,transparent 3px 6px);border-radius:4px;opacity:.7}
+
+#tiles{width:100%;height:auto;display:block;margin-top:12px}#tiles g{cursor:pointer}#tiles rect{stroke:var(--bg);stroke-width:3}#tiles g.sel rect{stroke:var(--ink);stroke-width:4}
+#tiles text{fill:#141A33;font-size:12px;font-weight:700;pointer-events:none}#tiles text.v{font-size:20px;font-weight:400}
+select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+.trend{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:26px}.trend div{flex:1;max-width:46px;background:var(--blue);border-radius:6px 6px 0 0;position:relative}.trend div span{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:12px}.trend.up div:last-child{background:var(--pink)}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}.role{background:var(--panel);border:1.5px solid transparent;border-radius:14px;padding:14px;text-align:left;display:grid;gap:4px}.role[aria-pressed=true]{border-color:var(--purple)}
+.log{display:grid;gap:12px;align-content:start;max-height:60vh;overflow-y:auto;padding:6px 0 14px}.msg{max-width:88%;padding:10px 14px;border-radius:14px}.msg.user{justify-self:end;background:var(--purple);color:#fff}.msg.assistant{background:var(--panel)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}.msg ul,.msg ol{margin:4px 0 8px;padding-left:20px}.steps{font-size:12px;color:var(--soft);margin-bottom:6px}.steps code{background:var(--bg);border-radius:5px;padding:1px 6px;margin-right:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chips button{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;text-align:left;color:var(--soft)}
+form.ask{display:flex;gap:8px}form.ask input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-height:48px}
+.ccard{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px}.draft{border-left:4px solid var(--pink);white-space:pre-wrap}
+
+/* sign-in window */
+dialog#loginDlg{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog#loginDlg::backdrop{background:rgba(20,26,51,.55)}
+dialog:not([open]){display:none}
+.login{display:grid;gap:8px;padding:24px}.login h2{margin-bottom:6px}
+.login input{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px}
+.login .err{color:var(--pink);min-height:1.2em;margin:2px 0;font-weight:600}
+.login .demo{display:grid;gap:6px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+/* typed answers */
+.typedbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.typedgrid{display:grid;gap:8px;margin-top:8px}
+.typed{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(7em,9em);gap:8px;align-items:center}
+.typed input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;font-size:16px}
+@media(max-width:560px){.typed{grid-template-columns:2em minmax(0,1fr)}.typed input{grid-column:2}}
+
+/* open data block on the map */
+.opendata{background:var(--panel);border-radius:14px;padding:14px;margin-top:14px}
+.odgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 8px}
+.odgrid div{background:var(--bg);border-radius:10px;padding:10px}.odgrid b{display:block;font-size:20px;color:var(--purple)}.odgrid span{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M11 8 L29 32" stroke="#3358D4"/><path d="M29 8 L11 32" stroke="#06B6D4"/></g><circle cx="20" cy="6" r="3.5" fill="#3358D4"/><circle cx="6" cy="20" r="3.5" fill="#2563EB"/><circle cx="34" cy="20" r="3.5" fill="#06B6D4"/><circle cx="20" cy="34" r="3.5" fill="#2563EB"/></svg><b>Edu<i>zeer</i></b></a>
+    <span class="sim" id="sim">Demo versiya</span>
+    <button class="btn ghost small" id="pwBtn" type="button" hidden>Parol</button>
+    <button class="btn ghost small" id="authBtn" type="button" hidden>Kirish</button>
+    <div class="psw" role="group" aria-label="Panel"><button data-panel="teacher" aria-pressed="false">Ustoz</button><button data-panel="student" aria-pressed="true">O'quvchi</button></div>
+  </div>
+  <nav class="wrap" aria-label="Bo'limlar">
+    <a href="#home" data-p="teacher student">Bosh sahifa</a><a href="#work" data-p="teacher student">Amaliy ish</a><a href="#plan" data-p="teacher">Yillik reja</a><a href="#teacher" data-p="teacher">Sinf paneli</a><a href="#student" data-p="student">Mening natijalarim</a><a href="#bsb" data-p="teacher student">Alining BSB'si</a><a href="#check" data-p="teacher">Uy vazifasi</a><a href="#parent" data-p="student">Ota-onamga hisobot</a><a href="#map" data-p="teacher">Xarita</a><a href="#agents" data-p="teacher student">Yordamchi</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section id="v-home" class="view on">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Ali 12 ta savolni topdi. Bizni qolgan 8 tasi qiziqtiradi</h1>
+      <p>O'quvchi daftarda yoki telefonda ishlaydi. Eduzeer ishni tekshiradi, xato qayerdan boshlanganini topadi va buni o'quvchiga, ustozga va ota-onaga tushunarli qilib ko'rsatadi. Hammasi ustozning o'z yillik rejasi asosida.</p>
+      <div class="cta"><a class="btn pink" href="#bsb">Alining BSB'sini ko'rish</a><a class="btn ghost" href="#work">Daftarni tekshirib ko'rish</a></div>
+    </div>
+    <div class="sheets" aria-hidden="true">
+      <div class="paper p1"><h4>1-varaq: BSB, 7-sinf matematika</h4><div id="heroQs"></div></div>
+      <div class="paper p2"><h4>2-varaq: Alining javoblari, 7B</h4><div id="heroAns"></div><span class="ring">12/20</span></div>
+    </div>
+  </div></div>
+
+  <section class="band"><div class="wrap">
+    <h2>Bo'shliqlar odatda juda kech bilinadi</h2>
+    <div class="grid3">
+      <div class="card tint stat"><b>35</b>o'quvchigacha bitta sinfda, maktablarning qariyb 73 foizi ikki-uch smenada ishlaydi. Ustoz har bir daftardagi xatoning sababini qidirishga ulgurmaydi.</div>
+      <div class="card tint stat"><b>48 / 91</b>PISA 2025 da O'zbekiston tabiiy fanlar bo'yicha 48-o'rinda (438 ball). O'sish bor, lekin hali o'rtachadan pastmiz.</div>
+      <div class="card tint stat"><b>37%</b>o'quvchi yozma ishini AI yordamida tayyorlaydi. Ustozga buni ko'ra oladigan vosita kerak.</div>
+    </div>
+    <p class="src">Manbalar: OECD PISA 2025 (gov.uz, daryo.uz), The Diplomat (2024), Research Square (2026).</p>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2>Qanday ishlaydi</h2>
+    <p class="lead">Ustoz yillik ish rejasini bir marta kiritadi. Shundan keyin Eduzeer faqat o'tilgan mavzular bilan ishlaydi. 7-sinf o'quvchisidan 8-sinf mavzusini hech kim so'ramaydi.</p>
+    <div class="flow">
+      <div class="side">
+        <div class="card step"><span class="num" style="--c:var(--purple)">0</span><div><b>O'qituvchi</b><br><span class="muted">Yillik ish rejasini kiritadi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--blue)">1</span><div><b>O'quvchi</b><br><span class="muted">Vazifani qo'lda (rasm) yoki elektron yuboradi</span></div></div>
+      </div>
+      <div class="hub"><b style="font-size:22px">Eduzeer</b><div class="small" style="color:#8fd3ff">ustozning rejasi bo'yicha</div>
+        <div class="chips"><span style="--c:var(--blue)">Xatolarni tekshirish</span><span style="--c:var(--purple)">Plagiat va o'xshashlik</span><span style="--c:var(--purple)">AI yozganmi?</span><span style="--c:var(--pink)">Xato ildizi</span><span style="--c:var(--green)">O'sish tarixi</span><span style="--c:var(--cyan)">Yordamchi ustoz</span></div></div>
+      <div class="side">
+        <div class="card step"><span class="num" style="--c:var(--purple)">2</span><div><b>O'qituvchi</b><br><span class="muted">Natijani ko'rib chiqadi va tasdiqlaydi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--green)">3</span><div><b>O'quvchi va ota-ona</b><br><span class="muted">Xatosini, izohni va o'sishini ko'radi</span></div></div>
+        <div class="card step"><span class="num" style="--c:var(--pink)">4</span><div><b>Maktab va vazirlik</b><br><span class="muted">Qaysi hududda qaysi mavzu og'irligini ko'radi</span></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>O'zingiz sinab ko'ring</h2>
+    <div class="grid4" id="featGrid"></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Bu nega muhim</h2>
+    <div class="grid4">
+      <div class="card stat"><b>52,9%</b>ustozlar qishloqda ishlaydi, tajribalilari esa ko'proq shaharda. Qishloqdagi ustoz ham xuddi shunday tahlilni oladi.</div>
+      <div class="card stat"><b>26,2%</b>daromadini xususiy maktabdagi oilalar ta'limga sarflaydi. Davlat maktabi ustozlari uchun Eduzeer bepul.</div>
+      <div class="card stat p"><b>2027/28</b>4 va 7-sinfda diagnostika, 9-sinfda ADI, 11-sinfda YDI sinovi boshlanadi. Bo'shliqni imtihongacha, iloji boricha 5-sinfdayoq topish kerak.</div>
+      <div class="card stat p"><b>6,87 mln</b>o'quvchi, 577,7 ming ustoz, 11 118 maktab. Bitta mavzudagi bo'shliq minglab sinfda takrorlanadi.</div>
+    </div>
+    <p class="src">Manbalar: Research Square (2026), CEEOL tadqiqoti, president.uz va daryo.uz (2026-yil dekabr), stat.uz (2025/2026).</p>
+  </div></section>
+  <details class="biz"><summary><div class="wrap"><div><h2>Biznes tomoni</h2><p class="muted" style="margin:6px 0 0">Raqobatchilar, narxlar va keyingi qadamlarimiz</p></div><span class="plus" aria-hidden="true">+</span></div></summary>
+  <section class="band"><div class="wrap">
+    <h2>Daftarni hali hech kim tekshirmayapti</h2>
+    <div class="scroll"><table class="cmp"><thead><tr><th>Raqobatchi</th><th>Nima qiladi</th><th>Eduzeer farqi</th></tr></thead><tbody>
+      <tr><td><b>ChatGPT Edu</b></td><td>Universal AI yordamchi; O'zbekiston bilan hamkorlik</td><td>Umumiy chatbot: milliy dastur, daftar va sinf ma'lumotlari bilan ishlamaydi</td></tr>
+      <tr><td><b>Efekta (Addi)</b></td><td>AI orqali ingliz tili; OTM va kasb-hunar ta'limi</td><td>Asosan ingliz tili; biz maktab fanlari, o'zbek tilida</td></tr>
+      <tr><td><b>Eduten</b></td><td>AI matematika; UNICEF bilan pilot</td><td>Raqamli mashqlar; biz qo'lyozma va sinflararo bo'shliq</td></tr>
+      <tr><td><b>Makon AI</b></td><td>Imtihonga tayyorlov, shaxsiy reja</td><td>O'quvchiga yo'naltirilgan; biz o'qituvchi, ota-ona va maktab ham</td></tr>
+      <tr><td><b>eMaktab</b></td><td>Elektron jurnal</td><td>Raqib emas, integratsiya hamkori</td></tr>
+    </tbody></table></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Bir o'quvchi uchun darslikdan arzon</h2>
+    <div class="tiers">
+      <div class="tier" style="--c:var(--green)"><h3>Boshlang'ich</h3><div class="pr">129 000 so'm</div><p class="muted small">oyiga · 30 o'quvchigacha</p><div class="per">≈ 4 300</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--blue)"><h3>Standart</h3><div class="pr">169 000 so'm</div><p class="muted small">oyiga · 40 o'quvchigacha</p><div class="per">≈ 4 225</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--purple)"><h3>Professional</h3><div class="pr">229 000 so'm</div><p class="muted small">oyiga · 60 o'quvchigacha</p><div class="per">≈ 3 820</div><p class="muted small">so'm / o'quvchi / oy</p></div>
+      <div class="tier" style="--c:var(--navy)"><h3>Davlat maktabi</h3><div class="pr">Bepul</div><p class="muted small">o'qituvchilar uchun · grantlar hisobidan</p><div class="per" style="color:var(--green)">0</div><p class="muted small">ijtimoiy model</p></div>
+    </div>
+    <p class="lead"><b>Bozor:</b> 551 xususiy maktab, 157 471 o'quvchi (+40% yiliga) ≈ yiliga 6 mlrd so'm. <b>Start:</b> Sirdaryo, 17 xususiy maktab, 4 249 o'quvchi.</p>
+    <p class="src">Manba: stat.uz, siat.stat.uz (2025/2026). Dollar ekvivalenti ≈ $3–4 / o'quvchi / yil.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Imtihonlar boshlanguncha tayyor bo'lamiz</h2>
+    <div class="road">
+      <div class="card" style="--c:var(--green)"><b>Hozir</b>Demo tayyor: test, ustoz va o'quvchi paneli, xarita</div>
+      <div class="card" style="--c:var(--purple)"><b>Yan–fev 2027</b>Daftar va elektron vazifani tekshirish, Telegram bot</div>
+      <div class="card" style="--c:var(--purple)"><b>Mar–apr 2027</b>Gulistondagi 3 maktabda sinov, natijani o'lchaymiz</div>
+      <div class="card" style="--c:var(--blue)"><b>6 oy</b>500 o'qituvchi, 3 000 o'quvchi, Sirdaryo</div>
+      <div class="card" style="--c:var(--blue)"><b>1 yil</b>1 500 o'qituvchi, 10 000+ o'quvchi, 5 viloyat</div>
+      <div class="card" style="--c:var(--blue)"><b>1,5–2 yil</b>Butun O'zbekiston: 50 000+ o'quvchi</div>
+    </div>
+    <div class="card tint" style="margin-top:16px"><b style="color:var(--purple)">Bizga nima kerak:</b> Guliston va Sirdaryoda sinov uchun 3 ta maktab, ta'lim va biznes bo'yicha maslahatchi, server xarajatlari uchun grant, eMaktab jamoasi bilan tanishuv.</div>
+  </div></section>
+  </details>
+</section>
+
+<!-- ================= BSB ================= -->
+<section id="v-bsb" class="view">
+  <div class="wrap pagehead"><div class="kicker">BSB, 7-sinf matematika, 2-chorak</div><h1>Hamma ikki varoqdan olsin, bugun BSB yozamiz</h1>
+    <p class="lead">Ali 20 savoldan 12 tasini topdi. Odatda baho qo'yamiz-u, shu bilan tugaydi. Eduzeer esa qolgan 8 ta xatoga qaraydi. Xohlasangiz, o'zingiz ham yechib ko'ring.</p>
+    <div class="mode" role="group" aria-label="Rejim"><button id="modeAli" aria-pressed="true">Alining varaqasi</button><button id="modeMe" aria-pressed="false">O'zim yechaman</button></div>
+  </div>
+  <div class="wrap two">
+    <div class="sheet"><h3>1-varaq: 20 ta savol, hammasi o'tilgan mavzulardan</h3><ol class="qlist" id="qlist"></ol></div>
+    <div class="sheet"><h3 id="ansTitle">2-varaq: Alining javoblari, 7B</h3><div class="ansgrid" id="ansgrid"></div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:16px"><span class="ring" id="score">12/20</span><button class="btn" id="analyze">8 ta xatoni tahlil qilish</button></div></div>
+  </div>
+  <div class="wrap reveal" id="analysis" style="padding-block:34px">
+    <div class="two">
+      <div><h2 id="anTitle">12 emas, 8 muhim</h2><div style="display:grid;gap:10px;margin-top:16px" id="groups"></div><p style="font-weight:700;color:var(--pink);font-size:18px" id="anLine"></p></div>
+      <div><h3 class="muted" style="margin-top:8px">Xato qayerdan boshlangan</h3><div class="chain" style="margin-top:14px" id="chain"></div>
+        <div class="card" style="background:var(--greenbg);border:0;margin-top:14px"><b style="color:#0E8A62">Keyin nima qilamiz</b><div id="actions" style="margin-top:6px"></div></div></div>
+    </div>
+    <div class="card tint" style="margin-top:28px"><h2>Ali yolg'iz emas</h2><p class="muted">"Kasrlarni qo'shish" ko'nikmasi yetishmaydigan 7-sinf o'quvchilari ulushi</p><div id="zoom"></div>
+      <p class="src">Bu foizlar demo uchun o'ylab topilgan. Haqiqiy BSB natijalari ochiq e'lon qilinmaydi.</p></div>
+  </div>
+</section>
+
+<!-- ================= WORK (Amaliy ish) ================= -->
+<section id="v-work" class="view">
+  <div class="wrap pagehead"><div class="kicker" id="wKicker"></div><h1 id="wTitle"></h1><p class="lead" id="wLead"></p></div>
+
+  <!-- student layout -->
+  <div class="wrap" id="wStudent">
+    <div class="two">
+      <div class="card"><h3>Topshiriq: <span id="wsTaskTitle"></span></h3><div class="tasks6" id="wsTasks" style="margin-top:12px"></div>
+        <p class="muted small" style="margin-top:10px">Hamma misollar ustozning rejasida o'tilgan mavzulardan.</p></div>
+      <div class="card"><h3>Ishimni yuborish</h3>
+        <div class="drop camwrap" style="margin-top:12px"><input type="file" id="wsPhoto" accept="image/*" capture="environment"><label class="btn up" for="wsPhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Daftarni rasmga olish</label><span class="muted small">Telefonda kamera ochiladi, kompyuterda rasm tanlaysiz</span><img id="wsPreview" alt="Yuborilgan ish rasmi" hidden></div>
+        <div class="toolbar" style="margin-top:12px"><button class="btn" id="wsCheck" disabled>Tekshirish</button><button class="btn ghost" id="wsSample">Namuna: Alining ishi</button></div>
+        <details class="typedbox" style="margin-top:14px"><summary><b>Yoki javoblarni yozing</b> <span class="muted small">(internet va AI kerak emas)</span></summary>
+          <div id="wsTyped" class="typedgrid"></div><button class="btn" id="wsTypedCheck" type="button" style="margin-top:10px">Javoblarni tekshirish</button></details>
+        <p class="note" id="wsNote" style="margin-top:12px">Rasm aniq chiqsin: daftar to'liq ko'rinsin, soya tushmasin. "Namuna" tugmasi Alining ishini ko'rsatadi.</p></div>
+    </div>
+    <div class="card" style="margin-top:20px" id="wsResult"><h2>Natija</h2><p class="muted">Ishingizni yuborsangiz, har bir misol bo'yicha izoh shu yerda chiqadi.</p></div>
+  </div>
+
+  <!-- teacher layout -->
+  <div class="wrap" id="wTeacher" hidden>
+    <div class="card" id="wtCapture" style="margin-bottom:20px"><h3>O'quvchi ishini rasmga olish</h3>
+      <div class="two" style="margin-top:12px">
+        <div><label for="wtStudent" class="small muted">O'quvchi</label><br><select id="wtStudent" style="width:100%"></select>
+          <div class="drop camwrap" style="margin-top:10px"><input type="file" id="wtPhoto" accept="image/*" capture="environment"><label class="btn up" for="wtPhoto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Daftarni rasmga olish</label><span class="muted small">Telefonda kamera ochiladi, kompyuterda rasm tanlaysiz</span><img id="wtPreview" alt="O'quvchi ishi" hidden></div>
+          <div class="toolbar" style="margin-top:10px"><button class="btn" id="wtAI" hidden disabled>Tekshirish</button></div>
+          <p class="note" id="wtNote" style="margin-top:10px">Rasmni yuklang. Avtomatik tekshiruv ishlamasa, o'ngda har bir misolni ✓ yoki ✗ qilib belgilang. Izoh va maslahatni Eduzeer o'zi yozadi.</p></div>
+        <div><b>Tez belgilash</b><div id="wtMarks" style="display:grid;gap:8px;margin-top:8px"></div>
+          <button class="btn" id="wtSave" style="margin-top:12px">Saqlash va o'quvchiga yuborish</button></div>
+      </div></div>
+    <div class="two">
+      <div class="card"><h3>Topshiriq: <span id="wtTaskTitle"></span></h3><div class="tasks6" id="wtTasks" style="margin-top:12px"></div>
+        <p class="muted small" style="margin-top:10px">Rejadagi joriy hafta: <b id="wtWeek"></b>. Izohlarda faqat o'tilgan mavzular ishlatiladi. <a href="#plan">Yillik rejani o'zgartirish</a></p></div>
+      <div class="card"><div class="toolbar" style="justify-content:space-between"><h3>Kelgan ishlar</h3><div class="toolbar"><button class="btn ghost small" id="wtExport" type="button">eMaktab uchun yuklab olish (Excel)</button><button class="btn ghost small" id="wtTgSend" type="button" hidden>Ota-onalarga hisobot (Telegram)</button><button class="btn ghost small" id="wtTgSetup" type="button" hidden>Telegram botni ulash</button></div></div><div class="inbox" id="wtInbox" style="margin-top:12px"></div>
+        <div class="card tint" style="margin-top:14px"><b style="color:var(--purple)">Sinf bo'yicha eng ko'p xato</b><div id="wtSummary" style="margin-top:6px"></div></div></div>
+    </div>
+    <div class="card" style="margin-top:20px" id="wtDetail"></div>
+  </div>
+</section>
+
+<!-- ================= CHECK ================= -->
+<section id="v-check" class="view">
+  <div class="wrap pagehead"><div class="kicker">Vazifa tekshiruvi</div><h1>Daftarda yoki telefonda: farqi yo'q</h1>
+    <p class="lead">Daftar rasmini yuklang yoki matnni qo'ying. Eduzeer javoblarni o'qiydi, xatolarni guruhlaydi, sinfdoshlarnikidan ko'chirilmaganini va AI yozmaganini tekshiradi. Oxirgi so'z baribir ustozda.</p>
+    <div class="mode" role="group" aria-label="Turi"><button id="ckPhoto" aria-pressed="true">Rasm (qo'lyozma)</button><button id="ckText" aria-pressed="false">Elektron matn</button></div></div>
+  <div class="wrap two" id="ckPhotoPane">
+    <div class="card"><h3>BSB javoblar varaqasining rasmi</h3>
+      <div class="drop" id="drop" style="margin-top:12px"><input type="file" id="photo" accept="image/*"><label class="btn up" for="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Javoblar varaqasini yuklash</label><span class="muted small">JPG yoki PNG rasm</span><img id="preview" alt="" hidden></div>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="readPhoto" disabled>Tekshirish</button><button class="btn ghost" id="sampleAli">Namuna: Alining varaqasi</button></div>
+      <p class="note" id="photoNote" style="margin-top:12px">"Namuna" tugmasi Alining varaqasini ko'rsatadi.</p></div>
+    <div class="card res" id="photoRes"><h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p></div>
+  </div>
+  <div class="wrap two" id="ckTextPane" hidden>
+    <div class="card"><h3>Ona tili · insho: "Mening sevimli faslim"</h3>
+      <label class="small muted" for="essay">O'quvchi matni</label><textarea id="essay" placeholder="Insho matnini shu yerga kiriting…"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="checkText">Tekshirish</button><button class="btn ghost" id="sampleEssay">Namuna matn</button></div>
+      <p class="note" style="margin-top:12px">Matn sinfdagi yana 6 ta insho bilan solishtiriladi. "AI yozganmi" degan baho taxminiy, shuning uchun qarorni ustoz qiladi.</p></div>
+    <div class="card res" id="textRes"><h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p></div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="v-plan" class="view">
+  <div class="wrap pagehead"><div class="kicker">Yillik ish reja, 7-sinf algebra</div><h1>Eduzeer ustozning rejasiga qarab ishlaydi</h1>
+    <p class="lead">Qaysi haftada ekaningizni belgilang. Vazifalar faqat o'tilgan mavzulardan tuziladi, hali o'tilmaganlari tegilmaydi.</p></div>
+  <div class="wrap two">
+    <div class="card"><label for="week"><b>Joriy hafta: <span id="weekLbl"></span></b></label><input type="range" id="week" min="1" max="16" value="12"><div class="weeks" id="weeks"></div></div>
+    <div class="card"><h3>Shu hafta uchun uy vazifasi</h3><p class="muted small" id="planInfo"></p>
+      <button class="btn" id="genTasks">5 ta topshiriq tuzish</button><div id="tasks" style="display:grid;gap:10px;margin-top:14px"></div></div>
+  </div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section id="v-teacher" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ustoz paneli, 7B sinf, Gulistondagi 14-maktab</div><h1 id="tTitle"></h1></div>
+  <div class="wrap"><div class="card" style="background:var(--purplebg);border:0"><b style="color:var(--purple)">Ertangi darsni shundan boshlang</b><p id="warmup" style="margin:6px 0 0"></p></div>
+    <div class="card" style="margin-top:16px"><h2>Kim bilan nima ustida ishlash kerak</h2><div class="groups" id="tGroups"></div></div>
+    <div class="two" style="margin-top:16px"><div class="card"><h2>O'zlashtirish</h2><div class="scroll"><table class="heat" id="heat"></table></div></div><div class="card"><h2>Qaysi mavzu ko'pchilikka qiyin</h2><div class="bars" id="classBars"></div></div></div>
+  </div>
+</section>
+
+<!-- ================= STUDENT ================= -->
+<section id="v-student" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ali, 7B sinf</div><h1>Mening xatolarim va o'sishim</h1></div>
+  <div class="wrap two">
+    <div class="card"><h2>Kasrlar bo'yicha o'sish</h2><p class="muted small">Har haftalik natija, foizda. Eduzeer 3-haftadan boshlab ishlatilgan (demo ma'lumot).</p><svg id="prog" viewBox="0 0 560 240" role="img" aria-label="O'sish grafigi"></svg></div>
+    <div class="card"><h2>BSB'dagi xatolarim</h2><div class="mist" id="mist" style="margin-top:10px"></div><a class="btn" href="#agents" id="toTutor" style="margin-top:12px">Yordamchi bilan tushunib olish</a></div>
+  </div>
+  <div class="wrap" style="margin-top:20px"><div class="card quiz"><h2>Qayerda qolib ketganimni topish</h2><p class="muted">7-sinf tenglamasidan boshlaymiz. Xato bo'lsa, bir qadam orqaga, oldingi mavzuga qaytamiz.</p><div id="quiz"></div><svg id="skillmap" role="img" aria-label="Ko'nikmalar xaritasi"></svg></div></div>
+</section>
+
+<!-- ================= PARENT ================= -->
+<section id="v-parent" class="view">
+  <div class="wrap pagehead"><div class="kicker">Ota-ona uchun</div><h1>Haftalik Telegram hisobot</h1><p class="lead">Faqat baho emas: farzandingiz nimada qiynalayotgani va uyda 10 daqiqada qanday yordam bera olishingiz.</p></div>
+  <div class="wrap two" style="align-items:start">
+    <div class="phone" aria-label="Telegram hisobot namunasi"><div class="screen"><div class="tg-h">Eduzeer · Ali (7B)</div><div class="tg-b" id="tg"></div></div></div>
+    <div class="card"><h3>Hisobotda nima bor</h3><ul style="margin:10px 0 0;padding-left:20px;display:grid;gap:8px"><li>Hafta qanday o'tgani: davomat, o'sish, eng qiyin mavzu</li><li>Uyda birga qilsa bo'ladigan 10 daqiqalik bitta mashq</li><li>Matematikadan uzoq ota-onaga ham tushunarli tushuntirish</li><li>Keyinchalik: o'zbekcha ovozli xabar</li></ul><div class="card tint" id="tgConnect" style="margin-top:14px"><b>Ota-onani Telegram'ga ulash</b>
+        <p class="small muted" id="tgInfo" style="margin:6px 0 10px">Hisobotni haqiqiy Telegram bot orqali olish uchun o'quvchi sifatida tizimga kiring.</p>
+        <div class="toolbar"><button class="btn" id="tgLinkBtn" type="button" hidden>Ulash havolasini olish</button><a class="btn ghost" id="tgOpen" hidden target="_blank" rel="noopener">Telegram'da ochish</a></div></div></div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section id="v-map" class="view">
+  <div class="wrap pagehead"><div class="kicker">Maktab va vazirlik uchun</div><h1>Bo'shliqlar xaritasi</h1><p class="lead">Rasmiy statistikadagi maktab, o'quvchi va o'qituvchi soni bilan o'zlashtirish bo'shlig'ini bir joyda ko'ring. Hududni bosing yoki rangni "Ochiq ma'lumot" bo'yicha almashtiring.</p></div>
+  <div class="wrap two">
+    <div class="card"><label for="colorBy" class="muted">Xarita rangi: </label><select id="colorBy"></select><svg id="tiles" role="img" aria-label="Hududlar"></svg><p class="muted small">Xarita sxematik. Maktab, o'quvchi va o'qituvchi soni haqiqiy ochiq ma'lumot (stat.uz, 2025/2026). Bo'shliq foizlari demo: 60 balldan past olgan o'quvchilar ulushi.</p></div>
+    <div class="card" id="regionPanel"></div>
+  </div>
+</section>
+
+<!-- ================= AGENTS ================= -->
+<section id="v-agents" class="view">
+  <div class="wrap pagehead"><div class="kicker">Yordamchi</div><h1>O'quvchiga, ustozga va vazirlikka bittadan yordamchi</h1></div>
+  <div class="wrap"><div class="roles" id="roles"></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="roleName"></h2><button class="btn ghost small" id="newChat">Yangi suhbat</button></div>
+      <div class="log" id="log" aria-live="polite"></div><div class="chips" id="chips"></div>
+      <form class="ask" id="askForm"><input id="askInput" autocomplete="off" placeholder="Savolingizni yozing" aria-label="Xabar"><button class="btn">Yuborish</button></form></div>
+  </div>
+</section>
+</main>
+
+<dialog id="loginDlg" aria-labelledby="loginTitle">
+  <form id="loginForm" class="login">
+    <h2 id="loginTitle">Tizimga kirish</h2>
+    <label for="loginUser">Login</label><input id="loginUser" autocomplete="username" required>
+    <label for="loginPass">Parol</label><input id="loginPass" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <div class="toolbar"><button class="btn" id="loginGo">Kirish</button><button class="btn ghost" type="button" id="loginCancel">Bekor qilish</button></div>
+    <div class="demo" id="demoBox" hidden><span class="muted small">Demo hisoblar (7B sinf):</span>
+      <button type="button" class="btn ghost small" data-demo="ustoz:ustoz2027">Ustoz: ustoz / ustoz2027</button>
+      <button type="button" class="btn ghost small" data-demo="ali:ali2027">O'quvchi: ali / ali2027</button></div>
+  </form>
+</dialog>
+
+<dialog id="pwDlg" aria-labelledby="pwTitle">
+  <form id="pwForm" class="login">
+    <h2 id="pwTitle">Parolni o'zgartirish</h2>
+    <label for="pwOld">Eski parol</label><input id="pwOld" type="password" autocomplete="current-password" required>
+    <label for="pwNew">Yangi parol (kamida 8 ta belgi)</label><input id="pwNew" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="pwNew2">Yangi parolni takrorlang</label><input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required>
+    <p class="err" id="pwErr" role="alert"></p>
+    <div class="toolbar"><button class="btn">Saqlash</button><button class="btn ghost" type="button" id="pwCancel">Bekor qilish</button></div>
+  </form>
+</dialog>
+
+<footer class="wrap muted small" style="padding-block:30px;border-top:1px solid var(--line);margin-top:40px">Eduzeer hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.</footer>
+
+<script>window.EDUZEER_DATA={"simulated": true, "open_data": {"source": "stat.uz, 31.03.2026 (2025/2026 o'quv yili boshiga)", "url": "https://stat.uz/img/news/umumij-urta-talim-lotin_p98371.pdf", "fields": ["schools", "private_schools", "students", "teachers"], "total": {"schools": 11118, "private_schools": 551, "students": 6870500, "teachers": 577700}}, "subject": "math_5_7", "threshold": 60, "years": [2024, 2025, 2026], "skills": [{"id": "place_value", "prereq": [], "grade": 5, "name": {"en": "Place value", "uz": "Xona qiymati", "ru": "Разрядное значение"}}, {"id": "number_line", "prereq": ["place_value"], "grade": 5, "name": {"en": "Number line", "uz": "Sonlar o'qi", "ru": "Числовая прямая"}}, {"id": "mult_facts", "prereq": ["place_value"], "grade": 5, "name": {"en": "Multiplication facts", "uz": "Ko'paytirish jadvali", "ru": "Таблица умножения"}}, {"id": "division", "prereq": ["mult_facts"], "grade": 5, "name": {"en": "Division", "uz": "Bo'lish", "ru": "Деление"}}, {"id": "fractions_basic", "prereq": ["division"], "grade": 5, "name": {"en": "Fraction basics", "uz": "Kasr tushunchasi", "ru": "Понятие дроби"}}, {"id": "fraction_ops", "prereq": ["fractions_basic"], "grade": 6, "name": {"en": "Adding fractions", "uz": "Kasrlarni qo'shish", "ru": "Сложение дробей"}}, {"id": "decimals", "prereq": ["place_value", "fractions_basic"], "grade": 6, "name": {"en": "Decimals", "uz": "O'nli kasrlar", "ru": "Десятичные дроби"}}, {"id": "percents", "prereq": ["decimals", "fraction_ops"], "grade": 6, "name": {"en": "Percentages", "uz": "Foizlar", "ru": "Проценты"}}, {"id": "negative_numbers", "prereq": ["number_line"], "grade": 6, "name": {"en": "Negative numbers", "uz": "Manfiy sonlar", "ru": "Отрицательные числа"}}, {"id": "ratios", "prereq": ["fraction_ops"], "grade": 6, "name": {"en": "Ratios", "uz": "Nisbatlar", "ru": "Отношения"}}, {"id": "expressions", "prereq": ["negative_numbers", "mult_facts"], "grade": 7, "name": {"en": "Algebraic expressions", "uz": "Algebraik ifodalar", "ru": "Алгебраические выражения"}}, {"id": "linear_equations", "prereq": ["expressions", "fraction_ops"], "grade": 7, "name": {"en": "Linear equations", "uz": "Chiziqli tenglamalar", "ru": "Линейные уравнения"}}], "questions": {"place_value": {"q": {"en": "What is the value of the digit 7 in 4 735?", "uz": "4 735 sonidagi 7 raqamining qiymati qancha?", "ru": "Каково значение цифры 7 в числе 4 735?"}, "o": ["7", "70", "700", "7 000"], "a": 2}, "number_line": {"q": {"en": "Which number is exactly halfway between 20 and 30?", "uz": "20 va 30 ning aynan o'rtasidagi son qaysi?", "ru": "Какое число ровно посередине между 20 и 30?"}, "o": ["22", "25", "27", "50"], "a": 1}, "mult_facts": {"q": {"en": "8 × 7 = ?", "uz": "8 × 7 = ?", "ru": "8 × 7 = ?"}, "o": ["54", "56", "58", "63"], "a": 1}, "division": {"q": {"en": "84 ÷ 7 = ?", "uz": "84 ÷ 7 = ?", "ru": "84 ÷ 7 = ?"}, "o": ["11", "12", "13", "14"], "a": 1}, "fractions_basic": {"q": {"en": "Which fraction is equal to 1/2?", "uz": "Qaysi kasr 1/2 ga teng?", "ru": "Какая дробь равна 1/2?"}, "o": ["2/3", "3/6", "2/5", "4/6"], "a": 1}, "fraction_ops": {"q": {"en": "1/3 + 1/6 = ?", "uz": "1/3 + 1/6 = ?", "ru": "1/3 + 1/6 = ?"}, "o": ["2/9", "1/2", "2/6", "1/9"], "a": 1}, "decimals": {"q": {"en": "0.4 + 0.25 = ?", "uz": "0,4 + 0,25 = ?", "ru": "0,4 + 0,25 = ?"}, "o": ["0.29", "0.65", "0.425", "6.5"], "a": 1}, "percents": {"q": {"en": "What is 25% of 80?", "uz": "80 ning 25% i qancha?", "ru": "Сколько составляет 25% от 80?"}, "o": ["20", "25", "32", "55"], "a": 0}, "negative_numbers": {"q": {"en": "−5 + 8 = ?", "uz": "−5 + 8 = ?", "ru": "−5 + 8 = ?"}, "o": ["−13", "−3", "3", "13"], "a": 2}, "ratios": {"q": {"en": "Boys to girls is 2 : 3. There are 10 boys. How many girls?", "uz": "O'g'il va qiz bolalar nisbati 2 : 3. 10 ta o'g'il bola bor. Qizlar nechta?", "ru": "Мальчиков и девочек 2 : 3. Мальчиков 10. Сколько девочек?"}, "o": ["12", "13", "15", "20"], "a": 2}, "expressions": {"q": {"en": "If x = 4, what is 3x − 2?", "uz": "Agar x = 4 bo'lsa, 3x − 2 nechaga teng?", "ru": "Если x = 4, чему равно 3x − 2?"}, "o": ["10", "12", "14", "30"], "a": 0}, "linear_equations": {"q": {"en": "Solve: 2x + 5 = 17", "uz": "Yeching: 2x + 5 = 17", "ru": "Решите: 2x + 5 = 17"}, "o": ["x = 6", "x = 11", "x = 8.5", "x = 24"], "a": 0}}, "regions": [{"id": "karakalpakstan", "name": {"en": "Karakalpakstan", "uz": "Qoraqalpog'iston", "ru": "Каракалпакстан"}, "tile": [0, 0, 1, 2], "rural_share": 0.52, "students": 375500, "open": {"schools": 771, "private_schools": 10, "students": 375500, "teachers": 40700, "students_per_teacher": 9.2, "students_per_school": 487, "private_share": 1.3}, "gap": 54.7, "trend": [61.2, 58.0, 54.7], "urban_gap": 44.9, "rural_gap": 64.5, "skills": {"place_value": 25.2, "number_line": 36.3, "mult_facts": 36.3, "division": 47.2, "fractions_basic": 56.0, "fraction_ops": 65.5, "decimals": 63.1, "percents": 76.3, "negative_numbers": 46.7, "ratios": 76.2, "expressions": 55.1, "linear_equations": 72.9}, "teachers_per_100": 3.9}, {"id": "khorezm", "name": {"en": "Khorezm", "uz": "Xorazm", "ru": "Хорезм"}, "tile": [1, 1, 1, 1], "rural_share": 0.66, "students": 377400, "open": {"schools": 600, "private_schools": 26, "students": 377400, "teachers": 35100, "students_per_teacher": 10.8, "students_per_school": 629, "private_share": 4.3}, "gap": 52.0, "trend": [60.0, 56.0, 52.0], "urban_gap": 42.6, "rural_gap": 61.4, "skills": {"place_value": 26.3, "number_line": 31.4, "mult_facts": 35.6, "division": 41.6, "fractions_basic": 57.8, "fraction_ops": 65.2, "decimals": 59.2, "percents": 70.5, "negative_numbers": 40.4, "ratios": 75.1, "expressions": 52.6, "linear_equations": 68.1}, "teachers_per_100": 3.8}, {"id": "navoi", "name": {"en": "Navoi", "uz": "Navoiy", "ru": "Навои"}, "tile": [2, 0, 2, 1], "rural_share": 0.52, "students": 195700, "open": {"schools": 387, "private_schools": 5, "students": 195700, "teachers": 22300, "students_per_teacher": 8.8, "students_per_school": 506, "private_share": 1.3}, "gap": 46.1, "trend": [51.6, 48.9, 46.1], "urban_gap": 37.8, "rural_gap": 54.4, "skills": {"place_value": 22.2, "number_line": 30.9, "mult_facts": 29.3, "division": 37.6, "fractions_basic": 52.2, "fraction_ops": 58.5, "decimals": 53.1, "percents": 61.8, "negative_numbers": 39.2, "ratios": 63.9, "expressions": 44.8, "linear_equations": 59.4}, "teachers_per_100": 4.3}, {"id": "bukhara", "name": {"en": "Bukhara", "uz": "Buxoro", "ru": "Бухара"}, "tile": [2, 1, 1, 1], "rural_share": 0.63, "students": 348400, "open": {"schools": 596, "private_schools": 32, "students": 348400, "teachers": 33400, "students_per_teacher": 10.4, "students_per_school": 585, "private_share": 5.4}, "gap": 47.1, "trend": [49.9, 48.5, 47.1], "urban_gap": 38.6, "rural_gap": 55.6, "skills": {"place_value": 23.4, "number_line": 32.4, "mult_facts": 31.5, "division": 38.2, "fractions_basic": 53.9, "fraction_ops": 57.4, "decimals": 52.7, "percents": 68.9, "negative_numbers": 38.2, "ratios": 66.4, "expressions": 42.9, "linear_equations": 59.0}, "teachers_per_100": 5.7}, {"id": "samarkand", "name": {"en": "Samarkand", "uz": "Samarqand", "ru": "Самарканд"}, "tile": [3, 1, 1, 1], "rural_share": 0.63, "students": 814200, "open": {"schools": 1350, "private_schools": 43, "students": 814200, "teachers": 65100, "students_per_teacher": 12.5, "students_per_school": 603, "private_share": 3.2}, "gap": 46.2, "trend": [51.5, 48.8, 46.2], "urban_gap": 37.9, "rural_gap": 54.5, "skills": {"place_value": 25.0, "number_line": 27.5, "mult_facts": 30.6, "division": 36.9, "fractions_basic": 49.9, "fraction_ops": 55.6, "decimals": 53.9, "percents": 65.2, "negative_numbers": 36.9, "ratios": 64.2, "expressions": 46.9, "linear_equations": 61.7}, "teachers_per_100": 5.8}, {"id": "jizzakh", "name": {"en": "Jizzakh", "uz": "Jizzax", "ru": "Джизак"}, "tile": [4, 1, 1, 1], "rural_share": 0.53, "students": 284600, "open": {"schools": 598, "private_schools": 12, "students": 284600, "teachers": 25700, "students_per_teacher": 11.1, "students_per_school": 476, "private_share": 2.0}, "gap": 48.6, "trend": [41.1, 44.8, 48.6], "urban_gap": 39.9, "rural_gap": 57.3, "skills": {"place_value": 23.3, "number_line": 34.0, "mult_facts": 32.2, "division": 39.9, "fractions_basic": 54.9, "fraction_ops": 59.9, "decimals": 54.3, "percents": 66.7, "negative_numbers": 37.2, "ratios": 69.0, "expressions": 48.4, "linear_equations": 63.1}, "teachers_per_100": 4.9}, {"id": "tashkent_city", "name": {"en": "Tashkent city", "uz": "Toshkent shahri", "ru": "г. Ташкент"}, "tile": [5, 0, 1, 1], "rural_share": 0.0, "students": 562100, "open": {"schools": 503, "private_schools": 145, "students": 562100, "teachers": 34100, "students_per_teacher": 16.5, "students_per_school": 1117, "private_share": 28.8}, "gap": 38.6, "trend": [44.7, 41.7, 38.6], "urban_gap": 38.6, "rural_gap": null, "skills": {"place_value": 22.2, "number_line": 24.5, "mult_facts": 25.8, "division": 32.2, "fractions_basic": 40.3, "fraction_ops": 46.5, "decimals": 45.0, "percents": 53.3, "negative_numbers": 34.1, "ratios": 49.8, "expressions": 40.9, "linear_equations": 48.5}, "teachers_per_100": 6.2}, {"id": "tashkent_region", "name": {"en": "Tashkent region", "uz": "Toshkent viloyati", "ru": "Ташкентская обл."}, "tile": [6, 0, 1, 1], "rural_share": 0.5, "students": 547200, "open": {"schools": 935, "private_schools": 30, "students": 547200, "teachers": 40200, "students_per_teacher": 13.6, "students_per_school": 585, "private_share": 3.2}, "gap": 43.2, "trend": [45.3, 44.2, 43.2], "urban_gap": 35.4, "rural_gap": 51.0, "skills": {"place_value": 21.3, "number_line": 31.2, "mult_facts": 31.2, "division": 37.3, "fractions_basic": 46.5, "fraction_ops": 50.9, "decimals": 47.6, "percents": 60.4, "negative_numbers": 32.9, "ratios": 61.9, "expressions": 41.6, "linear_equations": 55.6}, "teachers_per_100": 5.8}, {"id": "syrdarya", "name": {"en": "Syrdarya", "uz": "Sirdaryo", "ru": "Сырдарья"}, "tile": [5, 1, 1, 1], "rural_share": 0.57, "students": 165100, "open": {"schools": 345, "private_schools": 17, "students": 165100, "teachers": 14200, "students_per_teacher": 11.6, "students_per_school": 479, "private_share": 4.9}, "gap": 48.2, "trend": [54.8, 51.5, 48.2], "urban_gap": 39.5, "rural_gap": 56.9, "skills": {"place_value": 26.5, "number_line": 29.0, "mult_facts": 33.3, "division": 37.6, "fractions_basic": 52.6, "fraction_ops": 61.0, "decimals": 57.1, "percents": 68.1, "negative_numbers": 39.9, "ratios": 65.0, "expressions": 45.6, "linear_equations": 62.5}, "teachers_per_100": 5.0}, {"id": "namangan", "name": {"en": "Namangan", "uz": "Namangan", "ru": "Наманган"}, "tile": [6, 1, 1, 1], "rural_share": 0.62, "students": 571300, "open": {"schools": 783, "private_schools": 37, "students": 571300, "teachers": 42600, "students_per_teacher": 13.4, "students_per_school": 730, "private_share": 4.7}, "gap": 46.3, "trend": [50.1, 48.2, 46.3], "urban_gap": 38.0, "rural_gap": 54.6, "skills": {"place_value": 24.0, "number_line": 27.7, "mult_facts": 28.2, "division": 37.6, "fractions_basic": 52.7, "fraction_ops": 59.4, "decimals": 51.6, "percents": 61.8, "negative_numbers": 38.1, "ratios": 67.0, "expressions": 46.0, "linear_equations": 61.3}, "teachers_per_100": 6.1}, {"id": "andijan", "name": {"en": "Andijan", "uz": "Andijon", "ru": "Андижан"}, "tile": [7, 1, 1, 1], "rural_share": 0.48, "students": 634700, "open": {"schools": 834, "private_schools": 37, "students": 634700, "teachers": 46300, "students_per_teacher": 13.7, "students_per_school": 761, "private_share": 4.4}, "gap": 43.3, "trend": [47.1, 45.2, 43.3], "urban_gap": 35.5, "rural_gap": 51.1, "skills": {"place_value": 22.3, "number_line": 27.5, "mult_facts": 26.4, "division": 34.0, "fractions_basic": 50.1, "fraction_ops": 52.1, "decimals": 49.6, "percents": 61.0, "negative_numbers": 38.0, "ratios": 59.1, "expressions": 43.5, "linear_equations": 56.5}, "teachers_per_100": 4.5}, {"id": "fergana", "name": {"en": "Fergana", "uz": "Farg'ona", "ru": "Фергана"}, "tile": [6, 2, 2, 1], "rural_share": 0.57, "students": 733400, "open": {"schools": 1119, "private_schools": 121, "students": 733400, "teachers": 60600, "students_per_teacher": 12.1, "students_per_school": 655, "private_share": 10.8}, "gap": 44.8, "trend": [52.3, 48.6, 44.8], "urban_gap": 36.7, "rural_gap": 52.9, "skills": {"place_value": 25.1, "number_line": 30.0, "mult_facts": 31.4, "division": 34.7, "fractions_basic": 49.1, "fraction_ops": 55.8, "decimals": 50.0, "percents": 63.9, "negative_numbers": 37.8, "ratios": 60.7, "expressions": 43.3, "linear_equations": 56.3}, "teachers_per_100": 5.5}, {"id": "kashkadarya", "name": {"en": "Kashkadarya", "uz": "Qashqadaryo", "ru": "Кашкадарья"}, "tile": [3, 2, 2, 1], "rural_share": 0.66, "students": 688100, "open": {"schools": 1294, "private_schools": 31, "students": 688100, "teachers": 65100, "students_per_teacher": 10.6, "students_per_school": 532, "private_share": 2.4}, "gap": 52.3, "trend": [59.4, 55.8, 52.3], "urban_gap": 42.9, "rural_gap": 61.7, "skills": {"place_value": 27.9, "number_line": 33.8, "mult_facts": 35.6, "division": 40.5, "fractions_basic": 57.8, "fraction_ops": 67.0, "decimals": 56.6, "percents": 73.2, "negative_numbers": 44.1, "ratios": 73.1, "expressions": 53.3, "linear_equations": 65.0}, "teachers_per_100": 4.5}, {"id": "surkhandarya", "name": {"en": "Surkhandarya", "uz": "Surxondaryo", "ru": "Сурхандарья"}, "tile": [4, 3, 1, 1], "rural_share": 0.64, "students": 572800, "open": {"schools": 1003, "private_schools": 5, "students": 572800, "teachers": 52300, "students_per_teacher": 11.0, "students_per_school": 571, "private_share": 0.5}, "gap": 52.3, "trend": [59.1, 55.7, 52.3], "urban_gap": 42.9, "rural_gap": 61.7, "skills": {"place_value": 26.0, "number_line": 32.4, "mult_facts": 33.8, "division": 42.4, "fractions_basic": 56.1, "fraction_ops": 66.0, "decimals": 61.9, "percents": 73.9, "negative_numbers": 43.2, "ratios": 73.4, "expressions": 51.7, "linear_equations": 66.4}, "teachers_per_100": 5.2}], "classes": {"7B": {"id": "7B", "school": "School No. 14", "region_id": "syrdarya", "grade": 7, "students": [{"id": "s01", "name": "Ali A.", "mastery": {"place_value": 82, "number_line": 86, "mult_facts": 68, "division": 89, "fractions_basic": 21, "fraction_ops": 32, "decimals": 21, "percents": 20, "negative_numbers": 75, "ratios": 45, "expressions": 85, "linear_equations": 21}, "attendance": 0.85}, {"id": "s02", "name": "Madina K.", "mastery": {"place_value": 83, "number_line": 66, "mult_facts": 94, "division": 69, "fractions_basic": 72, "fraction_ops": 64, "decimals": 92, "percents": 93, "negative_numbers": 72, "ratios": 95, "expressions": 65, "linear_equations": 71}, "attendance": 0.85}, {"id": "s03", "name": "Jasur M.", "mastery": {"place_value": 67, "number_line": 82, "mult_facts": 51, "division": 47, "fractions_basic": 28, "fraction_ops": 33, "decimals": 39, "percents": 42, "negative_numbers": 65, "ratios": 31, "expressions": 38, "linear_equations": 38}, "attendance": 0.87}, {"id": "s04", "name": "Zarina R.", "mastery": {"place_value": 86, "number_line": 67, "mult_facts": 76, "division": 80, "fractions_basic": 51, "fraction_ops": 26, "decimals": 27, "percents": 45, "negative_numbers": 65, "ratios": 42, "expressions": 92, "linear_equations": 27}, "attendance": 0.85}, {"id": "s05", "name": "Bekzod S.", "mastery": {"place_value": 87, "number_line": 89, "mult_facts": 49, "division": 28, "fractions_basic": 32, "fraction_ops": 37, "decimals": 18, "percents": 50, "negative_numbers": 70, "ratios": 19, "expressions": 51, "linear_equations": 23}, "attendance": 0.81}, {"id": "s06", "name": "Dilnoza T.", "mastery": {"place_value": 65, "number_line": 81, "mult_facts": 83, "division": 96, "fractions_basic": 28, "fraction_ops": 32, "decimals": 22, "percents": 32, "negative_numbers": 76, "ratios": 44, "expressions": 85, "linear_equations": 44}, "attendance": 0.82}, {"id": "s07", "name": "Sardor N.", "mastery": {"place_value": 64, "number_line": 87, "mult_facts": 81, "division": 82, "fractions_basic": 93, "fraction_ops": 44, "decimals": 71, "percents": 18, "negative_numbers": 81, "ratios": 32, "expressions": 95, "linear_equations": 22}, "attendance": 0.91}, {"id": "s08", "name": "Nilufar Y.", "mastery": {"place_value": 66, "number_line": 69, "mult_facts": 65, "division": 92, "fractions_basic": 46, "fraction_ops": 45, "decimals": 29, "percents": 35, "negative_numbers": 88, "ratios": 19, "expressions": 91, "linear_equations": 39}, "attendance": 0.83}, {"id": "s09", "name": "Otabek X.", "mastery": {"place_value": 65, "number_line": 71, "mult_facts": 80, "division": 68, "fractions_basic": 88, "fraction_ops": 92, "decimals": 87, "percents": 75, "negative_numbers": 90, "ratios": 82, "expressions": 73, "linear_equations": 92}, "attendance": 0.86}, {"id": "s10", "name": "Malika Q.", "mastery": {"place_value": 79, "number_line": 79, "mult_facts": 90, "division": 93, "fractions_basic": 86, "fraction_ops": 74, "decimals": 69, "percents": 77, "negative_numbers": 34, "ratios": 64, "expressions": 30, "linear_equations": 50}, "attendance": 0.89}, {"id": "s11", "name": "Javohir A.", "mastery": {"place_value": 77, "number_line": 65, "mult_facts": 69, "division": 73, "fractions_basic": 82, "fraction_ops": 72, "decimals": 87, "percents": 67, "negative_numbers": 48, "ratios": 81, "expressions": 46, "linear_equations": 41}, "attendance": 0.84}, {"id": "s12", "name": "Sevara K.", "mastery": {"place_value": 65, "number_line": 76, "mult_facts": 81, "division": 96, "fractions_basic": 90, "fraction_ops": 85, "decimals": 95, "percents": 67, "negative_numbers": 68, "ratios": 76, "expressions": 82, "linear_equations": 74}, "attendance": 0.93}, {"id": "s13", "name": "Aziz M.", "mastery": {"place_value": 85, "number_line": 70, "mult_facts": 93, "division": 73, "fractions_basic": 73, "fraction_ops": 68, "decimals": 76, "percents": 96, "negative_numbers": 84, "ratios": 91, "expressions": 85, "linear_equations": 94}, "attendance": 0.85}, {"id": "s14", "name": "Gulnoza R.", "mastery": {"place_value": 89, "number_line": 89, "mult_facts": 92, "division": 81, "fractions_basic": 87, "fraction_ops": 64, "decimals": 74, "percents": 68, "negative_numbers": 64, "ratios": 67, "expressions": 86, "linear_equations": 87}, "attendance": 0.94}, {"id": "s15", "name": "Shohruh S.", "mastery": {"place_value": 91, "number_line": 66, "mult_facts": 73, "division": 81, "fractions_basic": 83, "fraction_ops": 72, "decimals": 67, "percents": 74, "negative_numbers": 67, "ratios": 91, "expressions": 66, "linear_equations": 72}, "attendance": 0.84}, {"id": "s16", "name": "Kamola T.", "mastery": {"place_value": 67, "number_line": 79, "mult_facts": 80, "division": 82, "fractions_basic": 72, "fraction_ops": 75, "decimals": 90, "percents": 94, "negative_numbers": 75, "ratios": 66, "expressions": 96, "linear_equations": 90}, "attendance": 0.94}, {"id": "s17", "name": "Doniyor N.", "mastery": {"place_value": 72, "number_line": 85, "mult_facts": 69, "division": 78, "fractions_basic": 37, "fraction_ops": 28, "decimals": 48, "percents": 40, "negative_numbers": 80, "ratios": 28, "expressions": 70, "linear_equations": 33}, "attendance": 0.96}, {"id": "s18", "name": "Mohira Y.", "mastery": {"place_value": 94, "number_line": 89, "mult_facts": 75, "division": 91, "fractions_basic": 83, "fraction_ops": 25, "decimals": 78, "percents": 37, "negative_numbers": 88, "ratios": 32, "expressions": 74, "linear_equations": 22}, "attendance": 0.84}, {"id": "s19", "name": "Islom X.", "mastery": {"place_value": 92, "number_line": 72, "mult_facts": 81, "division": 72, "fractions_basic": 74, "fraction_ops": 68, "decimals": 89, "percents": 72, "negative_numbers": 37, "ratios": 84, "expressions": 31, "linear_equations": 36}, "attendance": 0.85}, {"id": "s20", "name": "Shahzoda Q.", "mastery": {"place_value": 77, "number_line": 67, "mult_facts": 89, "division": 80, "fractions_basic": 86, "fraction_ops": 39, "decimals": 91, "percents": 43, "negative_numbers": 81, "ratios": 32, "expressions": 85, "linear_equations": 20}, "attendance": 0.86}, {"id": "s21", "name": "Temur A.", "mastery": {"place_value": 69, "number_line": 72, "mult_facts": 87, "division": 68, "fractions_basic": 37, "fraction_ops": 38, "decimals": 46, "percents": 45, "negative_numbers": 92, "ratios": 34, "expressions": 64, "linear_equations": 43}, "attendance": 0.91}, {"id": "s22", "name": "Laylo K.", "mastery": {"place_value": 85, "number_line": 95, "mult_facts": 74, "division": 89, "fractions_basic": 44, "fraction_ops": 35, "decimals": 39, "percents": 30, "negative_numbers": 82, "ratios": 24, "expressions": 89, "linear_equations": 51}, "attendance": 0.81}, {"id": "s23", "name": "Ulug'bek M.", "mastery": {"place_value": 96, "number_line": 95, "mult_facts": 70, "division": 86, "fractions_basic": 87, "fraction_ops": 66, "decimals": 77, "percents": 81, "negative_numbers": 38, "ratios": 68, "expressions": 18, "linear_equations": 49}, "attendance": 0.79}, {"id": "s24", "name": "Robiya R.", "mastery": {"place_value": 82, "number_line": 80, "mult_facts": 71, "division": 95, "fractions_basic": 34, "fraction_ops": 40, "decimals": 29, "percents": 28, "negative_numbers": 79, "ratios": 34, "expressions": 74, "linear_equations": 26}, "attendance": 0.92}]}}};
+</script>
+<script>
+"use strict";
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+var __objRest = (source, exclude) => {
+  var target = {};
+  for (var prop in source)
+    if (__hasOwnProp.call(source, prop) && exclude.indexOf(prop) < 0)
+      target[prop] = source[prop];
+  if (source != null && __getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(source)) {
+      if (exclude.indexOf(prop) < 0 && __propIsEnum.call(source, prop))
+        target[prop] = source[prop];
+    }
+  return target;
+};
+var _a, _b, _c, _d, _e;
+const D = window.EDUZEER_DATA;
+const SK = {};
+D.skills.forEach((s) => SK[s.id] = s);
+const sn = (id) => SK[id] ? SK[id].name.uz : id;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const L = "ABCD";
+const BSB = [
+  ["3x + 5 = 20,  x = ?", ["5", "15", "25/3", "8"], "A", "linear_equations", "teng"],
+  ["2(x − 4) = 10,  x = ?", ["7", "9", "3", "14"], "B", "linear_equations", "teng"],
+  ["x/2 + 1/3 = 5/6,  x = ?", ["1", "1/2", "2/3", "3/2"], "A", "fraction_ops", "kasr"],
+  ["5a + 3a − 2a = ?", ["6a", "10a", "6", "4a"], "A", "expressions", "ifoda"],
+  ["1/4 + 2/3 = ?", ["3/12", "11/12", "2/12", "3/7"], "B", "fraction_ops", "kasr"],
+  ["−7 + 4 = ?", ["−3", "3", "−11", "11"], "A", "negative_numbers", "manfiy"],
+  ["(−3) · (−4) = ?", ["12", "−12", "−7", "7"], "A", "negative_numbers", "manfiy"],
+  ["80 ning 25% i = ?", ["25", "32", "20", "55"], "C", "percents", "foiz"],
+  ["a = −2 bo'lsa, 3a + 7 = ?", ["13", "−1", "−13", "1"], "D", "expressions", "ifoda"],
+  ["3/5 · 10 = ?", ["3/50", "6", "13/5", "2"], "B", "fraction_ops", "kasr"],
+  ["x − 2/5 = 3/10,  x = ?", ["1/5", "1/10", "7/10", "5/15"], "C", "fraction_ops", "kasr"],
+  ["−12 : 3 − 2 = ?", ["6", "−4", "−2", "−6"], "D", "negative_numbers", "manfiy"],
+  ["Tomoni 7 sm kvadrat perimetri", ["28 sm", "49 sm", "14 sm", "21 sm"], "A", "mult_facts", "hisob"],
+  ["0,6 + 0,25 = ?", ["0,31", "0,85", "0,625", "8,5"], "B", "decimals", "onli"],
+  ["2 : 3 nisbat, jami 25 ta. Bo'laklar?", ["12 va 13", "5 va 20", "15 va 10", "10 va 15"], "D", "ratios", "nisbat"],
+  ["(2/3) · x = 8,  x = ?", ["12", "6", "16/3", "24"], "A", "fraction_ops", "kasr"],
+  ["4,5 · 2 = ?", ["9", "8,10", "90", "6,5"], "A", "decimals", "onli"],
+  ["3x − 7 = 2x + 5,  x = ?", ["−2", "12", "2", "−12"], "B", "linear_equations", "teng"],
+  ["5/6 − 1/4 = ?", ["4/10", "1/2", "7/12", "4/2"], "C", "fraction_ops", "kasr"],
+  ["48 : 6 + 3 · 4 = ?", ["20", "44", "36", "14"], "A", "expressions", "tartib"]
+].map(([q, o, k, skill, cat]) => ({ q, o, k, skill, cat }));
+const ALI = "ABCADBACDBACABDCABDB";
+const CAT = { kasr: ["Kasrlar", "var(--pinkbg)", "var(--pink)"], manfiy: ["Manfiy sonlar", "var(--ld3)", "var(--amber)"], tartib: ["Amallar tartibi", "var(--panel)", "var(--soft)"], teng: ["Tenglamalar", "var(--panel)", "var(--blue)"], ifoda: ["Algebraik ifodalar", "var(--panel)", "var(--blue)"], foiz: ["Foizlar", "var(--panel)", "var(--blue)"], hisob: ["Hisoblash", "var(--panel)", "var(--blue)"], onli: ["O'nli kasrlar", "var(--panel)", "var(--blue)"], nisbat: ["Nisbatlar", "var(--panel)", "var(--blue)"] };
+const EXPLAIN = {
+  3: "x/2 = 5/6 − 1/3 = 5/6 − 2/6 = 3/6 = 1/2, demak x = 1. Ali kasrlarni umumiy maxrajga keltirmagan.",
+  5: "Maxrajlar har xil: 1/4 = 3/12, 2/3 = 8/12, yig'indi 11/12. Ali surat va maxrajlarni alohida qo'shgan (1+2)/(4+3).",
+  6: "Sonlar o'qida −7 dan 4 qadam o'ngga: −3. Ali ishorani tashlab yuborgan.",
+  11: "x = 3/10 + 2/5 = 3/10 + 4/10 = 7/10. Ali suratlarni ayirgan.",
+  12: "Avval bo'lish: −12 : 3 = −4, keyin −4 − 2 = −6. Ali ishorada adashgan.",
+  16: "x = 8 : (2/3) = 8 · 3/2 = 12. Ali bo'lish o'rniga ko'paytirgan.",
+  19: "5/6 = 10/12, 1/4 = 3/12, ayirma 7/12. Ali suratlar va maxrajlarni alohida ayirgan.",
+  20: "Avval bo'lish va ko'paytirish: 8 + 12 = 20. Ali chapdan o'ngga ketma-ket hisoblagan."
+};
+const PLAN = [
+  ["Butun sonlar ustida amallar (takror)", "negative_numbers"],
+  ["Kasrlar bilan amallar (takror)", "fraction_ops"],
+  ["Algebraik ifodalar", "expressions"],
+  ["O'xshash hadlarni ixchamlash", "expressions"],
+  ["Bir noma'lumli chiziqli tenglama", "linear_equations"],
+  ["Tenglama yordamida masala yechish", "linear_equations", "BSB-1"],
+  ["Natural ko'rsatkichli daraja", "mult_facts"],
+  ["Birhadlar", "expressions"],
+  ["1-chorak takrori", "linear_equations", "ChSB-1"],
+  ["Ko'phadlar", "expressions"],
+  ["Ko'phadlarni qo'shish va ayirish", "expressions"],
+  ["Ko'phadni birhadga ko'paytirish", "expressions", "BSB-2"],
+  ["Ko'phadni ko'phadga ko'paytirish", "expressions"],
+  ["Qisqa ko'paytirish formulalari", "expressions"],
+  ["Funksiya tushunchasi", "linear_equations"],
+  ["Chiziqli funksiya va grafigi", "linear_equations", "ChSB-2"]
+];
+const SAMPLE_TASKS = [
+  { q: "Ixchamlang: 4x + 3y − x + 2y", a: "3x + 5y", t: "O'xshash hadlarni ixchamlash" },
+  { q: "Yeching: 5x − 8 = 2x + 7", a: "x = 5", t: "Bir noma'lumli chiziqli tenglama" },
+  { q: "(3a²b) · (−2ab³) ko'paytmani toping", a: "−6a³b⁴", t: "Birhadlar" },
+  { q: "(2x² − 3x + 1) + (x² + 4x − 5) ni soddalashtiring", a: "3x² + x − 4", t: "Ko'phadlarni qo'shish va ayirish" },
+  { q: "2x(3x − 4) ni ko'phad shakliga keltiring", a: "6x² − 8x", t: "Ko'phadni birhadga ko'paytirish" }
+];
+const CORPUS = [
+  ["Madina", "Kuz mening sevimli faslim. Kuzda daraxtlar sariq va qizil rangga kiradi. Bog'larda olma va uzum pishadi. Havo salqin bo'ladi va yomg'ir tez-tez yog'adi. Men kuzda maktabga borishni yaxshi ko'raman."],
+  ["Jasur", "Mening sevimli faslim yoz. Yozda ta'til bo'ladi va men qishloqqa buvimning oldiga boraman. U yerda daryoda cho'milamiz va tarvuz yeymiz. Kechqurun osmonda yulduzlar ko'p bo'ladi."],
+  ["Zarina", "Bahor eng go'zal fasl. Bahorda tabiat uyg'onadi, daraxtlar gullaydi va qushlar qaytib keladi. Navro'z bayramida sumalak pishiramiz. Bahor menga yangi kuch beradi."],
+  ["Bekzod", "Qish mening sevimli faslim. Qishda qor yog'adi va biz qorbo'ron o'ynaymiz. Yangi yil bayrami ham qishda bo'ladi. Uyda issiq choy ichib kitob o'qish yoqimli."],
+  ["Dilnoza", "Men kuzni yaxshi ko'raman. Kuzda daraxtlar sariq va qizil rangga kiradi. Bog'larda olma va uzum pishadi. Havo salqin bo'ladi. Kuzda maktab boshlanadi va do'stlarimni ko'raman."],
+  ["Sardor", "Yoz faslini sevaman, chunki yozda kunlar uzun bo'ladi. Do'stlarim bilan futbol o'ynayman va velosiped haydayman. Yozda mevalar juda ko'p bo'ladi."]
+];
+const SAMPLE_ESSAY = "Kuz mening sevimli faslim. Kuzda daraxtlar sariq va qizil rangga kiradi. Bog'larda olma va uzum pishadi. Havo salqin bo'ladi va yomg'ir yog'adi. Shuningdek, kuz insonga chuqur mulohaza qilish, o'tgan kunlarni qadrlash va kelajakka umid bilan qarash imkonini beradi.";
+const desc = (id) => {
+  const o = /* @__PURE__ */ new Set();
+  for (const s of D.skills) if (s.prereq.includes(id)) {
+    o.add(s.id);
+    desc(s.id).forEach((x) => o.add(x));
+  }
+  return o;
+};
+const anc = (id) => {
+  const o = /* @__PURE__ */ new Set();
+  for (const p of SK[id].prereq) {
+    o.add(p);
+    anc(p).forEach((x) => o.add(x));
+  }
+  return o;
+};
+function rootCauses(m) {
+  const f = new Set(Object.keys(m).filter((s) => m[s] < D.threshold));
+  return [...f].filter((s) => !SK[s].prereq.some((p) => f.has(p))).sort((a, b) => [...desc(b)].filter((x) => f.has(x)).length - [...desc(a)].filter((x) => f.has(x)).length);
+}
+function implied(ans) {
+  const o = /* @__PURE__ */ new Set();
+  for (const s in ans) if (ans[s]) anc(s).forEach((x) => o.add(x));
+  return o;
+}
+function nextSkill(ans, target = "linear_equations") {
+  const imp = implied(ans);
+  const visit = (s) => {
+    if (imp.has(s) && !(s in ans)) return null;
+    if (!(s in ans)) return s;
+    if (ans[s]) return null;
+    for (const p of SK[s].prereq) {
+      const f = visit(p);
+      if (f) return f;
+    }
+    return null;
+  };
+  return visit(target);
+}
+function diagnose(ans, target = "linear_equations") {
+  const nx = nextSkill(ans, target), imp = implied(ans);
+  const mastered = /* @__PURE__ */ new Set([...Object.keys(ans).filter((s) => ans[s]), ...imp]);
+  const failed = Object.keys(ans).filter((s) => !ans[s]);
+  const roots = failed.filter((s) => SK[s].prereq.every((p) => mastered.has(p))).sort((a, b) => desc(b).size - desc(a).size);
+  return { done: !nx, next_skill: nx, root_causes: roots, failed, mastered: [...mastered] };
+}
+function classSummary(c) {
+  const st = c.students, gap = {};
+  for (const s of D.skills) gap[s.id] = Math.round(100 * st.filter((x) => x.mastery[s.id] < D.threshold).length / st.length);
+  const groups = {}, per = [];
+  for (const x of st) {
+    const r = rootCauses(x.mastery);
+    per.push({ id: x.id, name: x.name, root_causes: r, attendance: x.attendance });
+    if (r.length) (groups[r[0]] = groups[r[0]] || []).push(x.name);
+  }
+  return { id: c.id, size: st.length, skill_gap_pct: gap, groups: Object.fromEntries(Object.entries(groups).sort((a, b) => b[1].length - a[1].length)), students: per };
+}
+function national() {
+  const R = D.regions, tot = R.reduce((a, r) => a + r.students, 0), sg = {};
+  for (const s of D.skills) sg[s.id] = +(R.reduce((a, r) => a + r.skills[s.id] * r.students, 0) / tot).toFixed(1);
+  return { national_gap: +(R.reduce((a, r) => a + r.gap * r.students, 0) / tot).toFixed(1), students: tot, early_warnings: R.filter((r) => r.trend[2] > r.trend[0]).map((r) => ({ region_id: r.id, trend: r.trend })), skill_gap: sg, worst_regions: [...R].sort((a, b) => b.gap - a.gap).slice(0, 3).map((r) => r.id) };
+}
+const CLS = D.classes["7B"], CS = classSummary(CLS), ALI_ST = CLS.students[0];
+const lerp = (a, b, k) => Math.round(a + (b - a) * k);
+function heat(k) {
+  k = Math.max(0, Math.min(1, k));
+  const A = [143, 211, 255], M = [200, 163, 216], B = [255, 92, 138];
+  const [p, q, kk] = k < 0.5 ? [A, M, k * 2] : [M, B, (k - 0.5) * 2];
+  return `rgb(${lerp(p[0], q[0], kk)},${lerp(p[1], q[1], kk)},${lerp(p[2], q[2], kk)})`;
+}
+function masteryColor(v) {
+  return v < D.threshold ? heat(1 - v / D.threshold * 0.5) : `rgb(${lerp(200, 127, (v - 60) / 40)},${lerp(230, 224, (v - 60) / 40)},${lerp(215, 176, (v - 60) / 40)})`;
+}
+let S = { tab: "home", bsbMode: "ali", mine: {}, analyzed: false, ck: "photo", photoAns: null, week: 12, tasks: null, region: "syrdarya", color: "all", answers: {}, role: "teacher", chats: { tutor: [], teacher: [], analyst: [] }, draft: "", essay: "", textRes: null, approved: false, panel: "student", subs: null, selSub: null };
+let sampleFn = null, sampleState = "pending", busy = false, photoBlob = null;
+const VIEWS = ["home", "work", "bsb", "check", "plan", "teacher", "student", "parent", "map", "agents"];
+function route() {
+  const h = (location.hash || "#home").slice(1);
+  S.tab = VIEWS.includes(h) ? h : "home";
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + S.tab));
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.getAttribute("href") === "#" + S.tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+function go(tab) {
+  location.hash = tab;
+  route();
+  scrollTo(0, 0);
+}
+;
+"use strict";
+const Checker = /* @__PURE__ */ (() => {
+  function normalize(s) {
+    return String(s || "").replace(/[−–—]/g, "-").replace(/[·×∙]/g, "*").replace(/÷|:/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").replace(/(\d),(\d)/g, "$1.$2").replace(/\s+/g, "").toLowerCase();
+  }
+  function tokenize(s) {
+    const out = [];
+    for (let i = 0; i < s.length; ) {
+      const c = s[i];
+      if (/[0-9.]/.test(c)) {
+        let j = i;
+        while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        out.push({ t: "num", v: parseFloat(s.slice(i, j)) });
+        i = j;
+      } else if (/[a-z]/.test(c)) {
+        out.push({ t: "var", v: c });
+        i++;
+      } else if ("+-*/^()".includes(c)) {
+        out.push({ t: c });
+        i++;
+      } else throw new Error("bad char " + c);
+    }
+    const res = [];
+    out.forEach((tok, k) => {
+      const prev = res[res.length - 1];
+      const ends = prev && (prev.t === "num" || prev.t === "var" || prev.t === ")");
+      const starts = tok.t === "num" || tok.t === "var" || tok.t === "(";
+      if (k > 0 && ends && starts) res.push({ t: "*" });
+      res.push(tok);
+    });
+    return res;
+  }
+  function parse(s) {
+    const toks = tokenize(s);
+    let i = 0;
+    const peek = () => toks[i], take = (t) => toks[i] && toks[i].t === t ? toks[i++] : null;
+    function expr() {
+      let f2 = term();
+      for (; ; ) {
+        if (take("+")) {
+          const a = f2, b = term();
+          f2 = (e) => a(e) + b(e);
+        } else if (take("-")) {
+          const a = f2, b = term();
+          f2 = (e) => a(e) - b(e);
+        } else return f2;
+      }
+    }
+    function term() {
+      let f2 = unary();
+      for (; ; ) {
+        if (take("*")) {
+          const a = f2, b = unary();
+          f2 = (e) => a(e) * b(e);
+        } else if (take("/")) {
+          const a = f2, b = unary();
+          f2 = (e) => a(e) / b(e);
+        } else return f2;
+      }
+    }
+    function unary() {
+      if (take("-")) {
+        const a = unary();
+        return (e) => -a(e);
+      }
+      if (take("+")) return unary();
+      return power();
+    }
+    function power() {
+      const base = atom();
+      if (take("^")) {
+        const ex = unary();
+        return (e) => Math.pow(base(e), ex(e));
+      }
+      return base;
+    }
+    function atom() {
+      const t = peek();
+      if (!t) throw new Error("unexpected end");
+      if (t.t === "num") {
+        i++;
+        return () => t.v;
+      }
+      if (t.t === "var") {
+        i++;
+        return (e) => e[t.v];
+      }
+      if (take("(")) {
+        const f2 = expr();
+        if (!take(")")) throw new Error("missing )");
+        return f2;
+      }
+      throw new Error("unexpected " + t.t);
+    }
+    const f = expr();
+    if (i !== toks.length) throw new Error("extra input");
+    return f;
+  }
+  function valuePart(s) {
+    const m = /^([a-z])=(.+)$/.exec(s);
+    return m ? m[2] : s;
+  }
+  const POINTS = [{ x: 1.7, y: -2.3, a: 0.9, b: 1.3 }, { x: -0.6, y: 3.1, a: -1.4, b: 0.7 }, { x: 2.9, y: 0.4, a: 2.2, b: -1.9 }];
+  function same(student, expected) {
+    try {
+      const s = valuePart(normalize(student)), e = valuePart(normalize(expected));
+      if (!s) return false;
+      const fs = parse(s), fe = parse(e);
+      return POINTS.every((p) => {
+        const a = fs(p), b = fe(p);
+        return Number.isFinite(a) && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+      });
+    } catch (err) {
+      return false;
+    }
+  }
+  function checkAnswers(tasks, answers, known) {
+    const problems = tasks.map((t) => {
+      const typed = String(answers[t.n] || "").trim();
+      const solution = known[t.n] && known[t.n].err.solution;
+      if (typed && same(typed, t.a)) return { n: t.n, correct: true, student_answer: typed, error_step: null, error_type: null, explanation: null, hint: null, solution, prerequisite: null };
+      const k = known[t.n] && known[t.n].err;
+      if (!typed) return { n: t.n, correct: false, student_answer: null, error_step: null, error_type: "Javob yozilmagan", explanation: "Bu misolga javob yozilmagan.", hint: k ? k.hint : null, solution, prerequisite: null };
+      if (k && same(typed, k.student_answer)) return { n: t.n, correct: false, student_answer: typed, error_step: k.error_step, error_type: k.error_type, explanation: k.explanation, hint: k.hint, solution, prerequisite: k.prerequisite };
+      return { n: t.n, correct: false, student_answer: typed, error_step: typed, error_type: "Javob noto'g'ri", explanation: "Javobingiz to'g'ri javobga teng chiqmadi. Yechimni bosqichma-bosqich qayta tekshirib chiqing.", hint: k ? k.hint : null, solution, prerequisite: k ? k.prerequisite : null };
+    });
+    const ok = problems.filter((p) => p.correct).length;
+    const pre = [...new Set(problems.map((p) => p.prerequisite).filter(Boolean))];
+    const summary = ok === problems.length ? `Barakalla! ${problems.length} ta misolning hammasi to'g'ri.` : `${problems.length} ta misoldan ${ok} tasi to'g'ri.${pre.length ? " Takrorlab oling: " + pre.join("; ") + "." : ""}`;
+    return { problems, summary };
+  }
+  return { normalize, same, checkAnswers };
+})();
+if (typeof module !== "undefined") module.exports = Checker;
+;
+"use strict";
+const API = { user: null, available: /^https?:$/.test(location.protocol) };
+const USER_KEY = "eduzeer.user";
+function rememberUser() {
+  try {
+    if (API.user) localStorage.setItem(USER_KEY, JSON.stringify(API.user));
+    else localStorage.removeItem(USER_KEY);
+  } catch (e) {
+  }
+}
+async function api(path, { method = "GET", body } = {}) {
+  const r = await fetch("/api/" + path, {
+    method,
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: body === void 0 ? void 0 : JSON.stringify(body)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && API.user && path !== "login" && path !== "password") {
+    API.user = null;
+    rememberUser();
+    afterAuthChange();
+  }
+  if (!r.ok) {
+    const e = new Error(d.error || "Server javob bermadi");
+    e.status = r.status;
+    throw e;
+  }
+  return d;
+}
+async function signIn(username, password) {
+  const d = await api("login", { method: "POST", body: { username, password } });
+  API.user = d.user;
+  rememberUser();
+  await afterAuthChange();
+}
+async function signOut() {
+  try {
+    await api("logout", { method: "POST" });
+  } catch (e) {
+  }
+  API.user = null;
+  rememberUser();
+  S.subs = JSON.parse(JSON.stringify(SEED_SUBS));
+  afterAuthChange();
+}
+const signedIn = (role) => !!API.user && (!role || API.user.role === role);
+function toSub(item) {
+  const d = new Date(item.createdAt);
+  return {
+    id: item.id,
+    server: true,
+    mine: !!API.user && item.owner === API.user.username,
+    student: item.studentName,
+    time: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"),
+    result: item.result,
+    approved: item.approved,
+    comment: item.comment,
+    open: item.open,
+    checkedBy: item.checkedBy,
+    photo: item.hasPhoto ? "/api/photos/" + encodeURIComponent(item.id) : null
+  };
+}
+async function syncSubs() {
+  if (!API.user) return;
+  try {
+    const { items } = await api("submissions");
+    const server = items.map(toSub);
+    const demo = API.user.role === "teacher" ? (S.subs || []).filter((s) => s.demo) : [];
+    S.subs = server.concat(demo.length ? demo : API.user.role === "teacher" ? JSON.parse(JSON.stringify(SEED_SUBS)) : []);
+    const sel = S.subs.find((x) => x.id === S.selSub);
+    if (server.length && (!sel || sel.demo)) S.selSub = server[0].id;
+    renderWork();
+  } catch (e) {
+    console.warn("sync failed", e);
+  }
+}
+async function saveSubmission(result, { studentName, checkedBy, proof, answers, photoBlob: photoBlob2 }) {
+  const _a2 = result, { proof: _ignored } = _a2, plain = __objRest(_a2, ["proof"]);
+  const photo = photoBlob2 ? { mime: photoBlob2.type || "image/jpeg", data: await blobToB64(photoBlob2) } : void 0;
+  const { item } = await api("submissions", { method: "POST", body: { result: plain, studentName, checkedBy, proof, answers, photo } });
+  await syncSubs();
+  return item;
+}
+async function updateSubmission(id, fields) {
+  try {
+    await api("submissions/" + encodeURIComponent(id), { method: "PATCH", body: fields });
+  } catch (e) {
+    $("wtNote").textContent = "O'zgarish saqlanmadi: " + e.message;
+  }
+}
+function renderAuth() {
+  $("authBtn").hidden = !API.available;
+  $("authBtn").textContent = API.user ? `${API.user.name} · Chiqish` : "Kirish";
+  $("authBtn").setAttribute("aria-label", API.user ? "Tizimdan chiqish" : "Tizimga kirish");
+  $("pwBtn").hidden = !API.user;
+  document.querySelectorAll("[data-panel]").forEach((b) => {
+    b.hidden = !!API.user && b.dataset.panel !== API.user.role;
+  });
+  $("sim").textContent = API.user ? API.user.role === "teacher" ? "Ustoz, 7B sinf" : "O'quvchi, 7B sinf" : "Demo versiya";
+}
+async function afterAuthChange() {
+  renderAuth();
+  if (typeof renderTelegram === "function") renderTelegram();
+  if (API.user) {
+    setPanel(API.user.role);
+    await syncSubs();
+  } else renderWork();
+}
+function openDlg(id, focusId) {
+  const dlg = $(id);
+  dlg.querySelector("form").reset();
+  dlg.querySelector(".err").textContent = "";
+  if (dlg.showModal) dlg.showModal();
+  else dlg.setAttribute("open", "");
+  $(focusId).focus();
+}
+function closeDlg(id) {
+  const dlg = $(id);
+  if (dlg.close) dlg.close();
+  else dlg.removeAttribute("open");
+}
+async function initAuth() {
+  try {
+    API.user = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+  } catch (e) {
+    API.user = null;
+  }
+  renderAuth();
+  $("authBtn").onclick = () => {
+    if (API.user) signOut();
+    else openDlg("loginDlg", "loginUser");
+  };
+  $("pwBtn").onclick = () => openDlg("pwDlg", "pwOld");
+  $("loginCancel").onclick = () => closeDlg("loginDlg");
+  $("pwCancel").onclick = () => closeDlg("pwDlg");
+  document.querySelectorAll("[data-demo]").forEach((b) => b.onclick = () => {
+    const [u, p] = b.dataset.demo.split(":");
+    $("loginUser").value = u;
+    $("loginPass").value = p;
+  });
+  $("loginForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const go2 = $("loginGo");
+    go2.disabled = true;
+    $("loginErr").textContent = "";
+    try {
+      await signIn($("loginUser").value, $("loginPass").value);
+      closeDlg("loginDlg");
+    } catch (err) {
+      $("loginErr").textContent = err.status === 404 ? "Kirish faqat sayt serverda ochilganda ishlaydi (netlify dev yoki onlayn)." : err.message;
+    }
+    go2.disabled = false;
+  };
+  $("pwForm").onsubmit = async (e) => {
+    e.preventDefault();
+    if ($("pwNew").value !== $("pwNew2").value) {
+      $("pwErr").textContent = "Yangi parollar bir xil emas";
+      return;
+    }
+    try {
+      await api("password", { method: "POST", body: { oldPassword: $("pwOld").value, newPassword: $("pwNew").value } });
+      closeDlg("pwDlg");
+      $("sim").textContent = "Parol o'zgartirildi";
+    } catch (err) {
+      $("pwErr").textContent = err.message;
+    }
+  };
+  if (!API.available) return;
+  try {
+    const d = await (await fetch("/api/login")).json();
+    $("demoBox").hidden = !d.demo;
+  } catch (e) {
+    $("demoBox").hidden = true;
+  }
+  try {
+    const d = await api("me");
+    API.user = d.user;
+  } catch (e) {
+    API.user = null;
+  }
+  rememberUser();
+  await afterAuthChange();
+}
+;
+"use strict";
+const Export = /* @__PURE__ */ (() => {
+  function gradeOf(correct, total) {
+    const p = total ? 100 * correct / total : 0;
+    return p >= 86 ? 5 : p >= 71 ? 4 : p >= 56 ? 3 : 2;
+  }
+  function cell(v) {
+    let s = v == null ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  const KIND = { ai: "AI", manual: "qo'lda", typed: "yozma javob" };
+  function toCsv(subs, { topic = "", date = /* @__PURE__ */ new Date() } = {}) {
+    const day = date.toISOString().slice(0, 10);
+    const rows = [["O'quvchi", "Sana", "Mavzu", "To'g'ri", "Jami", "Baho (5 ballik)", "Qanday tekshirildi", "Ustoz tasdiqladi", "Ustoz izohi"]];
+    subs.forEach((s) => {
+      const ok = s.result.problems.filter((p) => p.correct).length, all = s.result.problems.length;
+      rows.push([s.student, day, topic, ok, all, gradeOf(ok, all), KIND[s.checkedBy] || "", s.approved ? "ha" : "yo'q", s.comment || ""]);
+    });
+    return "\uFEFF" + rows.map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
+  }
+  return { gradeOf, cell, toCsv };
+})();
+function downloadClassCsv() {
+  const real = (S.subs || []).filter((s) => !s.demo);
+  const list = real.length ? real : S.subs || [];
+  const csv = Export.toCsv(list, { topic: WORK.title });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `7B_amaliy_ish_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
+  $("wtNote").textContent = `${list.length} ta o'quvchi natijasi yuklab olindi${real.length ? "" : " (hozircha namuna ishlar)"}. Faylni Excel'da ochib, baholarni eMaktab jurnaliga ko'chiring.`;
+}
+if (typeof module !== "undefined") module.exports = Export;
+;
+"use strict";
+const TG = { enabled: false, bot: null };
+async function loadTelegram() {
+  if (!API.available) return renderTelegram();
+  try {
+    Object.assign(TG, await (await fetch("/api/telegram/status")).json());
+  } catch (e) {
+    TG.enabled = false;
+  }
+  renderTelegram();
+}
+function renderTelegram() {
+  const student = signedIn("student"), teacher = signedIn("teacher");
+  $("tgLinkBtn").hidden = !(TG.enabled && TG.bot && student);
+  $("wtTgSend").hidden = !(TG.enabled && TG.bot && teacher);
+  $("wtTgSetup").hidden = !(TG.enabled && !TG.bot && teacher);
+  $("tgInfo").textContent = !TG.enabled ? "Telegram bot hali sozlanmagan. Hozircha chapda namuna ko'rsatilgan." : !TG.bot ? 'Ustoz botni bir marta ulashi kerak (Amaliy ish sahifasida "Telegram botni ulash").' : student ? `Havolani ota-onangizga yuboring. U @${TG.bot} botida Start'ni bossa, hisobotlar unga keladi. Havola 24 soat va bir marta ishlaydi.` : `Bot: @${TG.bot}. Havolani olish uchun o'quvchi sifatida tizimga kiring.`;
+}
+async function telegramLink() {
+  try {
+    const d = await api("telegram/link", { method: "POST", body: {} });
+    $("tgOpen").href = d.url;
+    $("tgOpen").hidden = false;
+    $("tgInfo").textContent = `Havola tayyor (${d.hours} soat amal qiladi): ${d.url}`;
+  } catch (e) {
+    $("tgInfo").textContent = e.message;
+  }
+}
+async function telegramSetup() {
+  try {
+    const d = await api("telegram/setup", { method: "POST", body: {} });
+    TG.bot = d.bot;
+    $("wtNote").textContent = `Telegram bot ulandi: @${d.bot}.`;
+    renderTelegram();
+  } catch (e) {
+    $("wtNote").textContent = e.message;
+  }
+}
+async function telegramSend() {
+  try {
+    const d = await api("telegram/send", { method: "POST", body: {} });
+    $("wtNote").textContent = d.parents ? `Hisobot ${d.sent} ta ota-onaga yuborildi.` : "Hali hech bir ota-ona botga ulanmagan.";
+  } catch (e) {
+    $("wtNote").textContent = e.message;
+  }
+}
+;
+"use strict";
+function renderHome() {
+  $("heroQs").innerHTML = BSB.slice(0, 7).map((q, i) => `<div class="ln">${i + 1}. ${esc(q.q)}</div>`).join("") + `<div class="ln">…</div><div class="ln">20. ${esc(BSB[19].q)}</div>`;
+  $("heroAns").innerHTML = BSB.slice(0, 10).map((q, i) => {
+    const ok = ALI[i] === q.k;
+    return `<div class="ln ${ok ? "ok" : "bad"}">${i + 1}. ${ALI[i]} ${ok ? "✓" : "✗"}</div>`;
+  }).join("") + `<div class="ln">…</div>`;
+  const feats = [["work", "Amaliy ish", "Daftarni rasmga oling va qaysi qatorda adashganini ko'ring", "var(--pink)", "✎"], ["bsb", "Alining BSB'si", "12 ta to'g'ri javobdan ko'ra 8 ta xato ko'proq gapiradi", "var(--pink)", "12"], ["check", "Uy vazifasi", "Ko'chirilganmi, AI yozganmi, shuni tekshiradi", "var(--purple)", "✓"], ["plan", "Yillik reja", "Vazifalar faqat o'tilgan mavzulardan", "var(--blue)", "0"], ["teacher", "Ustoz paneli", "Sinfda kim nimada qiynalayotgani", "var(--purple)", "7B"], ["student", "O'quvchi", "O'z xatolari va o'sishi", "var(--green)", "↑"], ["parent", "Ota-ona", "Har hafta Telegram'da qisqa xabar", "var(--green)", "✉"], ["map", "Xarita", "Sinfdan butun respublikagacha", "var(--pink)", "14"], ["agents", "Yordamchi", "O'quvchiga, ustozga va vazirlikka", "var(--cyan)", "?"]];
+  $("featGrid").innerHTML = feats.map(([h, t, d, c, i]) => `<a class="card feat" href="#${h}"><span class="ico" style="background:${c}">${esc(i)}</span><h3>${esc(t)}</h3><span class="muted">${esc(d)}</span></a>`).join("");
+}
+;
+"use strict";
+function bsbAnswers() {
+  return S.bsbMode === "ali" ? [...ALI] : BSB.map((_, i) => S.mine[i] || null);
+}
+function renderBSB() {
+  $("modeAli").setAttribute("aria-pressed", S.bsbMode === "ali");
+  $("modeMe").setAttribute("aria-pressed", S.bsbMode === "me");
+  $("qlist").innerHTML = BSB.map((q) => `<li><b>${esc(q.q)}</b><br>${q.o.map((o, j) => `<span class="opt">${L[j]}) ${esc(o)}</span>`).join("")}</li>`).join("");
+  const ans = bsbAnswers(), me = S.bsbMode === "me";
+  $("ansTitle").textContent = me ? "2-varaq: Mening javoblarim" : "2-varaq: Alining javoblari, 7B";
+  $("ansgrid").innerHTML = BSB.map((q, i) => {
+    const a = ans[i], has = a != null, ok = a === q.k, cls = !has ? "" : ok ? "v" : "x";
+    const bub = me ? L.split("").map((l) => `<button type="button" data-q="${i}" data-l="${l}" class="${a === l ? "on" : ""}" aria-label="${i + 1}-savol ${l}">${l}</button>`).join("") : L.split("").map((l) => `<i class="${a === l ? "on" : ""}">${l}</i>`).join("");
+    const mark = me && !S.analyzed ? "" : has ? ok ? "✓" : "✗" : "—";
+    return `<div class="ans ${me && !S.analyzed ? "" : cls}"><span class="n">${i + 1}</span>${bub}<span class="m">${mark}</span></div>`;
+  }).join("");
+  $("ansgrid").querySelectorAll("button[data-q]").forEach((b) => b.onclick = () => {
+    S.mine = __spreadProps(__spreadValues({}, S.mine), { [b.dataset.q]: b.dataset.l });
+    S.analyzed = false;
+    renderBSB();
+  });
+  const correct = ans.filter((a, i) => a === BSB[i].k).length, answered = ans.filter((a) => a).length;
+  $("score").textContent = me && !S.analyzed ? `${answered}/20` : `${correct}/20`;
+  const wrongN = 20 - correct;
+  $("analyze").textContent = me && !S.analyzed ? "Tekshirish va tahlil" : `${wrongN} ta xatoni tahlil qilish`;
+  $("analyze").disabled = me && answered < 20;
+  $("analysis").classList.toggle("on", S.analyzed);
+  if (S.analyzed) renderAnalysis(ans);
+}
+function renderAnalysis(ans) {
+  const wrong = BSB.map((q, i) => __spreadProps(__spreadValues({}, q), { n: i + 1, a: ans[i] })).filter((q) => q.a !== q.k);
+  const correct = 20 - wrong.length, me = S.bsbMode === "me";
+  $("anTitle").textContent = wrong.length ? `${correct} emas, ${wrong.length} muhim` : "Xato yo'q!";
+  const g = {};
+  wrong.forEach((q) => (g[q.cat] = g[q.cat] || []).push(q.n));
+  const ent = Object.entries(g).sort((a, b) => b[1].length - a[1].length);
+  $("groups").innerHTML = ent.map(([c, ns]) => {
+    const [nm, bg, k] = CAT[c];
+    return `<div class="grp" style="--c:${bg};--k:${k}"><b class="n">${ns.length}</b><div><b style="font-size:19px">${esc(nm)}</b><br><span class="muted small">${ns.join(", ")}-savol${ns.length > 1 ? "lar" : ""}</span></div></div>`;
+  }).join("") || `<p>Barcha javoblar to'g'ri.</p>`;
+  $("anLine").textContent = ent.length && ent[0][1].length > 1 ? `${wrong.length} ta xatodan ${ent[0][1].length} tasining sababi bitta: ${CAT[ent[0][0]][0].toLowerCase()}.` : "";
+  let chain;
+  if (!me) {
+    const root = rootCauses(ALI_ST.mastery)[0];
+    chain = [["7-sinf", "Kasrli tenglamalar", "Xato", ""], ["6-sinf", sn("fraction_ops"), "Xato", ""], ["5-sinf", sn(root), "ILDIZ SABAB", "root"], ["5-sinf", sn("division"), "O'zlashtirilgan", "ok"]];
+  } else {
+    const wskills = new Set(wrong.map((q) => q.skill));
+    const m = {};
+    D.skills.forEach((s) => m[s.id] = wskills.has(s.id) ? 30 : 80);
+    const roots = rootCauses(m);
+    chain = roots.length ? [...[...anc(roots[0])].slice(0, 0)].concat([]) : [];
+    if (roots.length) {
+      const r = roots[0];
+      const above = [...desc(r)].filter((x) => wskills.has(x)).slice(0, 2);
+      chain = above.map((x) => [`${SK[x].grade}-sinf`, sn(x), "Xato", ""]).concat([[`${SK[r].grade}-sinf`, sn(r), "TAXMINIY ILDIZ", "root"]]);
+    }
+  }
+  $("chain").innerHTML = chain.length ? chain.map(([g2, n, st, cls]) => `<div class="ch ${cls}"><div><small>${esc(g2)}</small><b>${esc(n)}</b></div><b style="font-size:13px">${esc(st)}</b></div>`).join("") + (me ? `<p class="muted small">Ildizni aniqlashtirish uchun <a href="#student">moslashuvchan diagnostikadan</a> o'ting.</p>` : "") : `<p class="muted">Bo'shliq topilmadi.</p>`;
+  $("actions").innerHTML = me ? `Sizga zaif mavzu bo'yicha 10 daqiqalik mashq · o'qituvchiga guruh tavsiyasi · ota-onaga hisobot` : `<b>Ali:</b> 10 daqiqalik kasr mashqi (AI ustoz) · <b>O'qituvchi:</b> shu bo'shliqli ${CS.groups.fractions_basic ? CS.groups.fractions_basic.length : 8} o'quvchidan guruh · <b>Ota-ona:</b> Telegram hisobot`;
+  const skillId = "fraction_ops", reg = D.regions.find((r) => r.id === "syrdarya"), nat = national();
+  const lv = [["7B sinfi (Ali)", CS.skill_gap_pct[skillId], "var(--purple)"], ["Guliston shahri", 57, "var(--blue)"], ["Sirdaryo viloyati", Math.round(reg.skills[skillId]), "var(--pink)"], ["Respublika", Math.round(nat.skill_gap[skillId]), "var(--ink)"]];
+  $("zoom").innerHTML = lv.map(([n, v, c]) => `<div class="hbar" style="--c:${c}"><b style="color:var(--ink);font-size:16px">${esc(n)}</b><span class="t"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join("");
+}
+;
+"use strict";
+function setCk(m) {
+  S.ck = m;
+  $("ckPhoto").setAttribute("aria-pressed", m === "photo");
+  $("ckText").setAttribute("aria-pressed", m === "text");
+  $("ckPhotoPane").hidden = m !== "photo";
+  $("ckTextPane").hidden = m !== "text";
+}
+function renderPhotoRes() {
+  const box = $("photoRes");
+  const a = S.photoAns;
+  if (!a) {
+    box.innerHTML = `<h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p>`;
+    return;
+  }
+  const rows = BSB.map((q, i) => ({ n: i + 1, a: a.answers[i], ok: a.answers[i] === q.k, q }));
+  const correct = rows.filter((r) => r.ok).length, wrong = rows.filter((r) => !r.ok);
+  const g = {};
+  wrong.forEach((r) => (g[r.q.cat] = g[r.q.cat] || []).push(r.n));
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Natija: ${esc(a.name || "O'quvchi")}</h3><span class="ring" style="width:70px;height:70px;font-size:20px">${correct}/20</span></div>
+   <div>${Object.entries(g).sort((x, y) => y[1].length - x[1].length).map(([c, ns]) => `<span class="tag" style="--c:${CAT[c][2]};margin:0 6px 6px 0">${esc(CAT[c][0])}: ${ns.length}</span>`).join("")}</div>
+   <div class="scroll"><table class="res-t"><thead><tr><th>#</th><th>Javob</th><th>To'g'ri</th><th>Mavzu</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.n}</td><td>${esc(r.a || "—")}</td><td>${r.q.k}</td><td>${esc(sn(r.q.skill))}</td><td style="font-weight:800;color:${r.ok ? "#0E8A62" : "var(--pink)"}">${r.ok ? "✓" : "✗"}</td></tr>`).join("")}</tbody></table></div>
+   ${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}
+   <div class="approve"><button class="btn" id="approveBtn">${S.approved ? "Tasdiqlandi ✓" : "O'qituvchi sifatida tasdiqlash"}</button><span class="muted small">${S.approved ? "Baho saqlandi. Keyinchalik u eMaktab'ga o'zi tushadi." : "Eduzeer taklif qiladi, qarorni ustoz qiladi."}</span></div>`;
+  $("approveBtn").onclick = () => {
+    S.approved = !S.approved;
+    renderPhotoRes();
+  };
+}
+async function readPhoto() {
+  if (!photoBlob) return;
+  if (!sampleFn) {
+    $("photoNote").textContent = "Avtomatik tekshiruv hozir ishlamayapti. Namunani ko'rib turing.";
+    return;
+  }
+  $("readPhoto").disabled = true;
+  $("readPhoto").textContent = "O'qilmoqda…";
+  try {
+    const prompt = `This is a photo of a student's answer sheet for a 20-question multiple-choice test (options A, B, C, D). Read which option the student marked or wrote for each question 1-20. If a question is unanswered or unreadable, use null. Also read the student's name if written. Reply ONLY with JSON: {"name": string|null, "answers": [20 items, each "A"|"B"|"C"|"D"|null], "note": short Uzbek note about readability or null}`;
+    const v = await sampleFn.json(prompt, { images: [photoBlob], modelTier: "default" });
+    const arr = Array.isArray(v == null ? void 0 : v.answers) ? v.answers.slice(0, 20).map((x) => typeof x === "string" && /^[ABCD]$/i.test(x.trim()) ? x.trim().toUpperCase() : null) : [];
+    while (arr.length < 20) arr.push(null);
+    S.photoAns = { name: typeof (v == null ? void 0 : v.name) === "string" ? v.name.slice(0, 60) : null, answers: arr, note: typeof (v == null ? void 0 : v.note) === "string" ? v.note.slice(0, 240) : null };
+    S.approved = false;
+    renderPhotoRes();
+  } catch (e) {
+    $("photoNote").textContent = e && e.code === "rate_limited" ? "Hozir so'rov ko'p. Birozdan keyin yana urinib ko'ring." : "Rasmni o'qib bo'lmadi. Aniqroq rasm yuklang yoki namunadan foydalaning.";
+  }
+  $("readPhoto").disabled = false;
+  $("readPhoto").textContent = "AI bilan tekshirish";
+}
+const words = (t) => t.toLowerCase().replace(/[^a-z'ʻʼ‘’\u0400-\u04ff0-9\s]/gi, " ").split(/\s+/).filter(Boolean);
+function shingles(t, k = 3) {
+  const w = words(t), s = /* @__PURE__ */ new Set();
+  for (let i = 0; i + k <= w.length; i++) s.add(w.slice(i, i + k).join(" "));
+  return s;
+}
+function jacc(a, b) {
+  if (!a.size || !b.size) return 0;
+  let n = 0;
+  a.forEach((x) => {
+    if (b.has(x)) n++;
+  });
+  return n / Math.min(a.size, b.size);
+}
+function renderTextRes() {
+  const r = S.textRes, box = $("textRes");
+  if (!r) {
+    box.innerHTML = `<h3>Natija</h3><p class="muted">Natija shu yerda chiqadi.</p>`;
+    return;
+  }
+  const simC = r.sim >= 50 ? "var(--pink)" : r.sim >= 25 ? "var(--amber)" : "var(--green)";
+  const ai = r.ai;
+  box.innerHTML = `<h3>Natija</h3>
+   <div><b>Sinfdoshlar ishiga o'xshashlik: ${r.sim}%</b> ${r.simWho ? `<span class="muted">(eng yaqini: ${esc(r.simWho)})</span>` : ""}<div class="meter" style="--c:${simC};margin-top:6px"><i style="width:${r.sim}%"></i></div></div>
+   ${ai ? `<div><b>AI yozgan bo'lishi ehtimoli (taxminiy): ${ai.p}%</b><div class="meter" style="--c:var(--purple);margin-top:6px"><i style="width:${ai.p}%"></i></div>${ai.signals.length ? `<ul class="small" style="margin:8px 0 0;padding-left:18px">${ai.signals.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div>
+   ${ai.spell.length ? `<div><b>Imlo xatolari</b><div class="small" style="margin-top:4px">${ai.spell.map((s) => `<span class="tag" style="--c:var(--pink);margin:0 6px 6px 0">${esc(s.wrong)} → ${esc(s.right)}</span>`).join("")}</div></div>` : ""}
+   ${ai.feedback ? `<div class="card tint"><b>O'quvchiga fikr-mulohaza</b><p style="margin:6px 0 0">${esc(ai.feedback)}</p></div>` : ""}` : `<p class="note">${esc(r.aiNote || "AI tekshiruvi hozir ishlamayapti. O'xshashlik baribir hisoblandi.")}</p>`}
+   <div class="approve"><button class="btn" id="approveText">${S.approved ? "Tasdiqlandi ✓" : "O'qituvchi sifatida tasdiqlash"}</button><span class="muted small">Yakuniy qaror o'qituvchida.</span></div>`;
+  $("approveText").onclick = () => {
+    S.approved = !S.approved;
+    renderTextRes();
+  };
+}
+async function checkText() {
+  const t = $("essay").value.trim();
+  if (!t) return;
+  const sh = shingles(t);
+  let best = 0, who = "";
+  CORPUS.forEach(([n, x]) => {
+    const j = jacc(sh, shingles(x));
+    if (j > best) {
+      best = j;
+      who = n;
+    }
+  });
+  S.textRes = { sim: Math.round(best * 100), simWho: best > 0.05 ? who : "", ai: null };
+  S.approved = false;
+  renderTextRes();
+  if (!sampleFn) return;
+  $("checkText").disabled = true;
+  $("checkText").textContent = "AI tekshirmoqda…";
+  try {
+    const v = await sampleFn.json(`You check a 7th-grade student's Uzbek (Latin) essay. Estimate how likely it was written by AI (0-100) based on style: unusually polished vocabulary for a 7th grader, generic abstract phrases, uniform sentence structure. Be cautious; this is only a hint for the teacher. List up to 3 short signals in Uzbek. List up to 5 spelling mistakes as {wrong,right}. Give 2 sentences of kind feedback in Uzbek for the student. Reply ONLY JSON: {"ai_probability": number, "signals": [string], "spelling": [{"wrong": string, "right": string}], "feedback": string}
+
+ESSAY:
+${t.slice(0, 3e3)}`, { modelTier: "default" });
+    const p = Math.max(0, Math.min(100, Math.round(Number(v == null ? void 0 : v.ai_probability) || 0)));
+    S.textRes.ai = { p, signals: (Array.isArray(v == null ? void 0 : v.signals) ? v.signals : []).slice(0, 3).map(String), spell: (Array.isArray(v == null ? void 0 : v.spelling) ? v.spelling : []).slice(0, 5).filter((s) => s && s.wrong).map((s) => ({ wrong: String(s.wrong), right: String(s.right || "") })), feedback: typeof (v == null ? void 0 : v.feedback) === "string" ? v.feedback.slice(0, 500) : "" };
+  } catch (e) {
+    S.textRes.aiNote = "AI tekshiruvi hozir ishlamadi, lekin o'xshashlik natijasi tayyor.";
+  }
+  $("checkText").disabled = false;
+  $("checkText").textContent = "Tekshirish";
+  renderTextRes();
+}
+;
+"use strict";
+function renderPlan() {
+  $("week").value = S.week;
+  $("weekLbl").textContent = `${S.week}-hafta: ${PLAN[S.week - 1][0]}`;
+  $("weeks").innerHTML = PLAN.map(([t, sk, b], i) => {
+    const w = i + 1, cls = w > S.week ? "future" : w === S.week ? "now" : "";
+    return `<div class="wk ${cls}"><b>${w}</b><span>${esc(t)}</span>${b ? `<span class="badge" style="--c:${b.startsWith("Ch") ? "var(--pink)" : "var(--purple)"}">${b}</span>` : `<span class="muted small">${w > S.week ? "hali o'tilmagan" : "o'tildi"}</span>`}</div>`;
+  }).join("");
+  $("planInfo").textContent = `AI faqat o'tilgan ${S.week} ta mavzudan foydalanadi. Qolgan ${16 - S.week} ta mavzu ishlatilmaydi.`;
+  const T = S.tasks;
+  $("tasks").innerHTML = T ? T.map((x, i) => `<div class="task"><small>${esc(x.t)}</small><div><b>${i + 1}.</b> ${esc(x.q)}</div><details><summary class="muted small">Javob</summary>${esc(x.a)}</details></div>`).join("") + (S.tasksNote ? `<p class="note">${esc(S.tasksNote)}</p>` : "") : "";
+}
+async function genTasks() {
+  const covered = PLAN.slice(0, S.week).map((p) => p[0]).filter((t, i, a) => a.indexOf(t) === i);
+  if (!sampleFn) {
+    S.tasks = SAMPLE_TASKS.filter((x) => covered.includes(x.t));
+    S.tasksNote = "Namuna topshiriqlar (AI mavjud emas). Avtomatik rejimda har safar yangi topshiriqlar tuziladi.";
+    if (!S.tasks.length) S.tasks = SAMPLE_TASKS.slice(0, 1);
+    renderPlan();
+    return;
+  }
+  $("genTasks").disabled = true;
+  $("genTasks").textContent = "Tuzilmoqda…";
+  try {
+    const v = await sampleFn.json(`Create 5 homework tasks for 7th-grade algebra in Uzbek (Latin script). Use ONLY these topics the class has already covered (teacher's annual plan): ${covered.join("; ")}. Prefer the most recent topics: ${covered.slice(-3).join("; ")}. Never use later topics. Reply ONLY JSON: {"tasks":[{"q": string, "a": short answer, "t": topic name exactly from the list}]}`, { modelTier: "default" });
+    const tasks = (Array.isArray(v == null ? void 0 : v.tasks) ? v.tasks : []).slice(0, 5).map((x) => ({ q: String((x == null ? void 0 : x.q) || ""), a: String((x == null ? void 0 : x.a) || ""), t: covered.includes(String(x == null ? void 0 : x.t)) ? String(x.t) : covered[covered.length - 1] })).filter((x) => x.q);
+    S.tasks = tasks.length ? tasks : SAMPLE_TASKS;
+    S.tasksNote = "";
+  } catch (e) {
+    S.tasks = SAMPLE_TASKS.filter((x) => covered.includes(x.t));
+    S.tasksNote = "Javob kelmadi, shuning uchun namuna topshiriqlar ko'rsatildi.";
+  }
+  $("genTasks").disabled = false;
+  $("genTasks").textContent = "AI bilan 5 ta topshiriq tuzish";
+  renderPlan();
+}
+;
+"use strict";
+function renderTeacher() {
+  const g = Object.entries(CS.groups);
+  $("tTitle").textContent = `7B sinfida ${g[0][1].length} nafar o'quvchining asosiy bo'shlig'i bitta: ${sn(g[0][0])}`;
+  $("warmup").textContent = `Kechagi BSB tahlili: sinfning ${CS.skill_gap_pct.fraction_ops}% kasrlarni qo'shishda xato qildi. Darsni 5 daqiqalik mashq bilan boshlang: 1/4 + 2/3, 5/6 − 1/4, 2/5 + 3/10 (umumiy maxrajga keltirish).`;
+  $("tGroups").innerHTML = g.map(([sid, names]) => `<div class="group"><b class="n">${names.length}</b><h3>${esc(sn(sid))}</h3><span class="muted small">${esc(names.join(", "))}</span><button class="btn ghost small" data-set="${sid}">AI bilan mashq tuzish</button></div>`).join("");
+  $("tGroups").querySelectorAll("[data-set]").forEach((b) => b.onclick = () => startChat("teacher", `"${sn(b.dataset.set)}" guruhi uchun osondan qiyinga 6 ta topshiriq tuzing, javoblari bilan.`));
+  $("heat").innerHTML = `<thead><tr><th></th>${D.skills.map((s) => `<th class="sk">${esc(sn(s.id))}</th>`).join("")}<th style="text-align:left;padding-left:10px;vertical-align:bottom">Asosiy bo'shliq</th></tr></thead><tbody>` + CLS.students.map((st, i) => `<tr><td class="n">${esc(st.name)}</td>${D.skills.map((s) => `<td class="c" style="background:${masteryColor(st.mastery[s.id])}" title="${esc(sn(s.id))}: ${st.mastery[s.id]}">${st.mastery[s.id]}</td>`).join("")}<td class="r"${CS.students[i].root_causes.length ? "" : ' style="color:var(--soft);font-weight:400"'}>${esc(CS.students[i].root_causes.map(sn).join(", ") || "Yo'q")}</td></tr>`).join("") + "</tbody>";
+  $("classBars").innerHTML = Object.entries(CS.skill_gap_pct).sort((a, b) => b[1] - a[1]).map(([id, v]) => `<div class="bar-r"><span>${esc(sn(id))}</span><span class="t"><i class="${v >= 40 ? "hot" : ""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("");
+}
+;
+"use strict";
+function renderStudent() {
+  const pts = [38, 42, 40, 55, 63, 71], svg = $("prog"), W = 560, H = 240, px = (i) => 50 + i * 96, py = (v) => H - 34 - v / 100 * (H - 60);
+  svg.innerHTML = [0, 50, 100].map((v) => `<line x1="40" x2="${W - 10}" y1="${py(v)}" y2="${py(v)}" stroke="currentColor" opacity=".12"/><text x="8" y="${py(v) + 4}" font-size="12" fill="currentColor" opacity=".6">${v}%</text>`).join("") + `<line x1="${px(2) + 48}" x2="${px(2) + 48}" y1="20" y2="${H - 34}" stroke="#3358D4" stroke-dasharray="4 4"/><text x="${px(2) + 54}" y="30" font-size="12" fill="#3358D4">Eduzeer</text><polyline fill="none" stroke="#D1342A" stroke-width="3" points="${pts.map((v, i) => `${px(i)},${py(v)}`).join(" ")}"/>` + pts.map((v, i) => `<circle cx="${px(i)}" cy="${py(v)}" r="5" fill="#D1342A"/><text x="${px(i)}" y="${py(v) - 10}" text-anchor="middle" font-size="12" fill="currentColor">${v}</text><text x="${px(i)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${i + 1}-hafta</text>`).join("");
+  $("mist").innerHTML = Object.entries(EXPLAIN).map(([n, e]) => {
+    const q = BSB[n - 1];
+    return `<div class="card tint"><b>${n}. ${esc(q.q)}</b> <span class="tag" style="--c:${CAT[q.cat][2]}">${esc(CAT[q.cat][0])}</span><div class="small" style="margin-top:6px">Ali: <b style="color:var(--pink)">${ALI[n - 1]}) ${esc(q.o[L.indexOf(ALI[n - 1])])}</b> · To'g'ri: <b style="color:#0E8A62">${q.k}) ${esc(q.o[L.indexOf(q.k)])}</b></div><div class="small muted" style="margin-top:4px">${esc(e)}</div></div>`;
+  }).join("");
+  renderQuiz();
+}
+function renderQuiz() {
+  const d = diagnose(S.answers), n = Object.keys(S.answers).length;
+  if (!d.done) {
+    const q = D.questions[d.next_skill];
+    $("quiz").innerHTML = `<span class="muted small">${n + 1}-savol · Tekshirilmoqda: <b style="color:var(--purple)">${esc(sn(d.next_skill))}</b></span><div class="qtext">${esc(q.q.uz)}</div><div class="opts">${q.o.map((o, i) => `<button data-i="${i}">${esc(o.replace(/(\d)\.(\d)/g, "$1,$2"))}</button>`).join("")}</div>`;
+    $("quiz").querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
+      S.answers = __spreadProps(__spreadValues({}, S.answers), { [d.next_skill]: +b.dataset.i === q.a });
+      renderQuiz();
+    });
+  } else {
+    const r = d.root_causes[0];
+    $("quiz").innerHTML = r ? `<p class="muted">Asosiy bo'shliq topildi</p><div style="font-size:34px;color:var(--pink);font-weight:800">${esc(sn(r))}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="qTutor">AI ustoz bilan o'rganish</button><button class="btn ghost" id="qRe">Qaytadan</button></div>` : `<div style="font-size:28px;color:var(--green);font-weight:800">Bo'shliq topilmadi!</div><button class="btn ghost" id="qRe" style="margin-top:10px">Qaytadan</button>`;
+    $("qRe").onclick = () => {
+      S.answers = {};
+      renderQuiz();
+    };
+    if (r) $("qTutor").onclick = () => startChat("tutor", `Diagnostika "${sn(r)}" ko'nikmasini bilmasligimni ko'rsatdi. Bosqichma-bosqich o'rgating.`);
+  }
+  drawSkillMap(d);
+}
+function depth(id) {
+  const p = SK[id].prereq;
+  return p.length ? 1 + Math.max(...p.map(depth)) : 0;
+}
+function drawSkillMap(d) {
+  const ORDER = ["place_value", "mult_facts", "number_line", "division", "negative_numbers", "fractions_basic", "expressions", "fraction_ops", "decimals", "ratios", "percents", "linear_equations"];
+  const cols = {};
+  [...D.skills].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).forEach((s) => {
+    const k = depth(s.id);
+    (cols[k] = cols[k] || []).push(s.id);
+  });
+  const CW = 150, RH = 64, NW = 132, NH = 44, maxR = Math.max(...Object.values(cols).map((c) => c.length)), pos = {};
+  Object.entries(cols).forEach(([c, ids]) => ids.forEach((id, i) => {
+    pos[id] = { x: +c * CW + 8, y: i * RH + (maxR - ids.length) * RH / 2 + 8 };
+  }));
+  const root = new Set(d.done ? d.root_causes : []), mastered = new Set(d.mastered);
+  const color = (id) => root.has(id) ? "#D1342A" : id in S.answers && !S.answers[id] ? "#ffb3c8" : mastered.has(id) ? "#7fe0b0" : "#c9cfe6";
+  const svg = $("skillmap");
+  svg.setAttribute("viewBox", `0 0 ${Object.keys(cols).length * CW} ${maxR * RH + 16}`);
+  svg.innerHTML = D.skills.flatMap((s) => s.prereq.map((p) => {
+    const a = pos[p], b = pos[s.id];
+    return `<path d="M${a.x + NW} ${a.y + NH / 2} C${a.x + NW + 20} ${a.y + NH / 2},${b.x - 20} ${b.y + NH / 2},${b.x} ${b.y + NH / 2}"/>`;
+  })).join("") + D.skills.map((s) => {
+    const p = pos[s.id], nm = sn(s.id), w = nm.split(" "), two = nm.length > 17 && w.length > 1, a = two ? w.slice(0, Math.ceil(w.length / 2)).join(" ") : nm, b = two ? w.slice(Math.ceil(w.length / 2)).join(" ") : "";
+    return `<g><rect x="${p.x}" y="${p.y}" width="${NW}" height="${NH}" rx="9" fill="${color(s.id)}" ${!d.done && s.id === d.next_skill ? 'stroke="#3358D4" stroke-width="3"' : ""}/><text x="${p.x + 8}" y="${p.y + (b ? 18 : 27)}">${esc(a)}</text>${b ? `<text x="${p.x + 8}" y="${p.y + 34}">${esc(b)}</text>` : ""}</g>`;
+  }).join("");
+}
+;
+"use strict";
+function renderParent() {
+  const msgs = [
+    `Assalomu alaykum! Alining bu haftalik hisoboti.
+Davomat: 5/5 kun.
+BSB (matematika): 12/20.`,
+    `Asosiy sabab: <b>kasrlar</b> (8 xatoning 5 tasi). Bu 5–6-sinf mavzusi, hozirgi algebrani shu qiyinlashtirmoqda.
+Yaxshi tomoni: kasrlar bo'yicha natija 3 haftada 40% dan 71% ga o'sdi.`,
+    `<b>Uyda 10 daqiqa:</b> bir dona nonni 4 bo'lakka, ikkinchisini 3 bo'lakka bo'ling. Alidan so'rang: "1/4 va 2/3 ni qo'shsak, qancha bo'ladi?" To'g'ri javob: 11/12.`
+  ];
+  $("tg").innerHTML = msgs.map((m) => `<div class="bub">${m.split("\n").map((l) => l).join("<br>")}<div class="tm">19:30</div></div>`).join("") + `<div class="bub voice"><b>▶</b><span></span><small>0:42 · ovozli xabar</small></div>`;
+}
+;
+"use strict";
+const OPEN_METRICS = {
+  "open:spt": { label: "1 o'qituvchiga o'quvchi", get: (r) => r.open.students_per_teacher, fmt: (v) => v.toFixed(1) },
+  "open:sps": { label: "1 maktabga o'quvchi", get: (r) => r.open.students_per_school, fmt: (v) => String(Math.round(v)) },
+  "open:students": { label: "O'quvchilar soni", get: (r) => r.open.students, fmt: (v) => (v / 1e3).toFixed(0) + "k" },
+  "open:private": { label: "Xususiy maktablar ulushi", get: (r) => r.open.private_share, fmt: (v) => v.toFixed(1) + "%" }
+};
+const fmtInt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
+function renderMap() {
+  $("colorBy").innerHTML = `<optgroup label="O'zlashtirish bo'shlig'i (demo)"><option value="all">Barcha ko'nikmalar</option>` + D.skills.map((s) => `<option value="${s.id}">${esc(sn(s.id))}</option>`).join("") + `</optgroup><optgroup label="Ochiq ma'lumot: stat.uz">` + Object.entries(OPEN_METRICS).map(([k, m]) => `<option value="${k}">${esc(m.label)}</option>`).join("") + `</optgroup>`;
+  $("colorBy").value = S.color;
+  const om = OPEN_METRICS[S.color];
+  const val = (r2) => om ? om.get(r2) : S.color === "all" ? r2.gap : r2.skills[S.color], show = (v) => om ? om.fmt(v) : v.toFixed(0) + "%";
+  const vs = D.regions.map(val), mn = Math.min(...vs), mx = Math.max(...vs), W = 118, H = 82, svg = $("tiles");
+  svg.setAttribute("viewBox", `0 0 ${8 * W} ${4 * H}`);
+  svg.innerHTML = D.regions.map((r2) => {
+    const [c, ro, w, h] = r2.tile, x = c * W, y = ro * H, ww = w * W, hh = h * H, v = val(r2), k = (v - mn) / (mx - mn || 1), nm = r2.name.uz, ws = nm.split(" "), l1 = ws.length > 1 && nm.length > 13 ? ws.slice(0, -1).join(" ") : nm, l2 = l1 === nm ? "" : ws.slice(-1)[0];
+    return `<g data-r="${r2.id}" class="${r2.id === S.region ? "sel" : ""}" tabindex="0" role="button" aria-label="${esc(nm)} ${show(v)}"><rect x="${x + 2}" y="${y + 2}" width="${ww - 4}" height="${hh - 4}" rx="10" fill="${heat(k)}"/><text x="${x + 10}" y="${y + 22}">${esc(l1)}</text>${l2 ? `<text x="${x + 10}" y="${y + 37}">${esc(l2)}</text>` : ""}<text class="v" x="${x + 10}" y="${y + hh - 12}">${show(v)}${!om && r2.trend[2] > r2.trend[0] ? " ▲" : ""}</text></g>`;
+  }).join("");
+  const r = D.regions.find((x) => x.id === S.region), up = r.trend[2] > r.trend[0], m2 = Math.max(...r.trend), sk = Object.entries(r.skills).sort((a, b) => b[1] - a[1]);
+  $("regionPanel").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${esc(r.name.uz)}</h2><span class="tag" style="--c:${up ? "var(--pink)" : "var(--green)"}">${up ? "Bo'shliq o'smoqda" : "Yaxshilanmoqda"}</span></div>
+   <div class="opendata"><b>Ochiq ma'lumot</b> <span class="muted small">${esc(D.open_data.source)}</span>
+     <div class="odgrid"><div><b>${fmtInt(r.open.schools)}</b><span>maktab (${r.open.private_schools} ta xususiy)</span></div><div><b>${fmtInt(r.open.students)}</b><span>o'quvchi</span></div><div><b>${fmtInt(r.open.teachers)}</b><span>o'qituvchi</span></div><div><b>${r.open.students_per_teacher}</b><span>o'quvchi 1 o'qituvchiga (respublikada ${(D.open_data.total.students / D.open_data.total.teachers).toFixed(1)})</span></div></div>
+     <a class="small" href="${esc(D.open_data.url)}" target="_blank" rel="noopener">Manba: Milliy statistika qo'mitasi</a></div>
+   <h3 style="margin-top:14px">Bo'shliq, 2024–2026 <span class="muted small">(demo)</span></h3><div class="trend ${up ? "up" : ""}">${r.trend.map((v) => `<div style="height:${Math.round(v / m2 * 100)}%"><span>${v}%</span></div>`).join("")}</div>
+   <h3 style="margin-top:18px">Ko'nikmalar bo'yicha <span class="muted small">(demo)</span></h3><div class="bars" style="margin-top:8px">${sk.map(([id, v], i) => `<div class="bar-r"><span>${esc(sn(id))}</span><span class="t"><i class="${i < 3 ? "hot" : ""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("")}</div>
+   <button class="btn" style="margin-top:16px;width:100%" id="askRegion">AI tahlilchidan so'rash</button>`;
+  $("askRegion").onclick = () => startChat("analyst", `${r.name.uz} hududini tahlil qiling: eng katta bo'shliqlar, dinamika va vazirlik nima qilishi kerak.`);
+}
+;
+"use strict";
+const ROLES = { tutor: ["O'quvchi uchun", "Tushunmagan mavzuni sabr bilan qaytadan tushuntiradi."], teacher: ["Ustoz uchun", "7B sinfi, BSB natijasi va yillik rejani yaxshi biladi."], analyst: ["Vazirlik uchun", "Hududlarni solishtiradi va nima qilish kerakligini aytadi."] };
+const CHIPS = { tutor: ["Alining BSB xatolari bo'yicha kasrlarni tushuntiring", "2x + 5 = 17 ni tushunmayman"], teacher: ["BSB natijasi bo'yicha sinf qaysi mavzuda zaif? Grafik ko'rsating.", "Yillik rejaga mos 5 ta uy vazifasi tuzing", "Alining ota-onasiga xabar loyihasini yozing"], analyst: ["Qaysi hududlarda bo'shliq eng katta? Grafikda solishtiring.", "Nega Jizzax belgilangan? Nima qilish kerak?"] };
+const RULE = " Follow the teacher's annual work plan: use only topics already covered (current grade up to the current week, and earlier grades). Never require later topics; when looking for gaps, only step back to earlier skills.";
+const PROMPTS = {
+  tutor: "You are Eduzeer Tutor, a patient math tutor for grades 5-7 in Uzbekistan. Find the earliest missing skill, then teach it with a simple everyday example (bread, money, plov) and a hint before the answer. Ask one short question at a time. Use get_bsb_result to see Ali's test mistakes and record_answer for diagnostics." + RULE,
+  teacher: "You are Eduzeer Teacher Assistant for the teacher of class 7B (School 14, Guliston). Use get_class, get_bsb_result and get_annual_plan. Answer with concrete names and numbers; call show_chart when useful; write short practice sets. draft_parent_message only prepares a draft the teacher must review and send." + RULE,
+  analyst: "You are Eduzeer Ministry Analyst. Use list_regions, get_region and get_national_summary. Lead with the finding, give numbers, call show_chart for comparisons, flag early warnings, end with 2-3 practical recommendations. Note that data is simulated for the demo."
+};
+const TOOLS = [
+  { name: "get_skill_graph", roles: ["tutor", "teacher", "analyst"], description: "Math skill map grades 5-7 with prerequisites.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_bsb_result", roles: ["tutor", "teacher"], description: "Ali's BSB test (20 questions): his answers, which were wrong, mistake categories, and the class share lacking each skill.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_annual_plan", roles: ["tutor", "teacher"], description: "The teacher's annual plan for 7th-grade algebra: weeks, topics, covered vs not yet covered, BSB/ChSB weeks.", inputSchema: { type: "object", properties: {} } },
+  { name: "record_answer", roles: ["tutor"], description: "Record diagnostic answers {skill_id: true|false}; returns next skill or root cause.", inputSchema: { type: "object", properties: { answers: { type: "object", additionalProperties: { type: "boolean" } } }, required: ["answers"] } },
+  { name: "get_class", roles: ["teacher"], description: "Class 7B summary: % lacking each skill, root-cause groups, attendance.", inputSchema: { type: "object", properties: {} } },
+  { name: "list_regions", roles: ["analyst"], description: "All regions with gap %, 3-year trend, students, urban/rural gap.", inputSchema: { type: "object", properties: {} } },
+  { name: "get_region", roles: ["analyst"], description: "One region's gap per skill and trend.", inputSchema: { type: "object", properties: { region_id: { type: "string" } }, required: ["region_id"] } },
+  { name: "get_national_summary", roles: ["analyst"], description: "National weighted gap, gap per skill, early warnings.", inputSchema: { type: "object", properties: {} } },
+  { name: "show_chart", roles: ["teacher", "analyst"], description: "Show a bar chart.", inputSchema: { type: "object", properties: { title: { type: "string" }, labels: { type: "array", items: { type: "string" } }, values: { type: "array", items: { type: "number" } }, unit: { type: "string" } }, required: ["title", "labels", "values"] } },
+  { name: "draft_parent_message", roles: ["teacher"], description: "Prepare a draft parent message (NOT sent).", inputSchema: { type: "object", properties: { student: { type: "string" }, text: { type: "string" } }, required: ["student", "text"] } }
+];
+function runTool(name, a, ui) {
+  switch (name) {
+    case "get_skill_graph":
+      return D.skills.map((s) => ({ id: s.id, name: sn(s.id), grade: s.grade, prerequisites: s.prereq }));
+    case "get_bsb_result":
+      return { student: "Ali, 7B", score: "12/20", questions: BSB.map((q, i) => ({ n: i + 1, question: q.q, correct: q.o[L.indexOf(q.k)], ali: q.o[L.indexOf(ALI[i])], wrong: ALI[i] !== q.k, topic: CAT[q.cat][0] })), root_gap_from_history: sn(rootCauses(ALI_ST.mastery)[0]), class_share_lacking: CS.skill_gap_pct };
+    case "get_annual_plan":
+      return { current_week: S.week, weeks: PLAN.map((p, i) => ({ week: i + 1, topic: p[0], assessment: p[2] || null, covered: i + 1 <= S.week })) };
+    case "record_answer": {
+      const ans = {};
+      for (const k in a.answers || {}) if (SK[k]) ans[k] = !!a.answers[k];
+      return diagnose(ans);
+    }
+    case "get_class":
+      return CS;
+    case "list_regions":
+      return D.regions.map((r) => ({ id: r.id, name: r.name.uz, gap_pct: r.gap, trend: r.trend, students: r.students, urban_gap: r.urban_gap, rural_gap: r.rural_gap }));
+    case "get_region": {
+      const r = D.regions.find((x) => x.id === a.region_id);
+      return r ? { name: r.name.uz, gap_pct: r.gap, trend: r.trend, skills_gap_pct: r.skills } : { error: "ids: " + D.regions.map((x) => x.id).join(", ") };
+    }
+    case "get_national_summary":
+      return national();
+    case "show_chart":
+      ui.push(__spreadValues({ type: "chart" }, a));
+      return { shown: true };
+    case "draft_parent_message":
+      ui.push(__spreadValues({ type: "draft" }, a));
+      return { drafted: true, sent: false };
+  }
+  return { error: "unknown tool" };
+}
+function md(s) {
+  const lines = esc(s).split("\n");
+  let out = "", list = null;
+  const inl = (x) => x.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const close = () => {
+    if (list) {
+      out += `</${list}>`;
+      list = null;
+    }
+  };
+  for (const l of lines) {
+    let m;
+    if (m = l.match(/^\s*[-*]\s+(.*)/)) {
+      if (list !== "ul") {
+        close();
+        out += "<ul>";
+        list = "ul";
+      }
+      out += `<li>${inl(m[1])}</li>`;
+    } else if (m = l.match(/^\s*\d+[.)]\s+(.*)/)) {
+      if (list !== "ol") {
+        close();
+        out += "<ol>";
+        list = "ol";
+      }
+      out += `<li>${inl(m[1])}</li>`;
+    } else if (m = l.match(/^#{1,4}\s+(.*)/)) {
+      close();
+      out += `<p><strong>${inl(m[1])}</strong></p>`;
+    } else if (l.trim()) {
+      close();
+      out += `<p>${inl(l)}</p>`;
+    } else close();
+  }
+  close();
+  return out;
+}
+function uiHtml(u) {
+  if (u.type === "chart") {
+    const vals = (u.values || []).map(Number), mx = Math.max(...vals, 1);
+    return `<div class="ccard"><b>${esc(u.title)}</b><div class="bars" style="margin-top:6px">${(u.labels || []).map((l, i) => `<div class="bar-r"><span>${esc(l)}</span><span class="t"><i class="${vals[i] === mx ? "hot" : ""}" style="width:${Math.max(2, (vals[i] || 0) / mx * 100)}%"></i></span><b>${esc(vals[i])}${esc(u.unit || "")}</b></div>`).join("")}</div></div>`;
+  }
+  if (u.type === "draft") return `<div class="ccard draft"><span class="tag" style="--c:var(--pink)">Loyiha, yuborilmagan. Tekshirib, o'zingiz yuboring.</span>
+${esc(u.text)}</div>`;
+  return "";
+}
+function renderAgents() {
+  $("roles").innerHTML = Object.entries(ROLES).map(([r, [n, d]]) => `<button class="role" data-role="${r}" aria-pressed="${r === S.role}"><b>${esc(n)}</b><span class="muted small">${esc(d)}</span></button>`).join("");
+  $("roles").querySelectorAll("[data-role]").forEach((b) => b.onclick = () => {
+    S.role = b.dataset.role;
+    renderAgents();
+  });
+  $("roleName").textContent = ROLES[S.role][0];
+  renderLog();
+  $("chips").innerHTML = CHIPS[S.role].map((c) => `<button type="button">${esc(c)}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach((b) => b.onclick = () => send(b.textContent));
+}
+function renderLog(live) {
+  const msgs = S.chats[S.role];
+  let h = msgs.map((m) => `<div class="msg ${m.role}">${m.steps && m.steps.length ? `<div class="steps">Vositalar: ${m.steps.map((s) => `<code>${esc(s)}</code>`).join("")}</div>` : ""}${m.role === "user" ? esc(m.content) : md(m.content)}${(m.ui || []).map(uiHtml).join("")}</div>`).join("");
+  if (live) h += `<div class="msg assistant">${live.steps.length ? `<div class="steps">Vositalar: ${live.steps.map((s) => `<code>${esc(s)}</code>`).join("")}</div>` : ""}${live.text ? md(live.text) : `<span class="muted">O'ylayapman…</span>`}${live.ui.map(uiHtml).join("")}</div>`;
+  if (!msgs.length && !live && sampleState === null && !remoteChat) h = `<div class="note">Yordamchi hozir ulanmagan. Saytning qolgan qismi bemalol ishlaydi.</div>`;
+  const log = $("log");
+  log.innerHTML = h;
+  log.scrollTop = log.scrollHeight;
+}
+let remoteChat = false;
+async function detectRemoteChat() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const d = await (await fetch("/api/chat")).json();
+    remoteChat = !!(d && d.ai);
+  } catch (e) {
+    remoteChat = false;
+  }
+  renderLog();
+}
+async function remoteAgent(role, hist, live, sys) {
+  const tools = TOOLS.filter((x) => x.roles.includes(role));
+  const messages = [{ role: "system", content: sys }].concat(hist.map((m) => ({ role: m.role, content: m.content })));
+  for (let step = 0; step < 6; step++) {
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages, tools: tools.map((x) => ({ type: "function", function: { name: x.name, description: x.description, parameters: x.inputSchema } })) })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.message) throw new Error(d.error === "rate_limited" ? "rate_limited" : "ai_error");
+    const m = d.message;
+    if (!m.tool_calls || !m.tool_calls.length) {
+      live.text = m.content || "";
+      return live.text;
+    }
+    messages.push({ role: "assistant", content: m.content || "", tool_calls: m.tool_calls });
+    for (const call of m.tool_calls) {
+      let args = {};
+      try {
+        args = JSON.parse(call.function.arguments || "{}");
+      } catch (e) {
+      }
+      const known = tools.some((x) => x.name === call.function.name);
+      live.steps.push(call.function.name);
+      renderLog(live);
+      messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(known ? runTool(call.function.name, args, live.ui) : { error: "unknown tool" }).slice(0, 18e3) });
+    }
+  }
+  return live.text || "Javob tayyorlab bo'lmadi. Savolni qisqaroq qilib qayta yozing.";
+}
+function startChat(role, text) {
+  S.role = role;
+  go("agents");
+  renderAgents();
+  send(text);
+}
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+  const role = S.role, hist = S.chats[role];
+  hist.push({ role: "user", content: text });
+  S.draft = "";
+  $("askInput").value = "";
+  busy = true;
+  const live = { text: "", steps: [], ui: [] };
+  renderLog(live);
+  try {
+    const sys = PROMPTS[role] + "\nAlways reply in Uzbek (Latin script). Keep replies short; simple Markdown (bold, lists), no tables.";
+    if (!sampleFn && remoteChat) {
+      const text2 = await remoteAgent(role, hist.slice(), live, sys);
+      hist.push({ role: "assistant", content: text2, ui: live.ui, steps: live.steps });
+      busy = false;
+      if (S.role === role) renderLog();
+      return;
+    }
+    if (!sampleFn) throw new Error("no_ai");
+    const input = hist.map((m, i) => i === 0 ? { role: "user", content: sys + "\n\n---\n\n" + m.content } : { role: m.role, content: m.content });
+    const tools = TOOLS.filter((x) => x.roles.includes(role)).map((x) => ({ name: x.name, description: x.description, inputSchema: x.inputSchema, execute: async (inp) => {
+      live.steps.push(x.name);
+      renderLog(live);
+      return runTool(x.name, inp || {}, live.ui);
+    } }));
+    const out = await sampleFn(input, { tools, cache: false, modelTier: "default", onText: ({ text: text2 }) => {
+      live.text = text2;
+      if (S.role === role) renderLog(live);
+    } });
+    hist.push({ role: "assistant", content: out.text || "", ui: live.ui, steps: live.steps });
+  } catch (e) {
+    hist.push({ role: "assistant", content: e.message === "no_ai" ? "Yordamchi hozir ishlamayapti. Birozdan keyin qayta urinib ko'ring." : e.message === "rate_limited" ? "Hozir so'rov ko'p. Birozdan keyin yana urinib ko'ring." : "Agent javob bera olmadi. Birozdan keyin qayta urinib ko'ring.", ui: [], steps: [] });
+  }
+  busy = false;
+  if (S.role === role) renderLog();
+}
+;
+"use strict";
+const WORK = {
+  title: "7-sinf algebra amaliy ishi",
+  tasks: [
+    { n: 1, q: "Ixchamlang: 5x + 3y − 2x + 4y", a: "3x + 7y", topic: "O'xshash hadlarni ixchamlash", week: 4 },
+    { n: 2, q: "Yeching: 3(x − 2) = 2x + 5", a: "x = 11", topic: "Bir noma'lumli chiziqli tenglama", week: 5 },
+    { n: 3, q: "Ko'paytiring: (2a²b) · (−3ab²)", a: "−6a³b³", topic: "Birhadlar", week: 8 },
+    { n: 4, q: "Soddalashtiring: (3x² − 2x + 5) − (x² + 4x − 1)", a: "2x² − 6x + 6", topic: "Ko'phadlarni qo'shish va ayirish", week: 11 },
+    { n: 5, q: "Ko'paytiring: −2x(3x − 4)", a: "−6x² + 8x", topic: "Ko'phadni birhadga ko'paytirish", week: 12 },
+    { n: 6, q: "Yeching: x/3 + x/6 = 5", a: "x = 10", topic: "Kasrlar bilan amallar (takror)", week: 2 }
+  ]
+};
+const ALI_WORK = [
+  ["1) 5x + 3y − 2x + 4y = 3x + 7y"],
+  ["2) 3(x − 2) = 2x + 5", "    3x − 2 = 2x + 5", "    x = 7"],
+  ["3) (2a²b)·(−3ab²) = −6a²b²"],
+  ["4) (3x² − 2x + 5) − (x² + 4x − 1) =", "    = 3x² − 2x + 5 − x² + 4x − 1 = 2x² + 2x + 4"],
+  ["5) −2x(3x − 4) = −6x² + 8x"],
+  ["6) x/3 + x/6 = 5", "    2x/9 = 5", "    x = 22,5"]
+];
+const REF = {
+  1: { ok: "3x + 7y", err: { student_answer: "8x + 7y", error_step: "5x + 3y − 2x + 4y = 8x + 7y", error_type: "Ishora xatosi", explanation: "−2x ning minus ishorasi tushib qolgan: 5x − 2x = 3x bo'ladi.", hint: "Har bir hadni ishorasi bilan birga ko'chiring, keyin x larni alohida, y larni alohida qo'shing.", solution: "5x − 2x = 3x; 3y + 4y = 7y → 3x + 7y", prerequisite: "Manfiy sonlar (6-sinf)" } },
+  2: { ok: "x = 11", err: { student_answer: "x = 7", error_step: "3x − 2 = 2x + 5", error_type: "Qavsni ochish xatosi", explanation: "Qavs oldidagi 3 qavs ichidagi ikkala hadga ko'paytiriladi: 3·x va 3·(−2). Siz faqat x ni ko'paytirgansiz.", hint: "3(x − 2) ni ochganda −2 ni ham 3 ga ko'paytiring, keyin x larni bir tomonga yig'ing.", solution: "3x − 6 = 2x + 5 → 3x − 2x = 5 + 6 → x = 11", prerequisite: "Algebraik ifodalar: taqsimot qonuni" } },
+  3: { ok: "−6a³b³", err: { student_answer: "−6a²b²", error_step: "(2a²b)·(−3ab²) = −6a²b²", error_type: "Daraja ko'rsatkichi xatosi", explanation: "Bir xil asosli darajalarni ko'paytirganda ko'rsatkichlar qo'shiladi: a²·a = a³, b·b² = b³.", hint: "Avval sonlarni ko'paytiring, keyin a larni va b larni alohida: ko'rsatkichlarni qo'shishni unutmang.", solution: "2·(−3) = −6; a²·a = a³; b·b² = b³ → −6a³b³", prerequisite: "Natural ko'rsatkichli daraja (7-hafta)" } },
+  4: { ok: "2x² − 6x + 6", err: { student_answer: "2x² + 2x + 4", error_step: "= 3x² − 2x + 5 − x² + 4x − 1", error_type: "Qavs oldidagi minus", explanation: "Qavs oldida minus bo'lsa, qavs ichidagi har bir hadning ishorasi o'zgaradi: +4x → −4x, −1 → +1.", hint: "Ikkinchi qavsni ochishda har bir hadning ishorasini teskarisiga o'zgartiring, so'ng o'xshash hadlarni ixchamlang.", solution: "3x² − 2x + 5 − x² − 4x + 1 = 2x² − 6x + 6", prerequisite: "Manfiy sonlar (6-sinf)" } },
+  5: { ok: "−6x² + 8x", err: { student_answer: "−6x² − 8x", error_step: "−2x(3x − 4) = −6x² − 8x", error_type: "Ishora xatosi", explanation: "(−2x)·(−4) musbat bo'ladi: minusni minusga ko'paytirsak plyus.", hint: "−2x ni har bir hadga alohida ko'paytiring va ishoralarni tekshiring.", solution: "−2x·3x = −6x²; −2x·(−4) = +8x → −6x² + 8x", prerequisite: "Manfiy sonlar (6-sinf)" } },
+  6: { ok: "x = 10", err: { student_answer: "x = 22,5", error_step: "2x/9 = 5", error_type: "Kasrlarni qo'shish xatosi", explanation: "Kasrlarni qo'shganda suratlar va maxrajlar alohida qo'shilmaydi. Avval umumiy maxrajga keltiriladi: x/3 = 2x/6.", hint: "x/3 ni maxraji 6 bo'lgan kasrga keltiring, keyin suratlarni qo'shing va tenglamani yeching.", solution: "2x/6 + x/6 = 3x/6 = x/2; x/2 = 5 → x = 10", prerequisite: "Kasrlarni qo'shish (6-sinf) ← Kasr tushunchasi (5-sinf)" } }
+};
+function makeResult(name, wrongNs, extra = {}) {
+  return { student_name: name, problems: WORK.tasks.map((t) => wrongNs.includes(t.n) ? __spreadValues(__spreadValues({ n: t.n, correct: false }, REF[t.n].err), extra[t.n] || {}) : { n: t.n, correct: true, student_answer: REF[t.n].ok, error_step: null, error_type: null, explanation: null, hint: null, solution: REF[t.n].err.solution, prerequisite: null }), summary: "" };
+}
+const ALI_RESULT = (() => {
+  const r = makeResult("Ali, 7B", [2, 3, 4, 6]);
+  r.summary = "6 misoldan 2 tasi to'g'ri. Eng muhim sabab: kasrlar va qavsni ochishda ishoralar. Kasrlarni qo'shishni takrorlash kerak (6-sinf mavzusi).";
+  return r;
+})();
+const SEED_SUBS = [
+  { id: "m", student: "Madina K.", time: "08:42", result: makeResult("Madina K.", [3]), approved: true, comment: "Yaxshi! Darajalarni takrorlang.", open: false, demo: true },
+  { id: "j", student: "Jasur M.", time: "08:47", result: makeResult("Jasur M.", [2, 4, 6]), approved: false, comment: "", open: false, demo: true },
+  { id: "z", student: "Zarina R.", time: "08:51", result: makeResult("Zarina R.", [6]), approved: false, comment: "", open: false, demo: true },
+  { id: "b", student: "Bekzod S.", time: "08:55", result: makeResult("Bekzod S.", [4, 5, 6]), approved: false, comment: "", open: false, demo: true }
+];
+let workBlob = null;
+const PHOTOS = {};
+const CHECKED_BY = { ai: "AI", manual: "qo'lda", typed: "yozma javob" };
+const scoreOf = (r) => r.problems.filter((p) => p.correct).length + "/" + r.problems.length;
+const nowHM = () => {
+  const d = /* @__PURE__ */ new Date();
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+};
+function tasksHtml() {
+  return WORK.tasks.map((t) => `<div class="t6"><b>${t.n}.</b><span>${esc(t.q)}</span><span class="tp">${t.week}-hafta</span></div>`).join("");
+}
+function feedbackHtml(r, { showSol = false, teacher = false } = {}) {
+  const wrong = r.problems.filter((p) => !p.correct);
+  const prereq = [...new Set(wrong.map((p) => p.prerequisite).filter(Boolean))];
+  return `<div class="toolbar" style="justify-content:space-between"><div><b style="font-size:20px">${esc(r.student_name || "O'quvchi")}</b>${r.summary ? `<p class="muted" style="margin:4px 0 0">${esc(r.summary)}</p>` : ""}</div><span class="ring" style="width:76px;height:76px;font-size:22px">${scoreOf(r)}</span></div>
+  ${prereq.length ? `<div class="card tint" style="padding:12px 14px"><b>Nimani takrorlash kerak:</b> ${prereq.map(esc).join("; ")}.</div>` : ""}
+  <div class="fb">${r.problems.map((p) => {
+    const t = WORK.tasks.find((x) => x.n === p.n) || { q: "", topic: "", week: "" };
+    if (p.correct) return `<div class="fbc good"><div class="hd"><span class="mk" style="background:var(--green)">✓</span><b>${p.n}. ${esc(t.q)}</b><span class="tag" style="--c:var(--green)">To'g'ri</span><span class="muted small">${esc(t.topic)}</span></div>${teacher && p.student_answer ? `<span class="small muted">Javob: ${esc(p.student_answer)}</span>` : ""}</div>`;
+    return `<div class="fbc bad"><div class="hd"><span class="mk" style="background:var(--pink)">✗</span><b>${p.n}. ${esc(t.q)}</b>${p.error_type ? `<span class="tag" style="--c:var(--pink)">${esc(p.error_type)}</span>` : ""}<span class="muted small">${esc(t.topic)} · ${t.week}-hafta</span></div>
+      ${p.error_step ? `<div><span class="small muted">Xato shu qatorda:</span><br><span class="wrongline">${esc(p.error_step)}</span></div>` : ""}
+      ${p.explanation ? `<div><b>Nima uchun xato:</b> ${esc(p.explanation)}</div>` : ""}
+      ${p.hint ? `<div class="hint"><b>To'g'ri yechim uchun yo'nalish:</b> ${esc(p.hint)}</div>` : ""}
+      ${p.prerequisite ? `<div class="small"><b>Ildiz:</b> ${esc(p.prerequisite)}</div>` : ""}
+      ${(showSol || teacher) && p.solution ? `<div class="sol"><b>To'liq yechim${teacher && !showSol ? " (faqat o'qituvchiga ko'rinadi)" : ""}:</b>
+${esc(p.solution)}</div>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+function mySub() {
+  return S.subs.find((s) => s.mine);
+}
+function renderWork() {
+  const t = S.panel === "teacher";
+  $("wStudent").hidden = t;
+  $("wTeacher").hidden = !t;
+  $("wKicker").textContent = t ? "Ustoz paneli, 7B sinf, Gulistondagi 14-maktab" : "Ali, 7B sinf";
+  $("wTitle").textContent = t ? "Amaliy ish natijalari" : "Amaliy ishni rasmga oling, qolganini Eduzeer qiladi";
+  $("wLead").textContent = t ? "O'quvchilar yuborgan ishlar, har bir misoldagi xato va sinf bo'yicha umumiy manzara. Tasdiqlang, izoh yozing va to'liq yechimlarni kerak bo'lganda oching." : "AI har bir misolda xato qaysi qatorda ekanini topadi, sababini tushuntiradi va to'g'ri yechim uchun yo'nalish beradi. Javobni darhol aytmaydi: avval o'zingiz harakat qilasiz.";
+  $("wsTaskTitle").textContent = $("wtTaskTitle").textContent = `${WORK.title} (${S.week}-hafta)`;
+  $("wsTasks").innerHTML = $("wtTasks").innerHTML = tasksHtml();
+  $("wtWeek").textContent = `${S.week}-hafta (${PLAN[S.week - 1][0]})`;
+  const m = mySub();
+  $("wsResult").innerHTML = m ? `<h2>Natija</h2><div class="toolbar" style="margin:8px 0 14px"><span class="st" style="--c:${m.approved ? "var(--green)" : "var(--amber)"}">${m.approved ? "O'qituvchi tasdiqladi" : "O'qituvchi ko'rib chiqmoqda"}</span>${m.comment ? `<span><b>O'qituvchi izohi:</b> ${esc(m.comment)}</span>` : ""}${m.open ? `<span class="st" style="--c:var(--purple)">To'liq yechimlar ochildi</span>` : `<span class="muted small">To'liq yechimni ustoz keyinroq ochadi. Avval maslahatga qarab o'zingiz urinib ko'ring.</span>`}</div>${feedbackHtml(m.result, { showSol: m.open })}
+    <div class="toolbar" style="margin-top:14px"><a class="btn ghost small" href="#agents" id="wsTutor">AI ustoz bilan xatolar ustida ishlash</a></div>` : `<h2>Natija</h2><p class="muted">Ishingizni yuborganingizdan keyin har bir misol bo'yicha izoh shu yerda chiqadi.</p>`;
+  const tb = $("wsTutor");
+  if (tb) tb.onclick = (e) => {
+    e.preventDefault();
+    const w = m.result.problems.filter((p) => !p.correct).map((p) => `${p.n}-misol (${p.error_type || "xato"})`).join(", ");
+    startChat("tutor", `Amaliy ishda xato qildim: ${w}. Javobni aytmasdan, bosqichma-bosqich yo'nalish bering.`);
+  };
+  if (!S.subs.find((s2) => s2.id === S.selSub)) S.selSub = (mySub() || S.subs[0]).id;
+  $("wtInbox").innerHTML = S.subs.map((s2) => `<button class="sub" data-sub="${s2.id}" aria-pressed="${s2.id === S.selSub}"><span><b>${esc(s2.student)}</b><br><span class="muted small">${s2.time}${s2.demo ? ", namuna" : s2.server ? ", saqlangan" : ", yangi"}${CHECKED_BY[s2.checkedBy] ? ", " + esc(CHECKED_BY[s2.checkedBy]) : ""}</span></span><span class="sc">${scoreOf(s2.result)}</span><span class="st" style="--c:${s2.approved ? "var(--green)" : "var(--amber)"}">${s2.approved ? "Tasdiqlangan" : "Kutilmoqda"}</span></button>`).join("");
+  $("wtInbox").querySelectorAll("[data-sub]").forEach((b) => b.onclick = () => {
+    S.selSub = b.dataset.sub;
+    renderWork();
+  });
+  const cnt = {};
+  S.subs.forEach((s2) => s2.result.problems.forEach((p) => {
+    if (!p.correct) cnt[p.n] = (cnt[p.n] || 0) + 1;
+  }));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $("wtSummary").innerHTML = top.length ? top.map(([n, c]) => {
+    const tk = WORK.tasks.find((x) => x.n === +n);
+    return `<div class="bar-r" style="margin:6px 0"><span>${n}-misol · ${esc(REF[n].err.error_type)}</span><span class="t"><i class="hot" style="width:${Math.round(c / S.subs.length * 100)}%"></i></span><b>${c}/${S.subs.length}</b></div>`;
+  }).join("") + `<p class="small" style="margin:8px 0 0"><b>Ertangi razminka:</b> ${esc(WORK.tasks.find((x) => x.n === +top[0][0]).topic)} — 5 daqiqalik takrorlash.</p>` : `<p class="muted small">Hali xato yo'q.</p>`;
+  const s = S.subs.find((x) => x.id === S.selSub);
+  $("wtDetail").innerHTML = `<div class="toolbar" style="justify-content:space-between;margin-bottom:12px"><h2>${esc(s.student)}: tekshiruv</h2><div class="toolbar"><label class="switch"><input type="checkbox" id="wtOpen" ${s.open ? "checked" : ""}>To'liq yechimni o'quvchiga ochish</label><button class="btn small" id="wtApprove">${s.approved ? "Tasdiqlangan ✓" : "Tasdiqlash"}</button></div></div>
+    <label for="wtComment" class="small muted">O'qituvchi izohi (o'quvchi ko'radi)</label><textarea id="wtComment" style="min-height:70px;margin-bottom:14px" placeholder="Masalan: Kasrlarni qo'shishni takrorlang.">${esc(s.comment)}</textarea>
+    ${s.photo || PHOTOS[s.id] ? `<img src="${s.photo || PHOTOS[s.id]}" alt="O'quvchi ishi rasmi" style="max-height:240px;max-width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:12px">` : ""}${feedbackHtml(s.result, { teacher: true, showSol: s.open })}`;
+  $("wtApprove").onclick = () => {
+    s.approved = !s.approved;
+    if (s.server) updateSubmission(s.id, { approved: s.approved });
+    renderWork();
+  };
+  $("wtOpen").onchange = (e) => {
+    s.open = e.target.checked;
+    if (s.server) updateSubmission(s.id, { open: s.open });
+    renderWork();
+  };
+  $("wtComment").oninput = (e) => {
+    s.comment = e.target.value;
+  };
+  $("wtComment").onchange = (e) => {
+    if (s.server) updateSubmission(s.id, { comment: e.target.value });
+  };
+}
+async function addMySub(result, checkedBy = "ai", { local = false, answers, photoBlob: photoBlob2 } = {}) {
+  if (signedIn("student") && !local) {
+    try {
+      await saveSubmission(result, { checkedBy, proof: result.proof, answers, photoBlob: photoBlob2 });
+      S.selSub = (mySub() || {}).id;
+      renderWork();
+      return;
+    } catch (e) {
+      $("wsNote").textContent = "Serverga saqlanmadi (" + e.message + "). Natija shu brauzerda ko'rsatildi.";
+    }
+  }
+  S.subs = S.subs.filter((s) => !s.mine);
+  S.subs.unshift({ id: "me" + Date.now(), mine: true, student: result.student_name || "Ali, 7B", time: nowHM(), result, approved: false, comment: "", open: false, checkedBy });
+  S.selSub = S.subs[0].id;
+  renderWork();
+}
+function renderTyped() {
+  $("wsTyped").innerHTML = WORK.tasks.map((t) => `<label class="typed"><b>${t.n}.</b><span class="small">${esc(t.q)}</span><input id="ans${t.n}" autocomplete="off" inputmode="text" placeholder="Javob" aria-label="${t.n}-misol javobi" value="${esc((S.typed || {})[t.n] || "")}"></label>`).join("");
+  WORK.tasks.forEach((t) => {
+    $("ans" + t.n).oninput = (e) => {
+      S.typed = __spreadProps(__spreadValues({}, S.typed || {}), { [t.n]: e.target.value });
+    };
+  });
+}
+function checkTyped() {
+  const r = Checker.checkAnswers(WORK.tasks, S.typed || {}, REF);
+  const result = { student_name: API.user && API.user.name || "Ali, 7B", summary: r.summary, problems: r.problems };
+  addMySub(result, "typed", { answers: __spreadValues({}, S.typed || {}) });
+  $("wsNote").textContent = "Javoblar tekshirildi. Bu tekshiruv AI'siz, shu sahifaning o'zida ishlaydi.";
+  $("wsResult").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function drawAliWork() {
+  try {
+    await document.fonts.load('30px "Caveat"');
+  } catch (e) {
+  }
+  const c = document.createElement("canvas"), W = 1100, H = 1320;
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fdfdf8";
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#c9d8ee";
+  g.lineWidth = 1.5;
+  for (let y2 = 120; y2 < H; y2 += 46) {
+    g.beginPath();
+    g.moveTo(0, y2);
+    g.lineTo(W, y2);
+    g.stroke();
+  }
+  g.strokeStyle = "#f0a8b8";
+  g.beginPath();
+  g.moveTo(90, 0);
+  g.lineTo(90, H);
+  g.stroke();
+  g.fillStyle = "#1d2f7a";
+  g.font = '40px "Caveat", "Comic Sans MS", cursive';
+  g.fillText("Amaliy ish.  Ali, 7B", 110, 92);
+  g.font = '36px "Caveat", "Comic Sans MS", cursive';
+  let y = 160;
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  ALI_WORK.forEach((lines) => {
+    lines.forEach((l) => {
+      g.save();
+      g.translate(110 + rnd() * 6, y);
+      g.rotate((rnd() - 0.5) * 0.012);
+      g.fillText(l, 0, 0);
+      g.restore();
+      y += 46;
+    });
+    y += 22;
+  });
+  $("wsPreview").src = c.toDataURL("image/png");
+  $("wsPreview").hidden = false;
+  return await new Promise((res) => c.toBlob(res, "image/png"));
+}
+async function shrinkImage(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k);
+    c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.88));
+  } catch (e) {
+    return file;
+  }
+}
+function sanitizeResult(v) {
+  const probs = Array.isArray(v == null ? void 0 : v.problems) ? v.problems : [];
+  const s = (x, n = 400) => typeof x === "string" && x.trim() ? x.trim().slice(0, n) : null;
+  return {
+    student_name: s(v == null ? void 0 : v.student_name, 60) || "O'quvchi",
+    summary: s(v == null ? void 0 : v.summary, 400) || "",
+    problems: WORK.tasks.map((t) => {
+      const p = probs.find((x) => +(x == null ? void 0 : x.n) === t.n) || {};
+      const ok = p.correct === true;
+      return { n: t.n, correct: ok, student_answer: s(p.student_answer, 120), error_step: ok ? null : s(p.error_step, 160), error_type: ok ? null : s(p.error_type, 60) || "Tekshirib bo'lmadi", explanation: ok ? null : s(p.explanation), hint: ok ? null : s(p.hint), solution: s(p.solution, 500), prerequisite: ok ? null : s(p.prerequisite, 120) };
+    })
+  };
+}
+function aiPrompt() {
+  const covered = PLAN.slice(0, S.week).map((p) => p[0]).filter((x, i, a) => a.indexOf(x) === i);
+  return `You are checking a 7th-grade student's handwritten algebra practice work from a photo, for a school in Uzbekistan.
+Assignment (teacher's annual plan, current week ${S.week}):
+${WORK.tasks.map((t) => `${t.n}. ${t.q}  | correct answer: ${t.a} | plan topic: ${t.topic} (week ${t.week})`).join("\n")}
+Topics already covered in the teacher's annual plan: ${covered.join("; ")}.
+Rules: explain only with these covered topics and earlier-grade skills (grades 5-6). Never use or require later topics.
+For each problem 1-${WORK.tasks.length}: briefly read the student's work; decide if the final answer is correct (equivalent forms count as correct); if wrong, copy the FIRST wrong line exactly as the student wrote it (error_step); name the error type in Uzbek (2-4 words); explain in Uzbek (Latin script) in 1-2 simple sentences why it is wrong; give a hint in Uzbek that points the student to the right method WITHOUT stating the final answer; give the short correct solution steps (for the teacher). If an earlier-grade skill is the root cause, name it in Uzbek (prerequisite), else null. If a problem is missing or unreadable, set correct false and error_type "O'qib bo'lmadi".
+Also read the student's name if written, and write a 1-2 sentence Uzbek summary.
+Tone: write like a kind, experienced Uzbek teacher talking to a 13-year-old. Short sentences, everyday words, warm and encouraging. Speak to the student as "sen" is too familiar, so use "siz". Do not sound like a machine: no phrases like "tahlil natijasiga ko'ra", "xatolik aniqlandi", no bullet-style fragments, no English words. Start the summary with something the student did well.
+Reply ONLY with JSON: {"student_name": string|null, "summary": string, "problems": [{"n": number, "student_answer": string|null, "correct": boolean, "error_step": string|null, "error_type": string|null, "explanation": string|null, "hint": string|null, "solution": string, "prerequisite": string|null}]}`;
+}
+let remoteAI = false;
+const blobToB64 = (b) => new Promise((res, rej) => {
+  const fr = new FileReader();
+  fr.onload = () => res(String(fr.result).split(",")[1]);
+  fr.onerror = rej;
+  fr.readAsDataURL(b);
+});
+async function aiCheck(blob) {
+  if (sampleFn) {
+    const v = await sampleFn.json(aiPrompt(), { images: [blob], modelTier: "complex" });
+    return sanitizeResult(v);
+  }
+  if (!remoteAI) throw new Error("no_ai");
+  const r = await fetch("/.netlify/functions/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: await blobToB64(blob), mime: blob.type || "image/jpeg", prompt: aiPrompt() }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.result) {
+    console.warn("AI check failed", r.status, d);
+    const e = new Error(d.error || "ai_error");
+    e.code = d.error === "rate_limited" ? "rate_limited" : "ai_error";
+    e.detail = [r.status, d.error, d.status, d.detail].filter(Boolean).join(" · ");
+    throw e;
+  }
+  const clean = sanitizeResult(d.result);
+  if (d.signature) clean.proof = { raw: d.result, signature: d.signature };
+  return clean;
+}
+async function detectRemoteAI() {
+  if (sampleFn || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch("/.netlify/functions/check");
+    const d = await r.json();
+    remoteAI = !!(d && d.ai);
+  } catch (e) {
+    remoteAI = false;
+  }
+  if (remoteAI) renderTMark();
+}
+async function checkWork(blob, isSample) {
+  const btn = $("wsCheck");
+  const label = btn.textContent;
+  if (!sampleFn && !remoteAI) {
+    if (isSample) {
+      addMySub(ALI_RESULT, "ai", { local: true });
+      $("wsNote").textContent = "Avtomatik tekshiruv hozir ishlamayapti, shuning uchun Alining namunasi ko'rsatildi.";
+    } else $("wsNote").textContent = "Avtomatik tekshiruv hozir ishlamayapti. Ustoz ishni o'z panelida qo'lda belgilashi mumkin.";
+    return;
+  }
+  btn.disabled = true;
+  $("wsSample").disabled = true;
+  btn.textContent = "AI tekshirmoqda…";
+  $("wsNote").textContent = "Rasm o'qilmoqda va har bir misol tekshirilmoqda (10–30 soniya)…";
+  try {
+    await addMySub(await aiCheck(blob), "ai", { photoBlob: isSample ? null : blob });
+    $("wsNote").textContent = "Tayyor. Natija o'qituvchi paneliga ham yuborildi.";
+  } catch (e) {
+    if (isSample) {
+      addMySub(ALI_RESULT, "ai", { local: true });
+      $("wsNote").textContent = "Tekshiruv javob bermadi, shuning uchun namuna ko'rsatildi.";
+    } else $("wsNote").textContent = e && e.code === "rate_limited" ? "Hozir so'rov ko'p. Birozdan keyin yana urinib ko'ring." : "Rasmni tekshirib bo'lmadi. Yorug' joyda, to'g'ridan aniqroq rasm oling.";
+  }
+  btn.disabled = !workBlob;
+  $("wsSample").disabled = false;
+  btn.textContent = label;
+}
+let tBlob = null, tPhotoURL = null;
+const GENERIC = [
+  (t) => ({ error_type: "Hisoblashda xato", explanation: "Usul to'g'ri tanlangan, lekin hisoblashda xato bor.", hint: `Har bir qadamni qayta tekshiring: ishoralar va arifmetik amallarga e'tibor bering (${t.topic}).` }),
+  (t) => ({ error_type: "Yechim tugallanmagan", explanation: "Yechim oxirigacha yetkazilmagan yoki javob yozilmagan.", hint: `Qaysi qadamda to'xtaganingizni toping va "${t.topic}" mavzusi qoidasini eslang.` })
+];
+const typesFor = (n) => [REF[n].err.error_type, "Hisoblashda xato", "Yechim tugallanmagan"];
+function renderTMark() {
+  const sel = $("wtStudent");
+  if (!sel.options.length) sel.innerHTML = CLS.students.map((st) => `<option>${esc(st.name)}</option>`).join("");
+  if (S.tStudent) sel.value = S.tStudent;
+  const M = S.tMarks || {};
+  $("wtMarks").innerHTML = WORK.tasks.map((t) => {
+    const m = M[t.n] || {};
+    return `<div class="mrow"><b>${t.n}.</b><span class="small">${esc(t.q)}</span><span class="seg"><button type="button" data-n="${t.n}" data-v="ok" class="${m.v === "ok" ? "on" : ""}" aria-label="${t.n}-misol to'g'ri">✓</button><button type="button" data-n="${t.n}" data-v="bad" class="${m.v === "bad" ? "on" : ""}" aria-label="${t.n}-misol xato">✗</button></span>${m.v === "bad" ? `<select data-type="${t.n}" aria-label="${t.n}-misol xato turi">${typesFor(t.n).map((x, i) => `<option value="${i}" ${(m.type | 0) === i ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>` : ""}</div>`;
+  }).join("");
+  $("wtMarks").querySelectorAll("button[data-n]").forEach((b) => b.onclick = () => {
+    S.tMarks = __spreadProps(__spreadValues({}, S.tMarks || {}), { [b.dataset.n]: { v: b.dataset.v, type: 0 } });
+    renderTMark();
+  });
+  $("wtMarks").querySelectorAll("select[data-type]").forEach((x) => x.onchange = () => {
+    S.tMarks[x.dataset.type].type = +x.value;
+  });
+  $("wtAI").hidden = !(sampleFn || remoteAI);
+  $("wtAI").disabled = !tBlob;
+}
+function resultFromMarks(name) {
+  const M = S.tMarks || {};
+  const problems = WORK.tasks.map((t) => {
+    const m = M[t.n];
+    if (!m || m.v === "ok") return { n: t.n, correct: true, student_answer: null, error_step: null, error_type: null, explanation: null, hint: null, solution: REF[t.n].err.solution, prerequisite: null };
+    const base = { n: t.n, correct: false, student_answer: null, error_step: null, solution: REF[t.n].err.solution };
+    if (!m.type) {
+      const e = REF[t.n].err;
+      return __spreadProps(__spreadValues({}, base), { error_type: e.error_type, explanation: e.explanation, hint: e.hint, prerequisite: e.prerequisite });
+    }
+    return __spreadProps(__spreadValues(__spreadValues({}, base), GENERIC[m.type - 1](t)), { prerequisite: null });
+  });
+  const ok = problems.filter((p) => p.correct).length, pre = [...new Set(problems.map((p) => p.prerequisite).filter(Boolean))];
+  return { student_name: name, problems, summary: `${problems.length} misoldan ${ok} tasi to'g'ri.${pre.length ? " Takrorlash kerak: " + pre.join("; ") + "." : ""} (O'qituvchi belgiladi)` };
+}
+async function addTeacherSub(result, checkedBy = "manual") {
+  const name = result.student_name, mine = /^Ali\b/.test(name);
+  if (signedIn("teacher")) {
+    try {
+      const item = await saveSubmission(result, { studentName: name, checkedBy, photoBlob: tBlob });
+      S.selSub = item.id;
+      S.tMarks = {};
+      renderWork();
+      renderTMark();
+      $("wtNote").textContent = `${name}: natija bazaga saqlandi. O'quvchi o'z hisobiga kirsa, uni ko'radi.`;
+      $("wtDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    } catch (e) {
+      $("wtNote").textContent = "Serverga saqlanmadi (" + e.message + "). Natija shu brauzerda saqlandi.";
+    }
+  }
+  if (mine) S.subs = S.subs.filter((x) => !x.mine);
+  S.subs.unshift({ id: "t" + Date.now(), mine, student: name, time: nowHM(), result, approved: false, comment: "", open: false, photo: tPhotoURL, checkedBy });
+  S.selSub = S.subs[0].id;
+  S.tMarks = {};
+  renderWork();
+  renderTMark();
+  $("wtNote").textContent = `${name}: natija saqlandi${mine ? " va O'quvchi panelida ko'rinadi" : ""}. Pastda tekshiring, tasdiqlang yoki izoh yozing.`;
+  $("wtDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function setPanel(p) {
+  S.panel = p;
+  document.querySelectorAll("[data-panel]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.panel === p));
+  document.querySelectorAll("nav a[data-p]").forEach((a) => {
+    a.hidden = !a.dataset.p.split(" ").includes(p);
+  });
+  renderWork();
+}
+;
+"use strict";
+$("modeAli").onclick = () => {
+  S.bsbMode = "ali";
+  S.analyzed = false;
+  renderBSB();
+};
+$("modeMe").onclick = () => {
+  S.bsbMode = "me";
+  S.analyzed = false;
+  renderBSB();
+};
+$("analyze").onclick = () => {
+  S.analyzed = true;
+  renderBSB();
+  $("analysis").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("ckPhoto").onclick = () => setCk("photo");
+$("ckText").onclick = () => setCk("text");
+$("photo").onchange = (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  photoBlob = f;
+  const img = $("preview");
+  img.src = URL.createObjectURL(f);
+  img.hidden = false;
+  $("readPhoto").disabled = false;
+};
+$("readPhoto").onclick = readPhoto;
+$("sampleAli").onclick = () => {
+  S.photoAns = { name: "Ali, 7B (namuna)", answers: [...ALI], note: null };
+  S.approved = false;
+  renderPhotoRes();
+};
+$("sampleEssay").onclick = () => {
+  $("essay").value = SAMPLE_ESSAY;
+  S.essay = SAMPLE_ESSAY;
+};
+$("essay").oninput = (e) => {
+  S.essay = e.target.value;
+};
+$("checkText").onclick = checkText;
+$("week").oninput = (e) => {
+  S.week = +e.target.value;
+  S.tasks = null;
+  renderPlan();
+};
+$("genTasks").onclick = genTasks;
+$("colorBy").onchange = (e) => {
+  S.color = e.target.value;
+  renderMap();
+};
+$("tiles").addEventListener("click", (e) => {
+  const g = e.target.closest("g[data-r]");
+  if (g) {
+    S.region = g.dataset.r;
+    renderMap();
+  }
+});
+$("tiles").addEventListener("keydown", (e) => {
+  const g = e.target.closest("g[data-r]");
+  if (g && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    S.region = g.dataset.r;
+    renderMap();
+  }
+});
+$("askForm").onsubmit = (e) => {
+  e.preventDefault();
+  send($("askInput").value);
+};
+$("askInput").oninput = (e) => {
+  S.draft = e.target.value;
+};
+$("newChat").onclick = () => {
+  if (!busy) {
+    S.chats[S.role] = [];
+    renderLog();
+  }
+};
+$("toTutor").onclick = (e) => {
+  e.preventDefault();
+  startChat("tutor", "BSB'da kasrlar bo'yicha 5 ta xato qildim. Kasrlarni qo'shishni bosqichma-bosqich tushuntiring.");
+};
+addEventListener("hashchange", route);
+document.querySelectorAll("[data-panel]").forEach((b) => b.onclick = () => {
+  setPanel(b.dataset.panel);
+  const a = document.querySelector(`nav a[href="#${S.tab}"]`);
+  if (!a || a.hidden) go("work");
+});
+$("wsPhoto").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  $("wsPreview").src = URL.createObjectURL(f);
+  $("wsPreview").hidden = false;
+  workBlob = await shrinkImage(f);
+  $("wsCheck").disabled = false;
+  $("wsNote").textContent = 'Rasm tayyor. "AI bilan tekshirish" tugmasini bosing.';
+};
+$("wtStudent").onchange = (e) => {
+  S.tStudent = e.target.value;
+};
+$("wtPhoto").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  tPhotoURL = URL.createObjectURL(f);
+  $("wtPreview").src = tPhotoURL;
+  $("wtPreview").hidden = false;
+  tBlob = await shrinkImage(f);
+  renderTMark();
+  $("wtNote").textContent = sampleFn || remoteAI ? "Rasm tayyor. AI bilan tekshiring yoki o'ngda o'zingiz belgilang." : "Rasm tayyor. O'ngda har bir misolni belgilang va saqlang.";
+};
+$("wsTypedCheck").onclick = checkTyped;
+$("wtExport").onclick = downloadClassCsv;
+$("tgLinkBtn").onclick = telegramLink;
+$("wtTgSetup").onclick = telegramSetup;
+$("wtTgSend").onclick = telegramSend;
+$("wtSave").onclick = () => {
+  const M = S.tMarks || {};
+  const left = WORK.tasks.filter((t) => !M[t.n]).map((t) => t.n);
+  if (left.length) {
+    $("wtNote").textContent = `Avval barcha misollarni belgilang: ${left.join(", ")}-misol.`;
+    return;
+  }
+  addTeacherSub(resultFromMarks($("wtStudent").value), "manual");
+};
+$("wtAI").onclick = async () => {
+  if (!tBlob || !(sampleFn || remoteAI)) return;
+  const b = $("wtAI");
+  b.disabled = true;
+  b.textContent = "AI tekshirmoqda…";
+  $("wtNote").textContent = "Rasm o'qilmoqda (10–30 soniya)…";
+  try {
+    const r = await aiCheck(tBlob);
+    r.student_name = $("wtStudent").value;
+    await addTeacherSub(r, "ai");
+  } catch (e) {
+    $("wtNote").textContent = e.code === "rate_limited" ? "Hozir so'rov ko'p. Bir daqiqadan keyin yana urinib ko'ring." : "Rasmni avtomatik tekshirib bo'lmadi. O'ngda har bir misolni o'zingiz belgilang." + (e.detail ? " (" + e.detail + ")" : "");
+  }
+  b.textContent = "AI bilan tekshirish";
+  b.disabled = !tBlob;
+};
+$("wsCheck").onclick = () => {
+  if (workBlob) checkWork(workBlob, false);
+};
+$("wsSample").onclick = async () => {
+  const b = await drawAliWork();
+  checkWork(b, true);
+};
+function start(saved) {
+  var _a2, _b2, _c2;
+  if (saved && saved.chats) S = __spreadValues(__spreadValues({}, S), saved);
+  $("askInput").value = S.draft || "";
+  $("essay").value = S.essay || "";
+  if (!S.subs) S.subs = JSON.parse(JSON.stringify(SEED_SUBS));
+  S.tMarks = S.tMarks || {};
+  route();
+  setPanel(S.panel || "student");
+  renderHome();
+  renderBSB();
+  setCk(S.ck);
+  renderPhotoRes();
+  renderTextRes();
+  renderPlan();
+  renderTeacher();
+  renderStudent();
+  renderParent();
+  renderMap();
+  renderAgents();
+  renderTMark();
+  renderTyped();
+  (_b2 = (_a2 = window.claude) == null ? void 0 : _a2.hot) == null ? void 0 : _b2.snapshot(() => S);
+  if ((_c2 = window.claude) == null ? void 0 : _c2.use) window.claude.use("sample").then((f) => {
+    sampleFn = f;
+    sampleState = f ? "ok" : null;
+    renderLog();
+    renderTMark();
+    if (!f) detectRemoteAI();
+  }).catch(() => {
+    sampleState = null;
+    renderLog();
+  });
+  else {
+    sampleState = null;
+    renderLog();
+  }
+  detectRemoteAI();
+  detectRemoteChat();
+  initAuth().then(loadTelegram);
+}
+((_b = (_a = window.claude) == null ? void 0 : _a.hot) == null ? void 0 : _b.ready) ? window.claude.hot.ready(start) : start((_e = (_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.data) != null ? _e : {});
+</script>
+</body>
+</html>

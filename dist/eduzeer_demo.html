@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduzeer</title>
+<meta name="claude:search" content="Eduzeer is a national learning gap detector prototype for school math in grades 5 to 7. It shows a schematic regional map coloured by skill gaps, a teacher heatmap of students by skill, an adaptive diagnostic test that traces a student's root gap through a skill map, and three AI agents: a tutor, a teacher assistant and a ministry analyst. Deep blue dashboard with pink and sky accents, in Uzbek, Russian and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--panel:#10304f;--line:#1f4a72;--ink:#fff;--soft:#b9cde0;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe0b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:600}h1{font-size:clamp(28px,4.4vw,48px);font-weight:300}h2{font-size:22px}h3{font-size:17px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.muted{color:var(--soft)}.small{font-size:13px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.EDUZEER_DATA={"simulated": true, "subject": "math_5_7", "threshold": 60, "years": [2024, 2025, 2026], "skills": [{"id": "place_value", "prereq": [], "grade": 5, "name": {"en": "Place value", "uz": "Xona qiymati", "ru": "Разрядное значение"}}, {"id": "number_line", "prereq": ["place_value"], "grade": 5, "name": {"en": "Number line", "uz": "Sonlar o'qi", "ru": "Числовая прямая"}}, {"id": "mult_facts", "prereq": ["place_value"], "grade": 5, "name": {"en": "Multiplication facts", "uz": "Ko'paytirish jadvali", "ru": "Таблица умножения"}}, {"id": "division", "prereq": ["mult_facts"], "grade": 5, "name": {"en": "Division", "uz": "Bo'lish", "ru": "Деление"}}, {"id": "fractions_basic", "prereq": ["division"], "grade": 5, "name": {"en": "Fraction basics", "uz": "Kasr tushunchasi", "ru": "Понятие дроби"}}, {"id": "fraction_ops", "prereq": ["fractions_basic"], "grade": 6, "name": {"en": "Adding fractions", "uz": "Kasrlarni qo'shish", "ru": "Сложение дробей"}}, {"id": "decimals", "prereq": ["place_value", "fractions_basic"], "grade": 6, "name": {"en": "Decimals", "uz": "O'nli kasrlar", "ru": "Десятичные дроби"}}, {"id": "percents", "prereq": ["decimals", "fraction_ops"], "grade": 6, "name": {"en": "Percentages", "uz": "Foizlar", "ru": "Проценты"}}, {"id": "negative_numbers", "prereq": ["number_line"], "grade": 6, "name": {"en": "Negative numbers", "uz": "Manfiy sonlar", "ru": "Отрицательные числа"}}, {"id": "ratios", "prereq": ["fraction_ops"], "grade": 6, "name": {"en": "Ratios", "uz": "Nisbatlar", "ru": "Отношения"}}, {"id": "expressions", "prereq": ["negative_numbers", "mult_facts"], "grade": 7, "name": {"en": "Algebraic expressions", "uz": "Algebraik ifodalar", "ru": "Алгебраические выражения"}}, {"id": "linear_equations", "prereq": ["expressions", "fraction_ops"], "grade": 7, "name": {"en": "Linear equations", "uz": "Chiziqli tenglamalar", "ru": "Линейные уравнения"}}], "questions": {"place_value": {"q": {"en": "What is the value of the digit 7 in 4 735?", "uz": "4 735 sonidagi 7 raqamining qiymati qancha?", "ru": "Каково значение цифры 7 в числе 4 735?"}, "o": ["7", "70", "700", "7 000"], "a": 2}, "number_line": {"q": {"en": "Which number is exactly halfway between 20 and 30?", "uz": "20 va 30 ning aynan o'rtasidagi son qaysi?", "ru": "Какое число ровно посередине между 20 и 30?"}, "o": ["22", "25", "27", "50"], "a": 1}, "mult_facts": {"q": {"en": "8 × 7 = ?", "uz": "8 × 7 = ?", "ru": "8 × 7 = ?"}, "o": ["54", "56", "58", "63"], "a": 1}, "division": {"q": {"en": "84 ÷ 7 = ?", "uz": "84 ÷ 7 = ?", "ru": "84 ÷ 7 = ?"}, "o": ["11", "12", "13", "14"], "a": 1}, "fractions_basic": {"q": {"en": "Which fraction is equal to 1/2?", "uz": "Qaysi kasr 1/2 ga teng?", "ru": "Какая дробь равна 1/2?"}, "o": ["2/3", "3/6", "2/5", "4/6"], "a": 1}, "fraction_ops": {"q": {"en": "1/3 + 1/6 = ?", "uz": "1/3 + 1/6 = ?", "ru": "1/3 + 1/6 = ?"}, "o": ["2/9", "1/2", "2/6", "1/9"], "a": 1}, "decimals": {"q": {"en": "0.4 + 0.25 = ?", "uz": "0,4 + 0,25 = ?", "ru": "0,4 + 0,25 = ?"}, "o": ["0.29", "0.65", "0.425", "6.5"], "a": 1}, "percents": {"q": {"en": "What is 25% of 80?", "uz": "80 ning 25% i qancha?", "ru": "Сколько составляет 25% от 80?"}, "o": ["20", "25", "32", "55"], "a": 0}, "negative_numbers": {"q": {"en": "−5 + 8 = ?", "uz": "−5 + 8 = ?", "ru": "−5 + 8 = ?"}, "o": ["−13", "−3", "3", "13"], "a": 2}, "ratios": {"q": {"en": "Boys to girls is 2 : 3. There are 10 boys. How many girls?", "uz": "O'g'il va qiz bolalar nisbati 2 : 3. 10 ta o'g'il bola bor. Qizlar nechta?", "ru": "Мальчиков и девочек 2 : 3. Мальчиков 10. Сколько девочек?"}, "o": ["12", "13", "15", "20"], "a": 2}, "expressions": {"q": {"en": "If x = 4, what is 3x − 2?", "uz": "Agar x = 4 bo'lsa, 3x − 2 nechaga teng?", "ru": "Если x = 4, чему равно 3x − 2?"}, "o": ["10", "12", "14", "30"], "a": 0}, "linear_equations": {"q": {"en": "Solve: 2x + 5 = 17", "uz": "Yeching: 2x + 5 = 17", "ru": "Решите: 2x + 5 = 17"}, "o": ["x = 6", "x = 11", "x = 8.5", "x = 24"], "a": 0}}, "regions": [{"id": "karakalpakstan", "name": {"en": "Karakalpakstan", "uz": "Qoraqalpog'iston", "ru": "Каракалпакстан"}, "tile": [0, 0, 1, 2], "rural_share": 0.52, "students": 158000, "gap": 54.7, "trend": [61.2, 58.0, 54.7], "urban_gap": 44.9, "rural_gap": 64.5, "skills": {"place_value": 25.2, "number_line": 36.3, "mult_facts": 36.3, "division": 47.2, "fractions_basic": 56.0, "fraction_ops": 65.5, "decimals": 63.1, "percents": 76.3, "negative_numbers": 46.7, "ratios": 76.2, "expressions": 55.1, "linear_equations": 72.9}, "teachers_per_100": 3.9}, {"id": "khorezm", "name": {"en": "Khorezm", "uz": "Xorazm", "ru": "Хорезм"}, "tile": [1, 1, 1, 1], "rural_share": 0.66, "students": 173000, "gap": 52.0, "trend": [60.0, 56.0, 52.0], "urban_gap": 42.6, "rural_gap": 61.4, "skills": {"place_value": 26.3, "number_line": 31.4, "mult_facts": 35.6, "division": 41.6, "fractions_basic": 57.8, "fraction_ops": 65.2, "decimals": 59.2, "percents": 70.5, "negative_numbers": 40.4, "ratios": 75.1, "expressions": 52.6, "linear_equations": 68.1}, "teachers_per_100": 3.8}, {"id": "navoi", "name": {"en": "Navoi", "uz": "Navoiy", "ru": "Навои"}, "tile": [2, 0, 2, 1], "rural_share": 0.52, "students": 152000, "gap": 46.1, "trend": [51.6, 48.9, 46.1], "urban_gap": 37.8, "rural_gap": 54.4, "skills": {"place_value": 22.2, "number_line": 30.9, "mult_facts": 29.3, "division": 37.6, "fractions_basic": 52.2, "fraction_ops": 58.5, "decimals": 53.1, "percents": 61.8, "negative_numbers": 39.2, "ratios": 63.9, "expressions": 44.8, "linear_equations": 59.4}, "teachers_per_100": 4.3}, {"id": "bukhara", "name": {"en": "Bukhara", "uz": "Buxoro", "ru": "Бухара"}, "tile": [2, 1, 1, 1], "rural_share": 0.63, "students": 137000, "gap": 47.1, "trend": [49.9, 48.5, 47.1], "urban_gap": 38.6, "rural_gap": 55.6, "skills": {"place_value": 23.4, "number_line": 32.4, "mult_facts": 31.5, "division": 38.2, "fractions_basic": 53.9, "fraction_ops": 57.4, "decimals": 52.7, "percents": 68.9, "negative_numbers": 38.2, "ratios": 66.4, "expressions": 42.9, "linear_equations": 59.0}, "teachers_per_100": 5.7}, {"id": "samarkand", "name": {"en": "Samarkand", "uz": "Samarqand", "ru": "Самарканд"}, "tile": [3, 1, 1, 1], "rural_share": 0.63, "students": 172000, "gap": 46.2, "trend": [51.5, 48.8, 46.2], "urban_gap": 37.9, "rural_gap": 54.5, "skills": {"place_value": 25.0, "number_line": 27.5, "mult_facts": 30.6, "division": 36.9, "fractions_basic": 49.9, "fraction_ops": 55.6, "decimals": 53.9, "percents": 65.2, "negative_numbers": 36.9, "ratios": 64.2, "expressions": 46.9, "linear_equations": 61.7}, "teachers_per_100": 5.8}, {"id": "jizzakh", "name": {"en": "Jizzakh", "uz": "Jizzax", "ru": "Джизак"}, "tile": [4, 1, 1, 1], "rural_share": 0.53, "students": 155000, "gap": 48.6, "trend": [41.1, 44.8, 48.6], "urban_gap": 39.9, "rural_gap": 57.3, "skills": {"place_value": 23.3, "number_line": 34.0, "mult_facts": 32.2, "division": 39.9, "fractions_basic": 54.9, "fraction_ops": 59.9, "decimals": 54.3, "percents": 66.7, "negative_numbers": 37.2, "ratios": 69.0, "expressions": 48.4, "linear_equations": 63.1}, "teachers_per_100": 4.9}, {"id": "tashkent_city", "name": {"en": "Tashkent city", "uz": "Toshkent shahri", "ru": "г. Ташкент"}, "tile": [5, 0, 1, 1], "rural_share": 0.0, "students": 133000, "gap": 38.6, "trend": [44.7, 41.7, 38.6], "urban_gap": 38.6, "rural_gap": null, "skills": {"place_value": 22.2, "number_line": 24.5, "mult_facts": 25.8, "division": 32.2, "fractions_basic": 40.3, "fraction_ops": 46.5, "decimals": 45.0, "percents": 53.3, "negative_numbers": 34.1, "ratios": 49.8, "expressions": 40.9, "linear_equations": 48.5}, "teachers_per_100": 6.2}, {"id": "tashkent_region", "name": {"en": "Tashkent region", "uz": "Toshkent viloyati", "ru": "Ташкентская обл."}, "tile": [6, 0, 1, 1], "rural_share": 0.5, "students": 120000, "gap": 43.2, "trend": [45.3, 44.2, 43.2], "urban_gap": 35.4, "rural_gap": 51.0, "skills": {"place_value": 21.3, "number_line": 31.2, "mult_facts": 31.2, "division": 37.3, "fractions_basic": 46.5, "fraction_ops": 50.9, "decimals": 47.6, "percents": 60.4, "negative_numbers": 32.9, "ratios": 61.9, "expressions": 41.6, "linear_equations": 55.6}, "teachers_per_100": 5.8}, {"id": "syrdarya", "name": {"en": "Syrdarya", "uz": "Sirdaryo", "ru": "Сырдарья"}, "tile": [5, 1, 1, 1], "rural_share": 0.57, "students": 188000, "gap": 48.2, "trend": [54.8, 51.5, 48.2], "urban_gap": 39.5, "rural_gap": 56.9, "skills": {"place_value": 26.5, "number_line": 29.0, "mult_facts": 33.3, "division": 37.6, "fractions_basic": 52.6, "fraction_ops": 61.0, "decimals": 57.1, "percents": 68.1, "negative_numbers": 39.9, "ratios": 65.0, "expressions": 45.6, "linear_equations": 62.5}, "teachers_per_100": 5.0}, {"id": "namangan", "name": {"en": "Namangan", "uz": "Namangan", "ru": "Наманган"}, "tile": [6, 1, 1, 1], "rural_share": 0.62, "students": 160000, "gap": 46.3, "trend": [50.1, 48.2, 46.3], "urban_gap": 38.0, "rural_gap": 54.6, "skills": {"place_value": 24.0, "number_line": 27.7, "mult_facts": 28.2, "division": 37.6, "fractions_basic": 52.7, "fraction_ops": 59.4, "decimals": 51.6, "percents": 61.8, "negative_numbers": 38.1, "ratios": 67.0, "expressions": 46.0, "linear_equations": 61.3}, "teachers_per_100": 6.1}, {"id": "andijan", "name": {"en": "Andijan", "uz": "Andijon", "ru": "Андижан"}, "tile": [7, 1, 1, 1], "rural_share": 0.48, "students": 136000, "gap": 43.3, "trend": [47.1, 45.2, 43.3], "urban_gap": 35.5, "rural_gap": 51.1, "skills": {"place_value": 22.3, "number_line": 27.5, "mult_facts": 26.4, "division": 34.0, "fractions_basic": 50.1, "fraction_ops": 52.1, "decimals": 49.6, "percents": 61.0, "negative_numbers": 38.0, "ratios": 59.1, "expressions": 43.5, "linear_equations": 56.5}, "teachers_per_100": 4.5}, {"id": "fergana", "name": {"en": "Fergana", "uz": "Farg'ona", "ru": "Фергана"}, "tile": [6, 2, 2, 1], "rural_share": 0.57, "students": 130000, "gap": 44.8, "trend": [52.3, 48.6, 44.8], "urban_gap": 36.7, "rural_gap": 52.9, "skills": {"place_value": 25.1, "number_line": 30.0, "mult_facts": 31.4, "division": 34.7, "fractions_basic": 49.1, "fraction_ops": 55.8, "decimals": 50.0, "percents": 63.9, "negative_numbers": 37.8, "ratios": 60.7, "expressions": 43.3, "linear_equations": 56.3}, "teachers_per_100": 5.5}, {"id": "kashkadarya", "name": {"en": "Kashkadarya", "uz": "Qashqadaryo", "ru": "Кашкадарья"}, "tile": [3, 2, 2, 1], "rural_share": 0.66, "students": 164000, "gap": 52.3, "trend": [59.4, 55.8, 52.3], "urban_gap": 42.9, "rural_gap": 61.7, "skills": {"place_value": 27.9, "number_line": 33.8, "mult_facts": 35.6, "division": 40.5, "fractions_basic": 57.8, "fraction_ops": 67.0, "decimals": 56.6, "percents": 73.2, "negative_numbers": 44.1, "ratios": 73.1, "expressions": 53.3, "linear_equations": 65.0}, "teachers_per_100": 4.5}, {"id": "surkhandarya", "name": {"en": "Surkhandarya", "uz": "Surxondaryo", "ru": "Сурхандарья"}, "tile": [4, 3, 1, 1], "rural_share": 0.64, "students": 189000, "gap": 52.3, "trend": [59.1, 55.7, 52.3], "urban_gap": 42.9, "rural_gap": 61.7, "skills": {"place_value": 26.0, "number_line": 32.4, "mult_facts": 33.8, "division": 42.4, "fractions_basic": 56.1, "fraction_ops": 66.0, "decimals": 61.9, "percents": 73.9, "negative_numbers": 43.2, "ratios": 73.4, "expressions": 51.7, "linear_equations": 66.4}, "teachers_per_100": 5.2}], "classes": {"7B": {"id": "7B", "school": "School No. 14", "region_id": "syrdarya", "grade": 7, "students": [{"id": "s01", "name": "Ali A.", "mastery": {"place_value": 82, "number_line": 86, "mult_facts": 68, "division": 89, "fractions_basic": 21, "fraction_ops": 32, "decimals": 21, "percents": 20, "negative_numbers": 75, "ratios": 45, "expressions": 85, "linear_equations": 21}, "attendance": 0.85}, {"id": "s02", "name": "Madina K.", "mastery": {"place_value": 83, "number_line": 66, "mult_facts": 94, "division": 69, "fractions_basic": 72, "fraction_ops": 64, "decimals": 92, "percents": 93, "negative_numbers": 72, "ratios": 95, "expressions": 65, "linear_equations": 71}, "attendance": 0.85}, {"id": "s03", "name": "Jasur M.", "mastery": {"place_value": 67, "number_line": 82, "mult_facts": 51, "division": 47, "fractions_basic": 28, "fraction_ops": 33, "decimals": 39, "percents": 42, "negative_numbers": 65, "ratios": 31, "expressions": 38, "linear_equations": 38}, "attendance": 0.87}, {"id": "s04", "name": "Zarina R.", "mastery": {"place_value": 86, "number_line": 67, "mult_facts": 76, "division": 80, "fractions_basic": 51, "fraction_ops": 26, "decimals": 27, "percents": 45, "negative_numbers": 65, "ratios": 42, "expressions": 92, "linear_equations": 27}, "attendance": 0.85}, {"id": "s05", "name": "Bekzod S.", "mastery": {"place_value": 87, "number_line": 89, "mult_facts": 49, "division": 28, "fractions_basic": 32, "fraction_ops": 37, "decimals": 18, "percents": 50, "negative_numbers": 70, "ratios": 19, "expressions": 51, "linear_equations": 23}, "attendance": 0.81}, {"id": "s06", "name": "Dilnoza T.", "mastery": {"place_value": 65, "number_line": 81, "mult_facts": 83, "division": 96, "fractions_basic": 28, "fraction_ops": 32, "decimals": 22, "percents": 32, "negative_numbers": 76, "ratios": 44, "expressions": 85, "linear_equations": 44}, "attendance": 0.82}, {"id": "s07", "name": "Sardor N.", "mastery": {"place_value": 64, "number_line": 87, "mult_facts": 81, "division": 82, "fractions_basic": 93, "fraction_ops": 44, "decimals": 71, "percents": 18, "negative_numbers": 81, "ratios": 32, "expressions": 95, "linear_equations": 22}, "attendance": 0.91}, {"id": "s08", "name": "Nilufar Y.", "mastery": {"place_value": 66, "number_line": 69, "mult_facts": 65, "division": 92, "fractions_basic": 46, "fraction_ops": 45, "decimals": 29, "percents": 35, "negative_numbers": 88, "ratios": 19, "expressions": 91, "linear_equations": 39}, "attendance": 0.83}, {"id": "s09", "name": "Otabek X.", "mastery": {"place_value": 65, "number_line": 71, "mult_facts": 80, "division": 68, "fractions_basic": 88, "fraction_ops": 92, "decimals": 87, "percents": 75, "negative_numbers": 90, "ratios": 82, "expressions": 73, "linear_equations": 92}, "attendance": 0.86}, {"id": "s10", "name": "Malika Q.", "mastery": {"place_value": 79, "number_line": 79, "mult_facts": 90, "division": 93, "fractions_basic": 86, "fraction_ops": 74, "decimals": 69, "percents": 77, "negative_numbers": 34, "ratios": 64, "expressions": 30, "linear_equations": 50}, "attendance": 0.89}, {"id": "s11", "name": "Javohir A.", "mastery": {"place_value": 77, "number_line": 65, "mult_facts": 69, "division": 73, "fractions_basic": 82, "fraction_ops": 72, "decimals": 87, "percents": 67, "negative_numbers": 48, "ratios": 81, "expressions": 46, "linear_equations": 41}, "attendance": 0.84}, {"id": "s12", "name": "Sevara K.", "mastery": {"place_value": 65, "number_line": 76, "mult_facts": 81, "division": 96, "fractions_basic": 90, "fraction_ops": 85, "decimals": 95, "percents": 67, "negative_numbers": 68, "ratios": 76, "expressions": 82, "linear_equations": 74}, "attendance": 0.93}, {"id": "s13", "name": "Aziz M.", "mastery": {"place_value": 85, "number_line": 70, "mult_facts": 93, "division": 73, "fractions_basic": 73, "fraction_ops": 68, "decimals": 76, "percents": 96, "negative_numbers": 84, "ratios": 91, "expressions": 85, "linear_equations": 94}, "attendance": 0.85}, {"id": "s14", "name": "Gulnoza R.", "mastery": {"place_value": 89, "number_line": 89, "mult_facts": 92, "division": 81, "fractions_basic": 87, "fraction_ops": 64, "decimals": 74, "percents": 68, "negative_numbers": 64, "ratios": 67, "expressions": 86, "linear_equations": 87}, "attendance": 0.94}, {"id": "s15", "name": "Shohruh S.", "mastery": {"place_value": 91, "number_line": 66, "mult_facts": 73, "division": 81, "fractions_basic": 83, "fraction_ops": 72, "decimals": 67, "percents": 74, "negative_numbers": 67, "ratios": 91, "expressions": 66, "linear_equations": 72}, "attendance": 0.84}, {"id": "s16", "name": "Kamola T.", "mastery": {"place_value": 67, "number_line": 79, "mult_facts": 80, "division": 82, "fractions_basic": 72, "fraction_ops": 75, "decimals": 90, "percents": 94, "negative_numbers": 75, "ratios": 66, "expressions": 96, "linear_equations": 90}, "attendance": 0.94}, {"id": "s17", "name": "Doniyor N.", "mastery": {"place_value": 72, "number_line": 85, "mult_facts": 69, "division": 78, "fractions_basic": 37, "fraction_ops": 28, "decimals": 48, "percents": 40, "negative_numbers": 80, "ratios": 28, "expressions": 70, "linear_equations": 33}, "attendance": 0.96}, {"id": "s18", "name": "Mohira Y.", "mastery": {"place_value": 94, "number_line": 89, "mult_facts": 75, "division": 91, "fractions_basic": 83, "fraction_ops": 25, "decimals": 78, "percents": 37, "negative_numbers": 88, "ratios": 32, "expressions": 74, "linear_equations": 22}, "attendance": 0.84}, {"id": "s19", "name": "Islom X.", "mastery": {"place_value": 92, "number_line": 72, "mult_facts": 81, "division": 72, "fractions_basic": 74, "fraction_ops": 68, "decimals": 89, "percents": 72, "negative_numbers": 37, "ratios": 84, "expressions": 31, "linear_equations": 36}, "attendance": 0.85}, {"id": "s20", "name": "Shahzoda Q.", "mastery": {"place_value": 77, "number_line": 67, "mult_facts": 89, "division": 80, "fractions_basic": 86, "fraction_ops": 39, "decimals": 91, "percents": 43, "negative_numbers": 81, "ratios": 32, "expressions": 85, "linear_equations": 20}, "attendance": 0.86}, {"id": "s21", "name": "Temur A.", "mastery": {"place_value": 69, "number_line": 72, "mult_facts": 87, "division": 68, "fractions_basic": 37, "fraction_ops": 38, "decimals": 46, "percents": 45, "negative_numbers": 92, "ratios": 34, "expressions": 64, "linear_equations": 43}, "attendance": 0.91}, {"id": "s22", "name": "Laylo K.", "mastery": {"place_value": 85, "number_line": 95, "mult_facts": 74, "division": 89, "fractions_basic": 44, "fraction_ops": 35, "decimals": 39, "percents": 30, "negative_numbers": 82, "ratios": 24, "expressions": 89, "linear_equations": 51}, "attendance": 0.81}, {"id": "s23", "name": "Ulug'bek M.", "mastery": {"place_value": 96, "number_line": 95, "mult_facts": 70, "division": 86, "fractions_basic": 87, "fraction_ops": 66, "decimals": 77, "percents": 81, "negative_numbers": 38, "ratios": 68, "expressions": 18, "linear_equations": 49}, "attendance": 0.79}, {"id": "s24", "name": "Robiya R.", "mastery": {"place_value": 82, "number_line": 80, "mult_facts": 71, "division": 95, "fractions_basic": 34, "fraction_ops": 40, "decimals": 29, "percents": 28, "negative_numbers": 79, "ratios": 34, "expressions": 74, "linear_equations": 26}, "attendance": 0.92}]}}}</script>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}.brand b{font-size:24px;letter-spacing:-.5px}.brand b i{color:var(--pink);font-style:normal}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;padding:8px 14px;min-height:40px}.langs button[aria-pressed=true]{background:var(--sky);color:var(--bg);font-weight:700}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;border-radius:10px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--panel);color:#fff;box-shadow:inset 0 -3px 0 var(--pink)}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="brand"><b>Edu<i>zeer</i></b><span class="muted small" data-t="tagline">Milliy o'quv bo'shliqlarini aniqlovchi tizim</span></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="uz" aria-pressed="true">UZ</button><button data-lang="ru" aria-pressed="false">RU</button><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="wrap" aria-label="Sections">
+    <a href="#map" data-t="nav_map">Milliy xarita</a><a href="#teacher" data-t="nav_teacher">O'qituvchi</a><a href="#student" data-t="nav_student">O'quvchi testi</a><a href="#agent" data-t="nav_agent">AI agentlar</a>
+  </nav>
+</header>
+
+<style>
+main.wrap{padding-block:28px 60px}.view{display:none}.view.on{display:block}
+.lead{display:grid;gap:10px;margin-bottom:22px}
+.sim{display:inline-block;font-size:13px;color:var(--bg);background:var(--sky);border-radius:6px;padding:2px 8px;justify-self:start;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
+.kpi{background:var(--bg);padding:14px 16px}.kpi b{display:block;font-size:30px;font-weight:300;line-height:1.1}.kpi b.hot{color:var(--pink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+#tiles{width:100%;height:auto;display:block;margin-top:12px}
+#tiles g{cursor:pointer}#tiles rect{stroke:var(--bg);stroke-width:3;transition:opacity .2s}#tiles g.sel rect{stroke:#fff;stroke-width:4}
+#tiles text{fill:#0a2540;font-size:12px;font-weight:600;pointer-events:none}#tiles text.v{font-size:20px;font-weight:300}
+.scale{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}.scale span.bar{flex:1;max-width:220px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--sky),#c8a3d8,var(--pink))}
+.bars{display:grid;gap:7px;margin-top:10px}.bar-r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar-r .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.bar-r .t i{display:block;height:100%;background:var(--sky);border-radius:6px}.bar-r .t i.hot{background:var(--pink)}
+.bar-r b{font-weight:600;text-align:right}
+.trend{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:8px}.trend div{flex:1;max-width:46px;background:var(--sky);border-radius:6px 6px 0 0;position:relative}.trend div span{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:12px}
+.trend.up div:last-child{background:var(--pink)}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600}.tag.up{background:var(--pink);color:var(--bg)}.tag.down{background:var(--ok);color:var(--bg)}
+.btn{background:var(--pink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.ghost{background:none;color:var(--sky);border:1px solid var(--sky)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.split div{background:var(--bg);border-radius:10px;padding:10px}.split b{font-size:22px;font-weight:300;display:block}
+</style>
+<main class="wrap">
+<section id="v-map" class="view on">
+  <div class="lead">
+    <span class="sim" data-t="sim_note">Hakaton namoyishi uchun sun'iy ma'lumotlar</span>
+    <h1 data-t="map_title">Qishloq hududlari kasrlarda eng ko'p ortda qolmoqda, Jizzaxda esa bo'shliq o'smoqda</h1>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="row"><label for="colorBy" class="muted" data-t="color_by">Xarita rangi</label><select id="colorBy"></select></div>
+      <svg id="tiles" role="img" aria-label="Regions"></svg>
+      <div class="scale"><span data-t="low">Kam</span><span class="bar"></span><span data-t="high">Ko'p</span></div>
+      <p class="muted small" data-t="schematic">Sxematik xarita: hududlar taxminiy joylashuvda.</p>
+      <h3 style="margin-top:14px" data-t="ranking">Hududlar reytingi</h3>
+      <div class="bars" id="ranking"></div>
+    </div>
+    <div class="card" id="regionPanel"></div>
+  </div>
+  <p class="muted small" data-t="gap_def">Bo'shliq = ko'nikma bo'yicha 60 dan past ball olgan o'quvchilar ulushi.</p>
+</section>
+
+<style>
+.heat td,.heat th{padding:0;text-align:center}.heat{border-collapse:separate;border-spacing:3px;font-size:13px}
+.heat th.sk{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;font-weight:400;color:var(--soft);padding:4px 0;white-space:nowrap}
+.heat td.c{width:34px;height:28px;border-radius:5px;color:#0a2540;font-weight:600}
+.heat td.n{text-align:left;white-space:nowrap;padding-right:10px}.heat td.r{text-align:left;white-space:nowrap;padding-left:10px;color:var(--pink);font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.group{background:var(--bg);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}.group b.n{font-size:30px;font-weight:300;color:var(--pink);line-height:1}
+</style>
+<section id="v-teacher" class="view">
+  <div class="lead"><span class="sim" data-t="sim_note"></span><h1 id="teacherTitle"></h1><p class="muted" id="teacherSub"></p></div>
+  <div class="card"><h2 data-t="groups_h">Tavsiya etilgan guruhlar</h2><div class="groups" id="groups"></div></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h2 data-t="heat_h">O'zlashtirish</h2><div class="scroll"><table class="heat" id="heat"></table></div></div>
+    <div class="card"><h2 data-t="class_gap_h">Sinf bo'yicha bo'shliq</h2><div class="bars" id="classBars"></div></div>
+  </div>
+</section>
+
+<style>
+.quiz{display:grid;gap:14px}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opts button{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:20px;min-height:60px}.opts button:hover{border-color:var(--sky)}
+.qtext{font-size:clamp(22px,3vw,30px);font-weight:300;line-height:1.2}
+#skillmap{width:100%;height:auto;display:block;margin-top:10px}#skillmap text{font-size:12px;fill:#0a2540;font-weight:600}#skillmap path{stroke:#3a6a96;stroke-width:2;fill:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.result{display:grid;gap:12px}.result .big{font-size:clamp(28px,4vw,40px);color:var(--pink);font-weight:600;line-height:1.1}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chain span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:14px}
+</style>
+<section id="v-student" class="view">
+  <div class="lead"><h1 data-t="student_title">O'qish qayerda uzilganini toping</h1><p class="muted" data-t="student_sub"></p></div>
+  <div style="display:grid;gap:20px">
+    <div class="card" id="quiz"></div>
+    <div class="card"><h2 data-t="map_h">Ko'nikmalar xaritasi</h2><svg id="skillmap" role="img" aria-label="Skill map"></svg><div class="legend" id="legend"></div></div>
+  </div>
+</section>
+
+<style>
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:grid;gap:4px}
+.role[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}.role b{font-size:18px}
+.chat{display:grid;grid-template-rows:auto 1fr auto;min-height:520px}
+.log{display:grid;gap:12px;align-content:start;padding:6px 0 14px;max-height:60vh;overflow-y:auto}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.5}.msg.user{justify-self:end;background:var(--sky);color:var(--bg)}.msg.assistant{background:var(--bg)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}.msg ul,.msg ol{margin:4px 0 8px;padding-left:20px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:6px}.steps code{background:var(--panel);border-radius:5px;padding:1px 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chips button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;text-align:left}
+.chips button:hover{border-color:var(--sky);color:#fff}
+form.ask{display:flex;gap:8px}form.ask input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;min-height:48px}
+.ccard{background:var(--panel);border-radius:10px;padding:10px;margin-top:8px}.draft{border-left:4px solid var(--pink);white-space:pre-wrap}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px;color:var(--soft)}
+</style>
+<section id="v-agent" class="view">
+  <div class="lead"><span class="sim" data-t="sim_note"></span><h1 data-t="agent_title">Ma'lumotlarni o'qib, harakat qiladigan uchta AI agent</h1></div>
+  <div class="roles" id="roles"></div>
+  <div class="card chat">
+    <div class="row" style="justify-content:space-between"><h2 id="roleName"></h2><button class="btn ghost" id="newChat" data-t="clear">Yangi suhbat</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div><div class="chips" id="chips"></div>
+      <form class="ask" id="askForm"><input id="askInput" autocomplete="off" aria-label="Message"><button class="btn" data-t="send">Yuborish</button></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap muted small" style="padding-bottom:30px" data-t="footer">Eduzeer · hakaton prototipi · sun'iy ma'lumotlar</footer>
+
+<script>
+{
+const T={
+tagline:{en:"National learning gap detector",uz:"Milliy o'quv bo'shliqlarini aniqlovchi tizim",ru:"Национальный детектор пробелов в обучении"},
+nav_map:{en:"National map",uz:"Milliy xarita",ru:"Карта страны"},nav_teacher:{en:"Teacher",uz:"O'qituvchi",ru:"Учитель"},
+nav_student:{en:"Student test",uz:"O'quvchi testi",ru:"Тест ученика"},nav_agent:{en:"AI agents",uz:"AI agentlar",ru:"ИИ-агенты"},
+sim_note:{en:"Simulated data for the hackathon demo",uz:"Hakaton namoyishi uchun sun'iy ma'lumotlar",ru:"Смоделированные данные для демонстрации на хакатоне"},
+map_title:{en:"Rural regions lag most in fractions, and Jizzakh's gap is growing",uz:"Qishloq hududlari kasrlarda eng ko'p ortda qolmoqda, Jizzaxda esa bo'shliq o'smoqda",ru:"Сельские регионы сильнее всего отстают в дробях, а в Джизаке разрыв растёт"},
+kpi_gap:{en:"Average skill gap, math grades 5–7",uz:"O'rtacha bo'shliq, 5–7-sinf matematika",ru:"Средний пробел, математика 5–7 кл."},
+kpi_students:{en:"Students covered",uz:"Qamrab olingan o'quvchilar",ru:"Охвачено учеников"},
+kpi_warn:{en:"Early warnings",uz:"Erta ogohlantirishlar",ru:"Ранние предупреждения"},kpi_weak:{en:"Weakest skill",uz:"Eng zaif ko'nikma",ru:"Самый слабый навык"},
+color_by:{en:"Colour map by",uz:"Xarita rangi",ru:"Цвет карты по"},overall:{en:"All skills",uz:"Barcha ko'nikmalar",ru:"Все навыки"},
+low:{en:"Small gap",uz:"Kam",ru:"Мало"},high:{en:"Large gap",uz:"Ko'p",ru:"Много"},
+schematic:{en:"Schematic map: regions placed roughly by geography.",uz:"Sxematik xarita: hududlar taxminiy joylashuvda.",ru:"Схематичная карта: регионы расположены приблизительно."},
+ranking:{en:"Regions ranked by gap",uz:"Hududlar bo'shliq bo'yicha",ru:"Регионы по размеру пробела"},
+gap_def:{en:"Gap = share of students scoring below 60 on a skill.",uz:"Bo'shliq = ko'nikma bo'yicha 60 dan past ball olgan o'quvchilar ulushi.",ru:"Пробел = доля учеников с баллом ниже 60 по навыку."},
+trend:{en:"Gap, 2024–2026",uz:"Bo'shliq, 2024–2026",ru:"Пробел, 2024–2026"},urban:{en:"Urban",uz:"Shahar",ru:"Город"},rural:{en:"Rural",uz:"Qishloq",ru:"Село"},
+rising:{en:"Gap rising",uz:"Bo'shliq o'smoqda",ru:"Пробел растёт"},falling:{en:"Improving",uz:"Yaxshilanmoqda",ru:"Улучшение"},
+skills_h:{en:"Gap by skill",uz:"Ko'nikmalar bo'yicha bo'shliq",ru:"Пробел по навыкам"},
+students_n:{en:"students",uz:"o'quvchi",ru:"учеников"},
+ask_analyst:{en:"Ask the AI analyst about {r}",uz:"AI tahlilchidan so'rash: {r}",ru:"Спросить ИИ-аналитика: {r}"},
+q_analyst:{en:"Analyse {r}: biggest skill gaps, trend, urban vs rural, and what the ministry should do.",uz:"{r} hududini tahlil qiling: eng katta bo'shliqlar, dinamika, shahar va qishloq farqi hamda vazirlik nima qilishi kerak.",ru:"Проанализируй регион {r}: главные пробелы, динамика, город и село, и что делать министерству."},
+teacher_title:{en:"{n} students in 7B share one root gap: {s}",uz:"7B sinfida {n} nafar o'quvchining asosiy bo'shlig'i bitta: {s}",ru:"У {n} учеников 7Б один корневой пробел: {s}"},
+teacher_sub:{en:"School No. 14, Guliston · {n} students · grade 7 algebra failures traced back to earlier skills",uz:"14-maktab, Guliston · {n} o'quvchi · 7-sinf algebra xatolari oldingi ko'nikmalargacha kuzatildi",ru:"Школа № 14, Гулистан · {n} учеников · ошибки в алгебре 7 класса прослежены до ранних навыков"},
+heat_h:{en:"Mastery by student and skill",uz:"O'quvchi va ko'nikma bo'yicha o'zlashtirish",ru:"Освоение по ученикам и навыкам"},
+class_gap_h:{en:"Share of class lacking each skill",uz:"Har bir ko'nikmani bilmaydiganlar ulushi",ru:"Доля класса без навыка"},
+root_col:{en:"Root gap",uz:"Asosiy bo'shliq",ru:"Корневой пробел"},none:{en:"None",uz:"Yo'q",ru:"Нет"},
+groups_h:{en:"Suggested groups",uz:"Tavsiya etilgan guruhlar",ru:"Предлагаемые группы"},
+make_set:{en:"Make a practice set with AI",uz:"AI bilan mashq tuzish",ru:"Составить задания с ИИ"},
+q_set:{en:"Write a 6-question practice set for the {s} group, from easy to harder, with answers.",uz:"{s} guruhi uchun osondan qiyinga qarab 6 ta savoldan iborat mashq tuzing, javoblari bilan.",ru:"Составь 6 заданий для группы «{s}» от простого к сложному, с ответами."},
+student_title:{en:"Find where learning actually broke",uz:"O'qish qayerda uzilganini toping",ru:"Найдите, где на самом деле возник пробел"},
+student_sub:{en:"Starts at grade 7 equations and steps back through the skill map after each wrong answer.",uz:"7-sinf tenglamalaridan boshlanadi va har bir xato javobdan keyin ko'nikmalar xaritasi bo'yicha orqaga qaytadi.",ru:"Начинается с уравнений 7 класса и после каждой ошибки спускается по карте навыков."},
+q_of:{en:"Question {n}",uz:"{n}-savol",ru:"Вопрос {n}"},testing:{en:"Testing",uz:"Tekshirilmoqda",ru:"Проверяем"},
+result_h:{en:"Root gap found",uz:"Asosiy bo'shliq topildi",ru:"Корневой пробел найден"},
+no_gap:{en:"No gaps found. All tested skills are mastered.",uz:"Bo'shliq topilmadi. Barcha ko'nikmalar o'zlashtirilgan.",ru:"Пробелов нет. Все навыки освоены."},
+chain:{en:"These later skills depend on it:",uz:"Keyingi ko'nikmalar unga bog'liq:",ru:"От него зависят навыки:"},
+learn_tutor:{en:"Learn it with the AI tutor",uz:"AI repetitor bilan o'rganish",ru:"Изучить с ИИ-репетитором"},
+q_tutor:{en:"My diagnostic test shows I'm missing \"{s}\". Please teach me, step by step.",uz:"Diagnostik test \"{s}\" ko'nikmasini bilmasligimni ko'rsatdi. Iltimos, bosqichma-bosqich o'rgating.",ru:"Диагностика показала, что у меня пробел: «{s}». Объясни, пожалуйста, по шагам."},
+restart:{en:"Start again",uz:"Qaytadan boshlash",ru:"Начать заново"},
+map_h:{en:"Skill map",uz:"Ko'nikmalar xaritasi",ru:"Карта навыков"},
+lg_ok:{en:"Mastered",uz:"O'zlashtirilgan",ru:"Освоено"},lg_bad:{en:"Gap",uz:"Bo'shliq",ru:"Пробел"},lg_root:{en:"Root gap",uz:"Asosiy bo'shliq",ru:"Корневой пробел"},lg_none:{en:"Not tested",uz:"Tekshirilmagan",ru:"Не проверено"},
+agent_title:{en:"Three AI agents that read the data and take action",uz:"Ma'lumotlarni o'qib, harakat qiladigan uchta AI agent",ru:"Три ИИ-агента, которые читают данные и действуют"},
+role_tutor:{en:"Tutor",uz:"Repetitor",ru:"Репетитор"},role_teacher:{en:"Teacher assistant",uz:"O'qituvchi yordamchisi",ru:"Помощник учителя"},role_analyst:{en:"Ministry analyst",uz:"Vazirlik tahlilchisi",ru:"Аналитик министерства"},
+desc_tutor:{en:"Finds a student's root gap through conversation, then teaches it.",uz:"Suhbat orqali o'quvchining asosiy bo'shlig'ini topadi va uni o'rgatadi.",ru:"Находит корневой пробел ученика в диалоге и объясняет тему."},
+desc_teacher:{en:"Knows class 7B: groups students, writes practice sets and parent message drafts.",uz:"7B sinfini biladi: guruhlaydi, mashqlar va ota-onalarga xabar loyihalarini yozadi.",ru:"Знает класс 7Б: группирует учеников, пишет задания и черновики писем родителям."},
+desc_analyst:{en:"Compares regions, spots early warnings and writes policy recommendations.",uz:"Hududlarni solishtiradi, erta ogohlantirishlarni aniqlaydi, tavsiyalar yozadi.",ru:"Сравнивает регионы, находит ранние сигналы и пишет рекомендации."},
+placeholder:{en:"Type a question…",uz:"Savol yozing…",ru:"Напишите вопрос…"},send:{en:"Send",uz:"Yuborish",ru:"Отправить"},
+thinking:{en:"Thinking…",uz:"O'ylayapman…",ru:"Думаю…"},used:{en:"Tools used:",uz:"Ishlatilgan vositalar:",ru:"Инструменты:"},
+draft_label:{en:"Draft, not sent. Review it and send it yourself.",uz:"Loyiha, yuborilmagan. Tekshirib, o'zingiz yuboring.",ru:"Черновик, не отправлен. Проверьте и отправьте сами."},
+copy:{en:"Copy",uz:"Nusxalash",ru:"Копировать"},copied:{en:"Copied",uz:"Nusxalandi",ru:"Скопировано"},
+no_ai:{en:"The AI agent works when this page is opened in Claude, or when you run the Eduzeer backend with an API key.",uz:"AI agent bu sahifa Claude ichida ochilganda yoki Eduzeer backend API kalit bilan ishga tushirilganda ishlaydi.",ru:"ИИ-агент работает, когда страница открыта в Claude или запущен бэкенд Eduzeer с API-ключом."},
+ai_err:{en:"The agent couldn't answer. Try again in a moment.",uz:"Agent javob bera olmadi. Birozdan keyin qayta urinib ko'ring.",ru:"Агент не смог ответить. Попробуйте чуть позже."},
+clear:{en:"New chat",uz:"Yangi suhbat",ru:"Новый чат"},
+footer:{en:"Eduzeer · hackathon prototype · simulated data",uz:"Eduzeer · hakaton prototipi · sun'iy ma'lumotlar",ru:"Eduzeer · прототип для хакатона · смоделированные данные"}
+};
+const CHIPS={
+tutor:{en:["I don't understand equations like 2x + 5 = 17","Help me with fractions"],uz:["2x + 5 = 17 kabi tenglamalarni tushunmayman","Kasrlarda yordam bering"],ru:["Я не понимаю уравнения вроде 2x + 5 = 17","Помогите с дробями"]},
+teacher:{en:["Which skills is 7B weakest in? Show a chart.","Write a 6-question practice set for the fraction basics group","Draft a message to Ali's parents"],uz:["7B qaysi ko'nikmalarda eng zaif? Grafik ko'rsating.","Kasr tushunchasi guruhi uchun 6 ta savolli mashq tuzing","Alining ota-onasiga xabar loyihasini yozing"],ru:["В каких навыках 7Б слабее всего? Покажи график.","Составь 6 заданий для группы «Понятие дроби»","Напиши черновик сообщения родителям Али"]},
+analyst:{en:["Which regions have the biggest gaps? Compare them in a chart.","Why is Jizzakh flagged? What should we do?","Write a one-paragraph brief for the minister"],uz:["Qaysi hududlarda bo'shliq eng katta? Grafikda solishtiring.","Nega Jizzax belgilangan? Nima qilish kerak?","Vazir uchun bir xatboshilik qisqa ma'lumotnoma yozing"],ru:["В каких регионах самые большие пробелы? Сравни на графике.","Почему отмечен Джизак? Что делать?","Напиши краткую справку для министра в один абзац"]}
+};
+const ROLE_PROMPTS={
+tutor:"You are Eduzeer Tutor, a patient math tutor for students in grades 5-7 in Uzbekistan. Find the earliest skill the student is missing, then teach it. Ask ONE short diagnostic question at a time and wait for the answer. Use get_skill_graph to know which skills depend on which. When the student answers, call record_answer with the skill and whether they were right; it tells you which skill to test next and when the root cause is found. Then explain that skill with a simple everyday example (bread, money, sharing plov) and give a hint before the answer. Never just hand over answers to homework. Follow the teacher's annual work plan (yillik ish reja): use only topics the class has already covered in its current grade or earlier grades. Never require or teach topics from a later grade or later in the plan; when looking for gaps, only step back to earlier skills.",
+teacher:"You are Eduzeer Teacher Assistant for the teacher of class 7B. Use get_class to see which skills students lack and their root-cause groups. Answer with concrete names and numbers. Follow the teacher's annual work plan (yillik ish reja): use only topics the class has already covered in its current grade or earlier grades. Never require or teach topics from a later grade or later in the plan; when looking for gaps, only step back to earlier skills. When useful, call show_chart. You can write short practice sets (5-10 questions with answers) for a skill. You may call draft_parent_message to prepare a message, but say clearly it is a draft the teacher must review and send themselves.",
+analyst:"You are Eduzeer Ministry Analyst. Use list_regions, get_region and get_national_summary to answer questions about learning gaps across Uzbekistan's regions. Lead with the finding, give numbers, call show_chart for comparisons, flag early warnings (regions whose gap is rising), and end with 2-3 concrete, practical recommendations. Note that the data is simulated for the demo."
+};
+const LANG_NAMES={uz:"Uzbek (Latin script)",ru:"Russian",en:"English"};
+
+let D=null, API=false, S={lang:"uz",tab:"map",color:"all",region:"jizzakh",role:"analyst",chats:{tutor:[],teacher:[],analyst:[]},answers:{},draft:""};
+let busy=false, SK={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=(k,v={})=>{let s=(T[k]&&T[k][S.lang])||k;for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+const sn=id=>SK[id]?SK[id].name[S.lang]:id;
+const rn=r=>r.name[S.lang];
+const fmt=n=>new Intl.NumberFormat(S.lang==="uz"?"uz-Latn":S.lang).format(n);
+
+/* ---------- gap logic (same as backend/app/gaps.py) ---------- */
+const desc=id=>{const o=new Set();for(const s of D.skills)if(s.prereq.includes(id)){o.add(s.id);desc(s.id).forEach(x=>o.add(x))}return o};
+const anc=id=>{const o=new Set();for(const p of SK[id].prereq){o.add(p);anc(p).forEach(x=>o.add(x))}return o};
+function rootCauses(m){const f=new Set(Object.keys(m).filter(s=>m[s]<D.threshold));return [...f].filter(s=>!SK[s].prereq.some(p=>f.has(p))).sort((a,b)=>[...desc(b)].filter(x=>f.has(x)).length-[...desc(a)].filter(x=>f.has(x)).length)}
+function implied(ans){const o=new Set();for(const s in ans)if(ans[s])anc(s).forEach(x=>o.add(x));return o}
+function nextSkill(ans,target="linear_equations"){const imp=implied(ans);const visit=s=>{if(imp.has(s)&&!(s in ans))return null;if(!(s in ans))return s;if(ans[s])return null;for(const p of SK[s].prereq){const f=visit(p);if(f)return f}return null};return visit(target)}
+function diagnose(ans,target="linear_equations"){const nx=nextSkill(ans,target),imp=implied(ans);const mastered=new Set([...Object.keys(ans).filter(s=>ans[s]),...imp]);const failed=Object.keys(ans).filter(s=>!ans[s]);const roots=failed.filter(s=>SK[s].prereq.every(p=>mastered.has(p))).sort((a,b)=>desc(b).size-desc(a).size);return{done:!nx,next_skill:nx,root_causes:roots,failed,mastered:[...mastered]}}
+function classSummary(c){const st=c.students,gap={};for(const s of D.skills)gap[s.id]=Math.round(100*st.filter(x=>x.mastery[s.id]<D.threshold).length/st.length);const groups={},per=[];for(const x of st){const r=rootCauses(x.mastery);per.push({id:x.id,name:x.name,root_causes:r,attendance:x.attendance});if(r.length)(groups[r[0]]=groups[r[0]]||[]).push(x.name)}return{id:c.id,school:c.school,grade:c.grade,size:st.length,skill_gap_pct:gap,groups:Object.fromEntries(Object.entries(groups).sort((a,b)=>b[1].length-a[1].length)),students:per}}
+function national(){const R=D.regions,tot=R.reduce((a,r)=>a+r.students,0),sg={};for(const s of D.skills)sg[s.id]=+(R.reduce((a,r)=>a+r.skills[s.id]*r.students,0)/tot).toFixed(1);return{national_gap:+(R.reduce((a,r)=>a+r.gap*r.students,0)/tot).toFixed(1),students:tot,early_warnings:R.filter(r=>r.trend[2]>r.trend[0]).map(r=>({region_id:r.id,trend:r.trend})),skill_gap:sg,worst_regions:[...R].sort((a,b)=>b.gap-a.gap).slice(0,3).map(r=>r.id)}}
+
+/* ---------- colour scale ---------- */
+const lerp=(a,b,k)=>Math.round(a+(b-a)*k);
+function heat(k){k=Math.max(0,Math.min(1,k));const A=[143,211,255],M=[200,163,216],B=[255,92,138];const [p,q,kk]=k<.5?[A,M,k*2]:[M,B,(k-.5)*2];return`rgb(${lerp(p[0],q[0],kk)},${lerp(p[1],q[1],kk)},${lerp(p[2],q[2],kk)})`}
+function masteryColor(v){return v<D.threshold?heat(1-(v/D.threshold)*.5):`rgb(${lerp(200,127,(v-60)/40)},${lerp(230,224,(v-60)/40)},${lerp(215,176,(v-60)/40)})`}
+
+/* ---------- i18n + routing ---------- */
+function applyLang(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+  $("askInput").placeholder=t("placeholder");
+  try{localStorage.setItem("eduzeer-lang",S.lang)}catch(e){}
+  renderAll();
+}
+function route(){
+  const h=(location.hash||"#map").slice(1);S.tab=["map","teacher","student","agent"].includes(h)?h:"map";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+S.tab));
+  document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+S.tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+function go(tab){location.hash=tab;route();scrollTo(0,0)}
+
+/* ---------- national map ---------- */
+function renderMap(){
+  const N=national(),weak=Object.entries(N.skill_gap).sort((a,b)=>b[1]-a[1])[0];
+  $("kpis").innerHTML=[[t("kpi_gap"),N.national_gap+"%",1],[t("kpi_students"),fmt(N.students),0],[t("kpi_warn"),N.early_warnings.map(w=>rn(D.regions.find(r=>r.id===w.region_id))).join(", ")||"0",1],[t("kpi_weak"),sn(weak[0])+" · "+weak[1]+"%",0]]
+    .map(([l,v,h])=>`<div class="kpi"><span class="muted small">${esc(l)}</span><b class="${h?"hot":""}" style="${String(v).length>12?"font-size:22px":""}">${esc(v)}</b></div>`).join("");
+  $("colorBy").innerHTML=`<option value="all">${esc(t("overall"))}</option>`+D.skills.map(s=>`<option value="${s.id}">${esc(sn(s.id))}</option>`).join("");
+  $("colorBy").value=S.color;
+  const val=r=>S.color==="all"?r.gap:r.skills[S.color];
+  const vs=D.regions.map(val),mn=Math.min(...vs),mx=Math.max(...vs);
+  const W=118,H=82,G=0;
+  const svg=$("tiles");svg.setAttribute("viewBox",`0 0 ${8*W} ${4*H}`);
+  svg.innerHTML=D.regions.map(r=>{const [c,ro,w,h]=r.tile,x=c*W,y=ro*H,ww=w*W,hh=h*H,v=val(r),k=(v-mn)/((mx-mn)||1);
+    const words=rn(r).split(" ");const l1=words.length>1&&rn(r).length>13?words.slice(0,-1).join(" "):rn(r),l2=l1===rn(r)?"":words.slice(-1)[0];
+    return`<g data-r="${r.id}" class="${r.id===S.region?"sel":""}" tabindex="0" role="button" aria-label="${esc(rn(r))} ${v}%"><rect x="${x+2}" y="${y+2}" width="${ww-4}" height="${hh-4}" rx="10" fill="${heat(k)}"/><text x="${x+10}" y="${y+22}">${esc(l1)}</text>${l2?`<text x="${x+10}" y="${y+37}">${esc(l2)}</text>`:""}<text class="v" x="${x+10}" y="${y+hh-12}">${v.toFixed(0)}%${r.trend[2]>r.trend[0]?" ▲":""}</text></g>`}).join("");
+  const sorted=[...D.regions].sort((a,b)=>val(b)-val(a));
+  $("ranking").innerHTML=sorted.map(r=>`<div class="bar-r"><span>${esc(rn(r))}</span><span class="t"><i class="${r.trend[2]>r.trend[0]?"hot":""}" style="width:${val(r)}%"></i></span><b>${val(r).toFixed(1)}%</b></div>`).join("");
+  renderRegion();
+}
+function renderRegion(){
+  const r=D.regions.find(x=>x.id===S.region),up=r.trend[2]>r.trend[0],mx=Math.max(...r.trend);
+  const skills=Object.entries(r.skills).sort((a,b)=>b[1]-a[1]);
+  $("regionPanel").innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(rn(r))}</h2><span class="tag ${up?"up":"down"}">${esc(t(up?"rising":"falling"))}</span></div>
+  <p class="muted small">${fmt(r.students)} ${esc(t("students_n"))}</p>
+  <h3 style="margin-top:6px">${esc(t("trend"))}</h3>
+  <div class="trend ${up?"up":""}" style="margin-top:26px">${r.trend.map((v,i)=>`<div style="height:${Math.round(v/mx*100)}%"><span>${v}%</span></div>`).join("")}</div>
+  <div class="row small muted" style="gap:0">${D.years.map(y=>`<span style="flex:1;max-width:52px;text-align:center">${y}</span>`).join("")}</div>
+  <div class="split"><div><span class="small muted">${esc(t("urban"))}</span><b>${r.urban_gap}%</b></div><div><span class="small muted">${esc(t("rural"))}</span><b>${r.rural_gap==null?"—":r.rural_gap+"%"}</b></div></div>
+  <h3 style="margin-top:16px">${esc(t("skills_h"))}</h3>
+  <div class="bars">${skills.map(([id,v],i)=>`<div class="bar-r"><span>${esc(sn(id))}</span><span class="t"><i class="${i<3?"hot":""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("")}</div>
+  <button class="btn" style="margin-top:16px;width:100%" id="askRegion">${esc(t("ask_analyst",{r:rn(r)}))}</button>`;
+  $("askRegion").onclick=()=>startChat("analyst",t("q_analyst",{r:rn(r)}));
+}
+
+/* ---------- teacher ---------- */
+function renderTeacher(){
+  const c=D.classes["7B"],cs=classSummary(c),g=Object.entries(cs.groups);
+  $("teacherTitle").textContent=t("teacher_title",{n:g[0][1].length,s:sn(g[0][0])});
+  $("teacherSub").textContent=t("teacher_sub",{n:cs.size});
+  $("groups").innerHTML=g.map(([sid,names])=>`<div class="group"><b class="n">${names.length}</b><h3>${esc(sn(sid))}</h3><span class="muted small">${esc(names.join(", "))}</span><button class="btn ghost" data-set="${sid}">${esc(t("make_set"))}</button></div>`).join("");
+  $("groups").querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>startChat("teacher",t("q_set",{s:sn(b.dataset.set)})));
+  $("heat").innerHTML=`<thead><tr><th></th>${D.skills.map(s=>`<th class="sk" title="${esc(sn(s.id))}">${esc(sn(s.id))}</th>`).join("")}<th style="text-align:left;padding-left:10px;vertical-align:bottom">${esc(t("root_col"))}</th></tr></thead><tbody>`+
+    c.students.map((st,i)=>`<tr><td class="n">${esc(st.name)}</td>${D.skills.map(s=>`<td class="c" style="background:${masteryColor(st.mastery[s.id])}" title="${esc(sn(s.id))}: ${st.mastery[s.id]}">${st.mastery[s.id]}</td>`).join("")}<td class="r"${cs.students[i].root_causes.length?"":' style="color:var(--soft);font-weight:400"'}>${esc(cs.students[i].root_causes.map(sn).join(", ")||t("none"))}</td></tr>`).join("")+"</tbody>";
+  const gs=Object.entries(cs.skill_gap_pct).sort((a,b)=>b[1]-a[1]);
+  $("classBars").innerHTML=gs.map(([id,v])=>`<div class="bar-r"><span>${esc(sn(id))}</span><span class="t"><i class="${v>=40?"hot":""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("");
+}
+
+/* ---------- student diagnostic ---------- */
+function renderStudent(){
+  const d=diagnose(S.answers),n=Object.keys(S.answers).length;
+  if(!d.done){
+    const q=D.questions[d.next_skill];
+    $("quiz").innerHTML=`<div class="quiz"><span class="muted small">${esc(t("q_of",{n:n+1}))} · ${esc(t("testing"))}: <b style="color:var(--sky)">${esc(sn(d.next_skill))}</b></span>
+    <div class="qtext">${esc(q.q[S.lang])}</div><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(S.lang==="en"?o:o.replace(/(\d)\.(\d)/g,"$1,$2"))}</button>`).join("")}</div></div>`;
+    $("quiz").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{S.answers={...S.answers,[d.next_skill]:+b.dataset.i===q.a};renderStudent()});
+  }else{
+    const root=d.root_causes[0];
+    $("quiz").innerHTML=root?`<div class="result"><span class="muted">${esc(t("result_h"))}</span><div class="big">${esc(sn(root))}</div>
+      <span class="muted small">${esc(t("chain"))}</span><div class="chain">${[...desc(root)].map(s=>`<span>${esc(sn(s))}</span>`).join("")}</div>
+      <div class="row"><button class="btn" id="toTutor">${esc(t("learn_tutor"))}</button><button class="btn ghost" id="restart">${esc(t("restart"))}</button></div></div>`
+      :`<div class="result"><div class="big" style="color:var(--ok)">${esc(t("no_gap"))}</div><div class="row"><button class="btn ghost" id="restart">${esc(t("restart"))}</button></div></div>`;
+    $("restart").onclick=()=>{S.answers={};renderStudent()};
+    if(root)$("toTutor").onclick=()=>startChat("tutor",t("q_tutor",{s:sn(root)}));
+  }
+  drawSkillMap(d);
+}
+function depth(id){const p=SK[id].prereq;return p.length?1+Math.max(...p.map(depth)):0}
+function drawSkillMap(d){
+  const ORDER=["place_value","mult_facts","number_line","division","negative_numbers","fractions_basic","expressions","fraction_ops","decimals","ratios","percents","linear_equations"];
+  const cols={};[...D.skills].sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)).forEach(s=>{const k=depth(s.id);(cols[k]=cols[k]||[]).push(s.id)});
+  const CW=150,RH=66,NW=132,NH=44,maxR=Math.max(...Object.values(cols).map(c=>c.length));
+  const pos={};Object.entries(cols).forEach(([c,ids])=>ids.forEach((id,i)=>{pos[id]={x:+c*CW+8,y:i*RH+((maxR-ids.length)*RH)/2+8}}));
+  const root=new Set(d.done?d.root_causes:[]),mastered=new Set(d.mastered);
+  const color=id=>root.has(id)?"#ff5c8a":(id in S.answers&&!S.answers[id])?"#ffb3c8":mastered.has(id)?"#7fe0b0":"#4d7499";
+  const svg=$("skillmap"),W=Object.keys(cols).length*CW,H=maxR*RH+16;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const lines=D.skills.flatMap(s=>s.prereq.map(p=>{const a=pos[p],b=pos[s.id];return`<path d="M${a.x+NW} ${a.y+NH/2} C${a.x+NW+20} ${a.y+NH/2},${b.x-20} ${b.y+NH/2},${b.x} ${b.y+NH/2}"/>`})).join("");
+  const nodes=D.skills.map(s=>{const p=pos[s.id],nm=sn(s.id),w=nm.split(" ");const two=nm.length>17&&w.length>1;const a=two?w.slice(0,Math.ceil(w.length/2)).join(" "):nm,b=two?w.slice(Math.ceil(w.length/2)).join(" "):"";
+    return`<g><rect x="${p.x}" y="${p.y}" width="${NW}" height="${NH}" rx="9" fill="${color(s.id)}" ${!d.done&&s.id===d.next_skill?'stroke="#fff" stroke-width="3"':""}/><text x="${p.x+8}" y="${p.y+(b?18:27)}">${esc(a)}</text>${b?`<text x="${p.x+8}" y="${p.y+34}">${esc(b)}</text>`:""}</g>`}).join("");
+  svg.innerHTML=lines+nodes;
+  $("legend").innerHTML=[["#7fe0b0","lg_ok"],["#ffb3c8","lg_bad"],["#ff5c8a","lg_root"],["#4d7499","lg_none"]].map(([c,k])=>`<span style="--c:${c}">${esc(t(k))}</span>`).join("");
+}
+
+/* ---------- agent tools (same names as backend/app/agent.py) ---------- */
+const TOOLS=[
+{name:"get_skill_graph",roles:["tutor","teacher","analyst"],description:"The math skill map for grades 5-7: each skill with its prerequisites.",inputSchema:{type:"object",properties:{}}},
+{name:"record_answer",roles:["tutor"],description:"Record a diagnostic answer. Pass all answers so far as {skill_id: true|false}. Returns the next skill to test, or the root cause when done.",inputSchema:{type:"object",properties:{answers:{type:"object",additionalProperties:{type:"boolean"}}},required:["answers"]}},
+{name:"get_class",roles:["teacher"],description:"Class summary: % of students lacking each skill, root-cause groups, students' root causes and attendance.",inputSchema:{type:"object",properties:{class_id:{type:"string"}}}},
+{name:"get_student",roles:["teacher"],description:"One student's mastery score (0-100) per skill and root-cause skills. Student ids look like s01.",inputSchema:{type:"object",properties:{student_id:{type:"string"}},required:["student_id"]}},
+{name:"list_regions",roles:["analyst"],description:"All regions with overall gap %, 3-year trend, students and urban/rural gap.",inputSchema:{type:"object",properties:{}}},
+{name:"get_region",roles:["analyst"],description:"One region's gap % per skill, trend and teacher supply.",inputSchema:{type:"object",properties:{region_id:{type:"string"}},required:["region_id"]}},
+{name:"get_national_summary",roles:["analyst"],description:"National weighted gap, gap per skill, worst regions and early warnings.",inputSchema:{type:"object",properties:{}}},
+{name:"show_chart",roles:["teacher","analyst"],description:"Show a bar chart to the user.",inputSchema:{type:"object",properties:{title:{type:"string"},labels:{type:"array",items:{type:"string"}},values:{type:"array",items:{type:"number"}},unit:{type:"string"}},required:["title","labels","values"]}},
+{name:"draft_parent_message",roles:["teacher"],description:"Prepare a draft message to a student's parent. It is NOT sent; the teacher reviews it.",inputSchema:{type:"object",properties:{student_id:{type:"string"},text:{type:"string"}},required:["student_id","text"]}}
+];
+const shortR=r=>({id:r.id,name:rn(r),gap_pct:r.gap,trend_2024_2026:r.trend,students:r.students,urban_gap:r.urban_gap,rural_gap:r.rural_gap});
+function runTool(name,a,ui){
+  switch(name){
+    case"get_skill_graph":return D.skills.map(s=>({id:s.id,name:sn(s.id),grade:s.grade,prerequisites:s.prereq}));
+    case"record_answer":{const ans={};for(const k in a.answers||{})if(SK[k])ans[k]=!!a.answers[k];return diagnose(ans)}
+    case"get_class":return classSummary(D.classes["7B"]);
+    case"get_student":{const st=D.classes["7B"].students.find(s=>s.id===a.student_id||s.name.toLowerCase().startsWith(String(a.student_id||"").toLowerCase()));return st?{...st,root_causes:rootCauses(st.mastery)}:{error:"unknown student"}}
+    case"list_regions":return D.regions.map(shortR);
+    case"get_region":{const r=D.regions.find(x=>x.id===a.region_id);return r?{...shortR(r),skills_gap_pct:r.skills,teachers_per_100:r.teachers_per_100}:{error:"unknown region; ids: "+D.regions.map(x=>x.id).join(", ")}}
+    case"get_national_summary":return national();
+    case"show_chart":ui.push({type:"chart",...a});return{shown:true};
+    case"draft_parent_message":ui.push({type:"draft",...a});return{drafted:true,sent:false};
+  }
+  return{error:"unknown tool"};
+}
+
+/* ---------- chat ---------- */
+function md(s){
+  const lines=esc(s).split("\n");let out="",list=null;
+  const inline=x=>x.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){let m;
+    if((m=l.match(/^\s*[-*]\s+(.*)/))){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${inline(m[1])}</li>`}
+    else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${inline(m[1])}</li>`}
+    else if((m=l.match(/^#{1,4}\s+(.*)/))){close();out+=`<p><strong>${inline(m[1])}</strong></p>`}
+    else if(l.trim()){close();out+=`<p>${inline(l)}</p>`}else close();}
+  close();return out;
+}
+function uiHtml(u){
+  if(u.type==="chart"){const vals=(u.values||[]).map(Number),mx=Math.max(...vals,1);
+    return`<div class="ccard"><b>${esc(u.title)}</b><div class="bars">${(u.labels||[]).map((l,i)=>`<div class="bar-r"><span>${esc(l)}</span><span class="t"><i class="${i===vals.indexOf(mx)?"hot":""}" style="width:${Math.max(2,(vals[i]||0)/mx*100)}%"></i></span><b>${esc(vals[i])}${esc(u.unit||"")}</b></div>`).join("")}</div></div>`}
+  if(u.type==="draft")return`<div class="ccard draft"><span class="tag up">${esc(t("draft_label"))}</span>\n${esc(u.text)}\n<button class="btn ghost" data-copy>${esc(t("copy"))}</button></div>`;
+  return"";
+}
+function renderAgent(){
+  $("roles").innerHTML=["tutor","teacher","analyst"].map(r=>`<button class="role" data-role="${r}" aria-pressed="${r===S.role}"><b>${esc(t("role_"+r))}</b><span class="muted small">${esc(t("desc_"+r))}</span></button>`).join("");
+  $("roles").querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{S.role=b.dataset.role;renderAgent()});
+  $("roleName").textContent=t("role_"+S.role);
+  renderLog();
+  $("chips").innerHTML=CHIPS[S.role][S.lang].map(c=>`<button type="button">${esc(c)}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>send(b.textContent));
+}
+function renderLog(live){
+  const msgs=S.chats[S.role];
+  let h=msgs.map(m=>`<div class="msg ${m.role}">${m.steps&&m.steps.length?`<div class="steps">${esc(t("used"))} ${m.steps.map(s=>`<code>${esc(s)}</code>`).join("")}</div>`:""}${m.role==="user"?esc(m.content):md(m.content)}${(m.ui||[]).map(uiHtml).join("")}</div>`).join("");
+  if(live)h+=`<div class="msg assistant">${live.steps.length?`<div class="steps">${esc(t("used"))} ${live.steps.map(s=>`<code>${esc(s)}</code>`).join("")}</div>`:""}${live.text?md(live.text):`<span class="muted">${esc(t("thinking"))}</span>`}${live.ui.map(uiHtml).join("")}</div>`;
+  if(!msgs.length&&!live&&!API&&sampleState===null)h=`<div class="note">${esc(t("no_ai"))}</div>`;
+  const log=$("log");log.innerHTML=h;log.scrollTop=log.scrollHeight;
+  log.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.parentElement.childNodes[1].textContent.trim());b.textContent=t("copied")}catch(e){}});
+}
+let sampleFn=null,sampleState="pending";
+function startChat(role,text){S.role=role;go("agent");renderAgent();send(text)}
+async function send(text){
+  text=(text||"").trim();if(!text||busy)return;
+  const role=S.role,hist=S.chats[role];hist.push({role:"user",content:text});S.draft="";$("askInput").value="";
+  busy=true;const live={text:"",steps:[],ui:[]};renderLog(live);
+  try{
+    let res;
+    if(API){
+      const r=await fetch("api/agent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role,lang:S.lang,messages:hist.map(m=>({role:m.role,content:m.content}))})});
+      if(!r.ok)throw new Error(await r.text());res=await r.json();
+    }else{
+      if(!sampleFn)throw new Error("no_ai");
+      const sys=ROLE_PROMPTS[role]+`\nAlways reply in ${LANG_NAMES[S.lang]}. Keep replies short and clear; use simple Markdown (bold, lists). Do not use tables.`;
+      const input=hist.map((m,i)=>i===0?{role:"user",content:sys+"\n\n---\n\n"+m.content}:{role:m.role,content:m.content});
+      const tools=TOOLS.filter(x=>x.roles.includes(role)).map(x=>({name:x.name,description:x.description,inputSchema:x.inputSchema,execute:async inp=>{live.steps.push(x.name);renderLog(live);return runTool(x.name,inp||{},live.ui)}}));
+      const out=await sampleFn(input,{tools,cache:false,modelTier:"default",onText:({text})=>{live.text=text;if(S.role===role)renderLog(live)}});
+      res={text:out.text,ui:live.ui,steps:live.steps};
+    }
+    hist.push({role:"assistant",content:res.text||"",ui:res.ui||[],steps:res.steps||[]});
+  }catch(e){
+    hist.push({role:"assistant",content:e.message==="no_ai"?t("no_ai"):t("ai_err"),ui:[],steps:[]});
+  }
+  busy=false;if(S.role===role)renderLog();
+}
+
+function renderAll(){renderMap();renderTeacher();renderStudent();renderAgent()}
+
+/* ---------- events ---------- */
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;applyLang()});
+$("colorBy").onchange=e=>{S.color=e.target.value;renderMap()};
+$("tiles").addEventListener("click",e=>{const g=e.target.closest("g[data-r]");if(g){S.region=g.dataset.r;renderMap()}});
+$("tiles").addEventListener("keydown",e=>{const g=e.target.closest("g[data-r]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.region=g.dataset.r;renderMap()}});
+$("askForm").onsubmit=e=>{e.preventDefault();send($("askInput").value)};
+$("askInput").oninput=e=>{S.draft=e.target.value};
+$("newChat").onclick=()=>{if(!busy){S.chats[S.role]=[];renderLog()}};
+addEventListener("hashchange",route);
+
+/* ---------- boot ---------- */
+async function loadData(){
+  if(window.EDUZEER_DATA)return window.EDUZEER_DATA;
+  const r=await fetch("api/bootstrap");if(!r.ok)throw new Error("no data");API=true;return r.json();
+}
+async function start(saved){
+  try{D=await loadData()}catch(e){document.querySelector("main").innerHTML='<p class="note">Could not load data. Start the backend: uvicorn app.main:app</p>';return}
+  D.skills.forEach(s=>SK[s.id]=s);
+  let ls=null;try{ls=localStorage.getItem("eduzeer-lang")}catch(e){}
+  if(saved&&saved.chats)S={...S,...saved};else if(ls&&T.tagline[ls])S.lang=ls;
+  $("askInput").value=S.draft||"";
+  route();applyLang();
+  window.claude?.hot?.snapshot(()=>S);
+  if(!API&&window.claude?.use){window.claude.use("sample").then(f=>{sampleFn=f;sampleState=f?"ok":null;if(S.tab==="agent"||!f)renderLog()}).catch(()=>{sampleState=null;renderLog()})}
+  else if(!API){sampleState=null;renderLog()}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
