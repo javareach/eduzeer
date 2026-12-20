@@ -77,40 +77,6 @@ REGIONS = [
 ]
 YEARS = [2024, 2025, 2026]
 
-# REAL open data: National Statistics Committee (stat.uz), press release
-# "Umumiy o'rta ta'lim", published 31.03.2026, figures at the start of the
-# 2025/2026 school year. schools (all / non-state), students and teachers in thousands.
-OPEN_DATA_SOURCE = "stat.uz, 31.03.2026 (2025/2026 o'quv yili boshiga)"
-OPEN_DATA_URL = "https://stat.uz/img/news/umumij-urta-talim-lotin_p98371.pdf"
-OPEN_DATA = {
-    "karakalpakstan": (771, 10, 375.5, 40.7),
-    "andijan": (834, 37, 634.7, 46.3),
-    "bukhara": (596, 32, 348.4, 33.4),
-    "jizzakh": (598, 12, 284.6, 25.7),
-    "kashkadarya": (1294, 31, 688.1, 65.1),
-    "navoi": (387, 5, 195.7, 22.3),
-    "namangan": (783, 37, 571.3, 42.6),
-    "samarkand": (1350, 43, 814.2, 65.1),
-    "surkhandarya": (1003, 5, 572.8, 52.3),
-    "syrdarya": (345, 17, 165.1, 14.2),
-    "tashkent_region": (935, 30, 547.2, 40.2),
-    "fergana": (1119, 121, 733.4, 60.6),
-    "khorezm": (600, 26, 377.4, 35.1),
-    "tashkent_city": (503, 145, 562.1, 34.1),
-}
-OPEN_DATA_TOTAL = (11118, 551, 6870.5, 577.7)
-
-
-def open_data(rid: str) -> dict:
-    schools, private, students_k, teachers_k = OPEN_DATA[rid]
-    return {
-        "schools": schools, "private_schools": private,
-        "students": round(students_k * 1000), "teachers": round(teachers_k * 1000),
-        "students_per_teacher": round(students_k / teachers_k, 1),
-        "students_per_school": round(students_k * 1000 / schools),
-        "private_share": round(100 * private / schools, 1),
-    }
-
 FIRST_NAMES = ["Ali", "Madina", "Jasur", "Zarina", "Bekzod", "Dilnoza", "Sardor", "Nilufar", "Otabek",
                "Malika", "Javohir", "Sevara", "Aziz", "Gulnoza", "Shohruh", "Kamola", "Doniyor", "Mohira",
                "Islom", "Shahzoda", "Temur", "Laylo", "Ulug'bek", "Robiya"]
@@ -157,11 +123,10 @@ def _region_record(rng: random.Random, rid, en, uz, ru, tile, rural, factor) -> 
 
     urban_gap = round(overall * (0.82 if rural else 1.0), 1)
     rural_gap = round(overall * 1.18, 1) if rural else None
-    rng.uniform(0.8, 1.2)  # kept so the simulated numbers stay the same as before
-    real = open_data(rid)
+    students = int((120 if rid == "tashkent_city" else 80 + 140 * rural) * rng.uniform(0.8, 1.2)) * 1000
     return {
         "id": rid, "name": {"en": en, "uz": uz, "ru": ru}, "tile": tile,
-        "rural_share": rural, "students": real["students"], "open": real, "gap": overall, "trend": trend,
+        "rural_share": rural, "students": students, "gap": overall, "trend": trend,
         "urban_gap": urban_gap, "rural_gap": rural_gap, "skills": skills,
         "teachers_per_100": round(rng.uniform(4.2, 6.8) * factor, 1),
     }
@@ -200,8 +165,6 @@ def build_dataset() -> dict:
     regions = [_region_record(rng, *r) for r in REGIONS]
     return {
         "simulated": True,
-        "open_data": {"source": OPEN_DATA_SOURCE, "url": OPEN_DATA_URL, "fields": ["schools", "private_schools", "students", "teachers"],
-                      "total": dict(zip(["schools", "private_schools", "students", "teachers"], [OPEN_DATA_TOTAL[0], OPEN_DATA_TOTAL[1], round(OPEN_DATA_TOTAL[2] * 1000), round(OPEN_DATA_TOTAL[3] * 1000)]))},
         "subject": SUBJECT,
         "threshold": MASTERY_THRESHOLD,
         "years": YEARS,

@@ -1,130 +1,91 @@
-# Eduzeer: national learning gap detector
+# Eduzeer: National learning gap detector
 
-Built for Open Data Challenge 2027. Eduzeer looks at the **mistakes**, not the score: when Ali gets 12 of 20 on a unit test (BSB), it finds what the other 8 have in common, traces it back to the root skill from an earlier grade, and shows the picture for the class, the district and the whole country. Everything follows the teacher's own annual plan (yillik ish reja): a 7th grader is never expected to use 8th-grade topics.
+Hackathon prototype. It finds **where** students' learning broke (the root-cause skill), from a single student up to the whole country, with three AI agents that read the data and take action.
 
-> **Open data:** the number of schools, private schools, students and teachers per region is real, from the National Statistics Committee (stat.uz press release of 31.03.2026, 2025/2026 school year). It also weights the national average. **Simulated:** learning-gap percentages and class/student results (seeded generator in `backend/app/data.py`); real BSB results are not published openly.
+> All data is **simulated** (seeded generator in `backend/app/data.py`). Say this in your pitch.
 
-**Live site:** https://enchanting-profiterole-ff1fd8.netlify.app
+## What's inside
 
-## What works
-
-| Feature | Where |
+| Part | What it does |
 |---|---|
-| BSB analysis: 20-question test, Ali's sheet, the 8 mistakes grouped by cause, class → city → region → republic | `site/js/bsb.js` |
-| Practical work: student or teacher photographs the notebook; AI finds the wrong line, explains it and gives a hint within the annual plan | `site/js/work.js`, `netlify/functions/check.mjs` |
-| **Checking without AI**: students type their final answers; the browser checks them by algebraic equivalence (`7y+3x` = `3x + 7y`) and explains known mistakes | `site/js/checker.js` |
-| **Accounts**: teacher and student sign-in, passwords stored as scrypt hashes, signed sessions in an HttpOnly cookie (page scripts never see the token), brute-force guard per user and address, users change their own password | `netlify/lib/auth.mjs`, `netlify/functions/login.mjs`, `logout.mjs`, `password.mjs` |
-| **Database**: submissions saved in Netlify Blobs; students see only their own work, the teacher sees the class and approves, comments, opens full solutions | `netlify/functions/submissions.mjs` |
-| **Notebook photos**: saved with the submission, visible only to the class teacher and that student, deleted after 30 days | `netlify/functions/photos.mjs` |
-| **Trusted grades**: the server re-grades typed answers and accepts an AI grade only with the photo check's signature, so a student cannot send a made-up 6/6 | `netlify/lib/work.mjs`, `netlify/lib/proof.mjs` |
-| Homework check: answer-sheet photos and essays (similarity to classmates, AI-writing estimate) | `site/js/check.js` |
-| **Real open data on the map**: schools, private schools, students and teachers for all 14 regions from stat.uz (31.03.2026), with students per teacher and per school, next to the simulated learning gaps | `backend/app/data.py` (`OPEN_DATA`), `site/js/map.js` |
-| **Telegram bot for parents**: a student (or teacher) makes a one-time link; the parent presses Start and gets the child's report: score, hardest topic, a 10-minute home exercise and the teacher's comment. `/hisobot` any time, `/stop` to leave; the teacher can send to all connected parents | `netlify/functions/telegram.mjs`, `netlify/lib/report.mjs`, `site/js/telegram.js` |
-| **eMaktab export**: the teacher downloads class results as a CSV for Excel, with 5-point grades, to copy into the school journal | `site/js/export.js` |
-| Annual plan, teacher dashboard, student progress + adaptive diagnostic, parent report | `site/js/plan.js`, `teacher.js`, `student.js`, `parent.js` |
-| AI helpers for students, teachers and the ministry: the model calls tools that read the class, BSB, plan and map data | `site/js/agents.js`, `netlify/functions/chat.mjs` |
+| National map | Regions coloured by skill gap, 3-year trend, urban vs rural, early warnings (Jizzakh is rising on purpose) |
+| Teacher view | Class 7B heatmap (students × skills), root gap per student, suggested groups |
+| Student test | Adaptive diagnostic: starts at grade 7 equations, steps back through the skill map after each wrong answer, names the root gap |
+| AI agents | **Tutor**, **Teacher assistant**, **Ministry analyst**: an LLM with tools (query data, draw charts, draft parent messages) |
+| Languages | Uzbek (Latin), Russian, English |
 
-## Demo accounts (class 7B)
+## Run it (5 minutes)
 
-| Role | Login | Password |
-|---|---|---|
-| Teacher | `ustoz` | `ustoz2027` |
-| Student | `ali` (also `madina`, `jasur`, `zarina`, `bekzod`) | `ali2027` (`madina2027`, …) |
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp ../.env.example .env        # then put your key in .env
+export ANTHROPIC_API_KEY=sk-ant-...                     # Windows: set ANTHROPIC_API_KEY=...
+uvicorn app.main:app --reload
+```
 
-Demo passwords are hashed the first time the server starts; only hashes are stored. Each user can change their password with the **Parol** button. To hide the demo accounts from the login screen, set `DEMO_HINTS=off` on Netlify. Without signing in, the site runs in demo mode and keeps work in the browser.
+Open http://127.0.0.1:8000. Everything except the AI agents works without an API key.
+
+Run the tests: `cd backend && python -m pytest -q`
+
+Single-file demo with the data built in (no backend): `python build_demo.py` → `dist/eduzeer_demo.html`.
+
+## Full website (from the pitch)
+
+`site/index.html` is the full Eduzeer website: landing page plus BSB/Ali analysis, homework check (photo + electronic, similarity, AI detection), annual plan, teacher, student, parent, map and AI agents. Build a single file with data embedded: `python build_site.py` → `dist/eduzeer_site.html`. Its AI features run when the page is opened inside Claude; everything else works offline.
+
+## Put it online (Netlify, with AI photo check)
+
+```
+python build_site.py          # builds dist/index.html
+netlify dev                   # test locally at http://localhost:8888 (site + AI function)
+netlify deploy --prod         # publish
+```
+One-time setup: install Node.js, then `npm install -g netlify-cli`, `netlify login`, `netlify link`, `netlify env:set GEMINI_API_KEY <your free key from aistudio.google.com/apikey>`.
+The function is `netlify/functions/check.mjs`; the key stays on Netlify. Don't use drag-and-drop (it skips functions).
 
 ## Project structure
 
 ```
-site/                     readable source of the website
-  index.html              page markup
-  css/style.css           all styles (notebook blue + red pen)
-  js/core.js              data helpers, gap logic, app state, routing
-  js/checker.js           AI-free answer checker (expression parser)
-  js/api.js               sign-in and submissions client
-  js/export.js            eMaktab CSV export
-  js/telegram.js          parent bot buttons
-  js/<page>.js            one file per page: home, bsb, check, plan, teacher,
-                          student, parent, map, agents, work
-  js/main.js              event wiring and start-up
-netlify/
-  functions/login.mjs     POST /api/login (sets the session cookie)
-  functions/logout.mjs    POST /api/logout
-  functions/password.mjs  POST /api/password
-  functions/me.mjs        GET  /api/me
-  functions/photos.mjs    GET  /api/photos/:id
-  functions/health.mjs    GET  /api/health (is the live database and AI connected?)
-  functions/telegram.mjs  /api/telegram/{status,setup,link,send,webhook}: parent bot
-  lib/report.mjs          the parent report text
-  functions/submissions.mjs  GET/POST /api/submissions, PATCH /api/submissions/:id
-  functions/check.mjs     AI photo check; tries Claude → OpenRouter → Gemini; signs results
-  functions/chat.mjs      POST /api/chat: AI helpers (OpenRouter free models or Claude)
-  lib/auth.mjs            password hashing, tokens, accounts
-  lib/store.mjs           Netlify Blobs (in-memory store in tests)
-  lib/work.mjs            server-side grading of typed answers
-  lib/proof.mjs           signatures for AI results
-  lib/ratelimit.mjs       per-address limits on the AI functions
-backend/                  Python: data generator, gap analysis, AI agent (FastAPI) + tests
-tests/                    Node tests for the functions and the checker
-build_site.py             builds dist/ (what Netlify publishes)
-dist/                     built site: index.html, css/, js/data.js, js/app.js
+backend/app/data.py    skill map, diagnostic questions, synthetic regions + class 7B
+backend/app/gaps.py    root-cause tracing, adaptive diagnostic, class + national summaries
+backend/app/agent.py   AI agent: role prompts, tools, tool-calling loop
+backend/app/main.py    FastAPI routes; serves the website
+frontend/index.html    the whole website (plain HTML/CSS/JS, no build step)
+build_demo.py          builds dist/eduzeer_demo.html with data embedded
 ```
 
-`build_site.py` joins the page scripts into `dist/js/app.js` and, when esbuild is installed (`npm install`), converts it to ES2017 so browsers from 2017 on can run it. The source in `site/` stays modern and readable.
-
-## Run it
-
-One-time setup (Node.js 20+ and Python 3.10+):
-
-```
-npm install                    # @netlify/blobs + esbuild
-npm install -g netlify-cli
-netlify login
-netlify link                   # choose the Eduzeer site
-netlify env:set OPENROUTER_API_KEY (Read-Host "Paste key")   # free key from openrouter.ai, for the AI photo check
-```
-
-Every time:
-
-```
-python build_site.py           # build dist/
-netlify dev                    # http://localhost:8888 — site, sign-in, database and AI check
-netlify deploy --prod          # publish
-```
-
-**Telegram bot (optional):** in Telegram, message @BotFather → `/newbot` → copy the token. Add it on Netlify as `TELEGRAM_BOT_TOKEN` (Site configuration → Environment variables), publish again, sign in as the teacher and press **Telegram botni ulash** on the Practical work page once.
-
-After publishing, open `https://<your-site>.netlify.app/api/health`. It should show `"ok": true`, `"database": "ok"` and at least one AI service.
-
-Optional settings: `ANTHROPIC_API_KEY` (Claude, best at handwriting), `GEMINI_API_KEY`, `AUTH_SECRET` (session signing secret; generated automatically if not set), `DEMO_HINTS=off`, `PHOTO_DAYS` (default 30), `CHECK_RATE_LIMIT` / `CHAT_RATE_LIMIT` (AI requests per address per hour). Keys live only on Netlify, never in the site code.
-
-## Tests
-
-```
-npm test                                  # 38 tests: accounts, cookies, passwords, permissions, photos, grading, AI helpers, export, health, Telegram bot
-cd backend && python -m pytest -q         # 8 tests: root-cause tracing, diagnostic, agent loop, API
-```
-
-## Python backend (optional)
-
-The FastAPI app serves the earlier 3-language demo and the AI agent API:
-
-```
-cd backend
-python -m venv .venv && .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload                         # http://127.0.0.1:8000
-```
+## API
 
 | Method | Path | |
 |---|---|---|
-| GET | `/api/bootstrap` | all demo data |
+| GET | `/api/bootstrap` | all data the site needs |
 | GET | `/api/national` | national summary, early warnings |
 | GET | `/api/regions/{id}` | one region |
-| GET | `/api/classes/7B` | class summary and groups |
-| POST | `/api/diagnose` | adaptive diagnostic step |
-| POST | `/api/agent` | AI agent with tools |
+| GET | `/api/classes/7B` | class summary + groups |
+| POST | `/api/diagnose` | `{"answers": {"linear_equations": false}}` → next skill or root cause |
+| POST | `/api/agent` | `{"role": "analyst", "lang": "uz", "messages": [{"role":"user","content":"..."}]}` → `{text, ui, steps}` |
 
-## Privacy
+## How the agent works
 
-Notebook photos are children's personal data. A photo is sent to the AI service only for checking. Photos saved with a submission are visible only to the class teacher and that student, and are deleted after 30 days (`PHOTO_DAYS`). Real use needs school and parent consent.
+`agent.py` sends the conversation plus a list of tools to the model. When the model asks for a tool (`list_regions`, `get_class`, `show_chart`...), the backend runs it on the data and sends the result back, looping until the model writes its answer. Tools that change the screen return **UI events** (charts, message drafts) that the website draws.
+
+- Model: set `EDUZEER_MODEL` (default `claude-sonnet-5-5`). To use another provider, change the `client.messages.create` call in `run_agent`.
+- The API key stays on the server. Never put it in `index.html`.
+- `draft_parent_message` only drafts. Real sending (Telegram bot, SMS) should need a teacher's click.
+
+## Ideas to extend
+
+1. **Real data**: replace `build_dataset()` with imports from exam results or school diary exports. Keep the same JSON shape and the frontend keeps working.
+2. **More subjects**: add skills + prerequisites + questions in `data.py`; the root-cause logic is generic.
+3. **Telegram bot** for the student test (rural schools, low bandwidth).
+4. **District level** under each region.
+5. **Better model of mastery**: swap the threshold for Bayesian Knowledge Tracing.
+
+## 3-minute demo script
+
+1. *"Ali is in 7th grade and failing algebra."* → Student test: answer equations wrong, fractions wrong → root gap **Fraction basics**.
+2. Teacher view: 8 classmates share the same root gap → *Make a practice set with AI*.
+3. National map: rural regions lag in fractions, Jizzakh is flagged as rising → *Ask the AI analyst*.
+4. The analyst queries the data, draws a chart and writes recommendations.
