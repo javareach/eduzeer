@@ -65,28 +65,3 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 /* header gets a shadow once the page scrolls */
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });
-
-/* tell people with the site already open that a new version was published */
-(function watchForUpdates() {
-  const meta = document.querySelector('meta[name="eduzeer-version"]');
-  if (!meta || !/^https?:$/.test(location.protocol) || !window.fetch) return;
-  const mine = meta.content; let shown = false;
-  async function check() {
-    if (shown || document.hidden) return;
-    try {
-      const r = await fetch("/version.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d.version && d.version !== mine) showUpdate();
-    } catch (e) { /* offline: try again later */ }
-  }
-  function showUpdate() {
-    shown = true;
-    const bar = document.createElement("div"); bar.className = "updbar"; bar.setAttribute("role", "status");
-    bar.innerHTML = `<span>${esc(tr("Saytning yangi versiyasi chiqdi."))}</span><button class="btn small" type="button">${esc(tr("Yangilash"))}</button>`;
-    bar.querySelector("button").onclick = () => location.reload();
-    document.body.appendChild(bar);
-  }
-  setInterval(check, 3 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
-})();

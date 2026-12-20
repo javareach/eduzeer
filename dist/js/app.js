@@ -231,8 +231,6 @@ const RU = {
   "≈ 118% — zarar": "≈ 118% — убыток",
   "Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar:": "Наш расчёт: одна проверка ≈ 2 700 входных и 1 200 выходных токенов, один вопрос ≈ 3 750 и 500; 1 $ = 12 168 сумов (ЦБ, 18.12.2026). Цены:",
   "(dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.": "(декабрь 2026). Бесплатные тарифы не используем: фото детских тетрадей не должны идти на обучение моделей.",
-  "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.",
-  "Yangilash": "Обновить",
   "Server holati": "Состояние сервера",
   // ---------- sign in / password ----------
   "Tizimga kirish": "Вход в систему",
@@ -2454,32 +2452,3 @@ function start(saved) {
 });
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });
-(function watchForUpdates() {
-  const meta = document.querySelector('meta[name="eduzeer-version"]');
-  if (!meta || !/^https?:$/.test(location.protocol) || !window.fetch) return;
-  const mine = meta.content;
-  let shown = false;
-  async function check() {
-    if (shown || document.hidden) return;
-    try {
-      const r = await fetch("/version.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d.version && d.version !== mine) showUpdate();
-    } catch (e) {
-    }
-  }
-  function showUpdate() {
-    shown = true;
-    const bar = document.createElement("div");
-    bar.className = "updbar";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = `<span>${esc(tr("Saytning yangi versiyasi chiqdi."))}</span><button class="btn small" type="button">${esc(tr("Yangilash"))}</button>`;
-    bar.querySelector("button").onclick = () => location.reload();
-    document.body.appendChild(bar);
-  }
-  setInterval(check, 3 * 60 * 1e3);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) check();
-  });
-})();

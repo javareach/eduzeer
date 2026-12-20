@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta name="eduzeer-version" content="3f02bc1f3d">
+<meta name="eduzeer-version" content="2ac9966cd6">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduzeer</title>
@@ -292,10 +292,6 @@ ul.plain{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
 @media(max-width:380px){.brand b{display:none}}
 @media(max-width:560px){header .wrap{padding:0 12px}.psw button{padding:6px 9px;font-size:14px}#authBtn{padding:6px 9px}}
 
-/* "new version" bar */
-.updbar{position:fixed;left:16px;top:120px;z-index:70;display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);animation:toastIn .25s ease-out;max-width:calc(100% - 32px)}
-.updbar .btn{background:#fff;color:var(--navy);box-shadow:none}
-.updbar{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.updbar .btn{background:var(--purple);color:#fff}
 </style>
 <script>try{if(localStorage.getItem("eduzeer.lang")==="ru"){document.documentElement.classList.add("ru-wait");document.documentElement.lang="ru";setTimeout(function(){document.documentElement.classList.remove("ru-wait")},2000)}}catch(e){}</script>
 </head>
@@ -859,8 +855,6 @@ const RU = {
   "≈ 118% — zarar": "≈ 118% — убыток",
   "Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar:": "Наш расчёт: одна проверка ≈ 2 700 входных и 1 200 выходных токенов, один вопрос ≈ 3 750 и 500; 1 $ = 12 168 сумов (ЦБ, 18.12.2026). Цены:",
   "(dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.": "(декабрь 2026). Бесплатные тарифы не используем: фото детских тетрадей не должны идти на обучение моделей.",
-  "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.",
-  "Yangilash": "Обновить",
   "Server holati": "Состояние сервера",
   // ---------- sign in / password ----------
   "Tizimga kirish": "Вход в систему",
@@ -3082,35 +3076,6 @@ function start(saved) {
 });
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });
-(function watchForUpdates() {
-  const meta = document.querySelector('meta[name="eduzeer-version"]');
-  if (!meta || !/^https?:$/.test(location.protocol) || !window.fetch) return;
-  const mine = meta.content;
-  let shown = false;
-  async function check() {
-    if (shown || document.hidden) return;
-    try {
-      const r = await fetch("/version.json?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d.version && d.version !== mine) showUpdate();
-    } catch (e) {
-    }
-  }
-  function showUpdate() {
-    shown = true;
-    const bar = document.createElement("div");
-    bar.className = "updbar";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = `<span>${esc(tr("Saytning yangi versiyasi chiqdi."))}</span><button class="btn small" type="button">${esc(tr("Yangilash"))}</button>`;
-    bar.querySelector("button").onclick = () => location.reload();
-    document.body.appendChild(bar);
-  }
-  setInterval(check, 3 * 60 * 1e3);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) check();
-  });
-})();
 </script>
 </body>
 </html>

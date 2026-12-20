@@ -149,7 +149,7 @@ const RU = {
   "(biz ishlatamiz)": "(используем мы)", "≈ 118% — zarar": "≈ 118% — убыток",
   "Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar:": "Наш расчёт: одна проверка ≈ 2 700 входных и 1 200 выходных токенов, один вопрос ≈ 3 750 и 500; 1 $ = 12 168 сумов (ЦБ, 18.12.2026). Цены:",
   "(dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.": "(декабрь 2026). Бесплатные тарифы не используем: фото детских тетрадей не должны идти на обучение моделей.",
-   "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.", "Yangilash": "Обновить", "Server holati": "Состояние сервера",
+   "Server holati": "Состояние сервера",
 
   // ---------- sign in / password ----------
   "Tizimga kirish": "Вход в систему", "Login": "Логин", "Bekor qilish": "Отмена", "Demo hisoblar (7B sinf):": "Демо-аккаунты (класс 7B):",
