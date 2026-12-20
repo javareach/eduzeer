@@ -1,8 +1,11 @@
 // Eduzeer: AI photo check of a student's practical work.
 // Keys stay on Netlify (environment variables), never in the website code.
 //   ANTHROPIC_API_KEY  -> uses Claude (recommended, reads handwriting well)
-//   OPENROUTER_API_KEY -> uses a FREE OpenRouter model that can read images (no card needed)
-//   GEMINI_API_KEY     -> uses Google Gemini (used only if no other key is set)
+//   OPENROUTER_API_KEY -> FREE OpenRouter models that can read images (no card needed)
+//   GEMINI_API_KEY     -> Google Gemini
+// All services with a key are tried in order, so one outage does not stop the check.
+import { clientIp, overLimit } from "../lib/ratelimit.mjs";
+import { signResult } from "../lib/proof.mjs";
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 const GEMINI_MODELS = [process.env.GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"].filter(Boolean);
 const MAX_IMAGE = 4_500_000; // base64 characters (~3.3 MB image)
@@ -111,13 +114,23 @@ async function askGemini(key, image, mimeType, prompt) {
   return result ? { result } : { error: "AI did not return JSON", raw: text.slice(0, 300) };
 }
 
-export default async (req) => {
+const RATE_LIMIT = Number(process.env.CHECK_RATE_LIMIT || 30);
+
+export default async (req, context) => {
   const claudeKey = process.env.ANTHROPIC_API_KEY;
   const orKey = process.env.OPENROUTER_API_KEY;
-  const provider = claudeKey ? "claude" : orKey ? "openrouter" : null; // Gemini disabled: Google rejects AQ. keys
-  if (req.method === "GET") return json({ ok: true, ai: Boolean(provider), provider });
+  const geminiKey = process.env.GEMINI_API_KEY;
+  // Every service with a key is tried in this order; if one fails, the next one is used.
+  const providers = [
+    claudeKey && ["claude", (i, m, p) => askClaude(claudeKey, i, m, p)],
+    orKey && ["openrouter", (i, m, p) => askOpenRouter(orKey, i, m, p)],
+    geminiKey && ["gemini", (i, m, p) => askGemini(geminiKey, i, m, p)],
+  ].filter(Boolean);
+  if (req.method === "GET") return json({ ok: true, ai: providers.length > 0, providers: providers.map(p => p[0]) });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
-  if (!provider) return json({ error: "OPENROUTER_API_KEY is not set. Run: netlify env:set OPENROUTER_API_KEY (Read-Host \"Paste key\")" }, 500);
+  if (!providers.length) return json({ error: "No AI key is set on Netlify (OPENROUTER_API_KEY, ANTHROPIC_API_KEY or GEMINI_API_KEY)" }, 500);
+
+  if (await overLimit("check", clientIp(req, context), RATE_LIMIT)) return json({ error: "rate_limited", detail: "too many checks from this address, try again later" }, 429);
 
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
@@ -127,9 +140,12 @@ export default async (req) => {
   if (typeof prompt !== "string" || !prompt || prompt.length > 8000) return json({ error: "bad prompt" }, 400);
   const mimeType = /^image\/(jpeg|png|webp)$/.test(mime) ? mime : "image/jpeg";
 
-  const out = provider === "claude" ? await askClaude(claudeKey, image, mimeType, prompt)
-    : provider === "openrouter" ? await askOpenRouter(orKey, image, mimeType, prompt)
-    : await askGemini(process.env.GEMINI_API_KEY, image, mimeType, prompt);
-  if (out.result) return json({ result: out.result });
-  return json(out, out.error === "rate_limited" ? 429 : 502);
+  const errors = [];
+  for (const [name, ask] of providers) {
+    const out = await ask(image, mimeType, prompt);
+    if (out.result) return json({ result: out.result, provider: name, signature: await signResult(out.result) });
+    errors.push({ provider: name, ...out });
+  }
+  const limited = errors.every(e => e.error === "rate_limited");
+  return json({ error: limited ? "rate_limited" : "ai_error", detail: errors.map(e => `${e.provider}: ${e.error}${e.status ? " " + e.status : ""}`).join("; ") }, limited ? 429 : 502);
 };

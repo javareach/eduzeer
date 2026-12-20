@@ -221,6 +221,8 @@ const RU = {
   "Eduzeer": "Eduzeer",
   "hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.": "— демо для хакатона. Результаты учеников, классов и регионов придуманы, а источники реальной статистики указаны в каждом разделе.",
   "Kodi GitHub'da": "Код на GitHub",
+  "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.",
+  "Yangilash": "Обновить",
   "Server holati": "Состояние сервера",
   // ---------- sign in / password ----------
   "Tizimga kirish": "Вход в систему",
@@ -2441,3 +2443,32 @@ function start(saved) {
 });
 const hdr = document.querySelector("header");
 addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });
+(function watchForUpdates() {
+  const meta = document.querySelector('meta[name="eduzeer-version"]');
+  if (!meta || !/^https?:$/.test(location.protocol) || !window.fetch) return;
+  const mine = meta.content;
+  let shown = false;
+  async function check() {
+    if (shown || document.hidden) return;
+    try {
+      const r = await fetch("/version.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d.version && d.version !== mine) showUpdate();
+    } catch (e) {
+    }
+  }
+  function showUpdate() {
+    shown = true;
+    const bar = document.createElement("div");
+    bar.className = "updbar";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<span>${esc(tr("Saytning yangi versiyasi chiqdi."))}</span><button class="btn small" type="button">${esc(tr("Yangilash"))}</button>`;
+    bar.querySelector("button").onclick = () => location.reload();
+    document.body.appendChild(bar);
+  }
+  setInterval(check, 3 * 60 * 1e3);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) check();
+  });
+})();

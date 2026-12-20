@@ -1,5 +1,21 @@
-# Netlify: publish the built site from dist/, deploy the AI photo-check function.
+# Netlify: publish the built site from dist/ and deploy the server functions.
 # Build locally first:  python build_site.py   then:  netlify deploy --prod
 [build]
   publish = "dist"
   functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# The page and version.json are always checked for a newer copy, so visitors
+# get the new site right after a deploy. Scripts and styles carry ?v=<version>
+# in their address, so a new deploy means a new address and a fresh download.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

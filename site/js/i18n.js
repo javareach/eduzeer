@@ -142,7 +142,7 @@ const RU = {
   // ---------- footer ----------
   "Eduzeer": "Eduzeer", "hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.":
     "— демо для хакатона. Результаты учеников, классов и регионов придуманы, а источники реальной статистики указаны в каждом разделе.",
-  "Kodi GitHub'da": "Код на GitHub", "Server holati": "Состояние сервера",
+  "Kodi GitHub'da": "Код на GitHub", "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.", "Yangilash": "Обновить", "Server holati": "Состояние сервера",
 
   // ---------- sign in / password ----------
   "Tizimga kirish": "Вход в систему", "Login": "Логин", "Bekor qilish": "Отмена", "Demo hisoblar (7B sinf):": "Демо-аккаунты (класс 7B):",
