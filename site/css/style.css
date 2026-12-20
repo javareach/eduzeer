@@ -261,3 +261,9 @@ footer.site .links{display:flex;gap:18px}footer.site a{color:var(--ink);font-wei
 .gs{display:flex;gap:14px;align-items:flex-start;border-top:2px solid var(--ink);padding-top:14px}.gs .num{background:var(--navy);margin-top:2px}.gs h3{margin-bottom:6px}.gs p{margin:0;color:var(--soft)}
 ul.plain{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
 .tier .pr{font-size:24px}
+
+/* language switch */
+.ru-wait body{visibility:hidden}
+.btn.lang{font-weight:600}
+@media(max-width:560px){.btn.lang{padding:6px 10px;font-size:13px}}
+:root[lang=ru] .heat th.sk{height:180px}

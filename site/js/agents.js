@@ -29,8 +29,8 @@ function runTool(name, a, ui) {
     case "get_annual_plan": return { current_week: S.week, weeks: PLAN.map((p, i) => ({ week: i + 1, topic: p[0], assessment: p[2] || null, covered: i + 1 <= S.week })) };
     case "record_answer": { const ans = {}; for (const k in a.answers || {}) if (SK[k]) ans[k] = !!a.answers[k]; return diagnose(ans); }
     case "get_class": return CS;
-    case "list_regions": return D.regions.map(r => ({ id: r.id, name: r.name.uz, gap_pct: r.gap, trend: r.trend, students: r.students, urban_gap: r.urban_gap, rural_gap: r.rural_gap }));
-    case "get_region": { const r = D.regions.find(x => x.id === a.region_id); return r ? { name: r.name.uz, gap_pct: r.gap, trend: r.trend, skills_gap_pct: r.skills } : { error: "ids: " + D.regions.map(x => x.id).join(", ") }; }
+    case "list_regions": return D.regions.map(r => ({ id: r.id, name: loc(r.name), gap_pct: r.gap, trend: r.trend, students: r.students, urban_gap: r.urban_gap, rural_gap: r.rural_gap }));
+    case "get_region": { const r = D.regions.find(x => x.id === a.region_id); return r ? { name: loc(r.name), gap_pct: r.gap, trend: r.trend, skills_gap_pct: r.skills } : { error: "ids: " + D.regions.map(x => x.id).join(", ") }; }
     case "get_national_summary": return national();
     case "show_chart": ui.push({ type: "chart", ...a }); return { shown: true };
     case "draft_parent_message": ui.push({ type: "draft", ...a }); return { drafted: true, sent: false };
@@ -82,13 +82,13 @@ async function remoteAgent(role, hist, live, sys) {
   }
   return live.text || "Javob tayyorlab bo'lmadi. Savolni qisqaroq qilib qayta yozing.";
 }
-function startChat(role, text) { S.role = role; go("agents"); renderAgents(); send(text); }
+function startChat(role, text) { S.role = role; go("agents"); renderAgents(); send(tr(text)); }
 async function send(text) {
   text = (text || "").trim(); if (!text || busy) return;
   const role = S.role, hist = S.chats[role]; hist.push({ role: "user", content: text }); S.draft = ""; $("askInput").value = "";
   busy = true; const live = { text: "", steps: [], ui: [] }; renderLog(live);
   try {
-    const sys = PROMPTS[role] + "\nAlways reply in Uzbek (Latin script). Keep replies short; simple Markdown (bold, lists), no tables.";
+    const sys = PROMPTS[role] + (LANG === "ru" ? "\nAlways reply in Russian." : "\nAlways reply in Uzbek (Latin script).") + " Keep replies short; simple Markdown (bold, lists), no tables.";
     if (!sampleFn && remoteChat) {
       const text = await remoteAgent(role, hist.slice(), live, sys);
       hist.push({ role: "assistant", content: text, ui: live.ui, steps: live.steps });

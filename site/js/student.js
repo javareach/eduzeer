@@ -13,7 +13,7 @@ function renderStudent() {
 function renderQuiz() {
   const d = diagnose(S.answers), n = Object.keys(S.answers).length;
   if (!d.done) { const q = D.questions[d.next_skill];
-    $("quiz").innerHTML = `<span class="muted small">${n + 1}-savol · Tekshirilmoqda: <b style="color:var(--purple)">${esc(sn(d.next_skill))}</b></span><div class="qtext">${esc(q.q.uz)}</div><div class="opts">${q.o.map((o, i) => `<button data-i="${i}">${esc(o.replace(/(\d)\.(\d)/g, "$1,$2"))}</button>`).join("")}</div>`;
+    $("quiz").innerHTML = `<span class="muted small">${n + 1}-savol · Tekshirilmoqda: <b style="color:var(--purple)">${esc(sn(d.next_skill))}</b></span><div class="qtext">${esc(loc(q.q))}</div><div class="opts">${q.o.map((o, i) => `<button data-i="${i}">${esc(o.replace(/(\d)\.(\d)/g, "$1,$2"))}</button>`).join("")}</div>`;
     $("quiz").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { S.answers = { ...S.answers, [d.next_skill]: +b.dataset.i === q.a }; renderQuiz(); });
   } else { const r = d.root_causes[0];
     $("quiz").innerHTML = r ? `<p class="muted">Asosiy bo'shliq topildi</p><div style="font-size:34px;color:var(--pink);font-weight:800">${esc(sn(r))}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="qTutor">AI ustoz bilan o'rganish</button><button class="btn ghost" id="qRe">Qaytadan</button></div>` : `<div style="font-size:28px;color:var(--green);font-weight:800">Bo'shliq topilmadi!</div><button class="btn ghost" id="qRe" style="margin-top:10px">Qaytadan</button>`;

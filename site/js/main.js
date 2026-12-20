@@ -58,7 +58,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
   new MutationObserver(() => {
     const t = el.textContent.trim(), working = t.endsWith("…");
     el.classList.toggle("busy", working);
-    if (t && t !== last && !working && !/^Rasm tayyor/.test(t)) toast(t, /saqlanmadi|olmadi|bo'lmadi|ishlamayapti|javob bermadi|ulanmagan|so'rov ko'p|^Avval/i.test(t) ? "err" : "");
+    if (t && t !== last && !working && !/^(Rasm tayyor|Фото готово)/.test(t)) toast(t, /saqlanmadi|olmadi|bo'lmadi|ishlamayapti|javob bermadi|ulanmagan|so'rov ko'p|^Avval|не сохранено|не удалось|не работает|не ответил|не подключ|много запросов|^Сначала/i.test(t) ? "err" : "");
     last = t;
   }).observe(el, { childList: true, characterData: true, subtree: true });
 });

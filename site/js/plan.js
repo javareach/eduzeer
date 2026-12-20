@@ -14,7 +14,7 @@ async function genTasks() {
   if (!sampleFn) { S.tasks = SAMPLE_TASKS.filter(x => covered.includes(x.t)); S.tasksNote = "Namuna topshiriqlar (AI mavjud emas). Avtomatik rejimda har safar yangi topshiriqlar tuziladi."; if (!S.tasks.length) S.tasks = SAMPLE_TASKS.slice(0, 1); renderPlan(); return; }
   $("genTasks").disabled = true; $("genTasks").textContent = "Tuzilmoqda…";
   try {
-    const v = await sampleFn.json(`Create 5 homework tasks for 7th-grade algebra in Uzbek (Latin script). Use ONLY these topics the class has already covered (teacher's annual plan): ${covered.join("; ")}. Prefer the most recent topics: ${covered.slice(-3).join("; ")}. Never use later topics. Reply ONLY JSON: {"tasks":[{"q": string, "a": short answer, "t": topic name exactly from the list}]}`, { modelTier: "default" });
+    const v = await sampleFn.json(`Create 5 homework tasks for 7th-grade algebra in ${LANG === "ru" ? "Russian" : "Uzbek (Latin script)"}. Use ONLY these topics the class has already covered (teacher's annual plan): ${covered.join("; ")}. Prefer the most recent topics: ${covered.slice(-3).join("; ")}. Never use later topics. Reply ONLY JSON: {"tasks":[{"q": string, "a": short answer, "t": topic name exactly from the list}]}`, { modelTier: "default" });
     const tasks = (Array.isArray(v?.tasks) ? v.tasks : []).slice(0, 5).map(x => ({ q: String(x?.q || ""), a: String(x?.a || ""), t: covered.includes(String(x?.t)) ? String(x.t) : covered[covered.length - 1] })).filter(x => x.q);
     S.tasks = tasks.length ? tasks : SAMPLE_TASKS; S.tasksNote = "";
   } catch (e) { S.tasks = SAMPLE_TASKS.filter(x => covered.includes(x.t)); S.tasksNote = "Javob kelmadi, shuning uchun namuna topshiriqlar ko'rsatildi."; }

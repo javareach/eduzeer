@@ -4,7 +4,7 @@
 /* ================= data ================= */
 const D = window.EDUZEER_DATA;
 const SK = {}; D.skills.forEach(s => SK[s.id] = s);
-const sn = id => SK[id] ? SK[id].name.uz : id;
+const sn = id => SK[id] ? loc(SK[id].name) : id;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L = "ABCD";
@@ -96,7 +96,7 @@ const VIEWS = ["home", "work", "bsb", "check", "plan", "teacher", "student", "pa
 const VIEW_TITLES = { home: "Eduzeer", work: "Amaliy ish", bsb: "Alining BSB'si", check: "Uy vazifasi", plan: "Yillik reja", teacher: "Sinf paneli", student: "Mening natijalarim", parent: "Ota-onaga hisobot", map: "Xarita", agents: "Yordamchi" };
 function route() {
   const h = (location.hash || "#home").slice(1), prev = S.tab; S.tab = VIEWS.includes(h) ? h : "home";
-  if (prev !== S.tab) { scrollTo(0, 0); document.title = S.tab === "home" ? "Eduzeer" : VIEW_TITLES[S.tab] + " · Eduzeer"; }
+  if (prev !== S.tab) { scrollTo(0, 0); document.title = S.tab === "home" ? "Eduzeer" : tr(VIEW_TITLES[S.tab]) + " · Eduzeer"; }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + S.tab));
   document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + S.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }

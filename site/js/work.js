@@ -36,7 +36,7 @@ function makeResult(name, wrongNs, extra = {}) {
 }
 const ALI_RESULT = (() => { const r = makeResult("Ali, 7B", [2, 3, 4, 6]); r.summary = "6 misoldan 2 tasi to'g'ri. Eng muhim sabab: kasrlar va qavsni ochishda ishoralar. Kasrlarni qo'shishni takrorlash kerak (6-sinf mavzusi)."; return r; })();
 const SEED_SUBS = [
-  { id: "m", student: "Madina K.", time: "08:42", result: makeResult("Madina K.", [3]), approved: true, comment: "Yaxshi! Darajalarni takrorlang.", open: false, demo: true },
+  { id: "m", student: "Madina K.", time: "08:42", result: makeResult("Madina K.", [3]), approved: true, comment: tr("Yaxshi! Darajalarni takrorlang."), open: false, demo: true },
   { id: "j", student: "Jasur M.", time: "08:47", result: makeResult("Jasur M.", [2, 4, 6]), approved: false, comment: "", open: false, demo: true },
   { id: "z", student: "Zarina R.", time: "08:51", result: makeResult("Zarina R.", [6]), approved: false, comment: "", open: false, demo: true },
   { id: "b", student: "Bekzod S.", time: "08:55", result: makeResult("Bekzod S.", [4, 5, 6]), approved: false, comment: "", open: false, demo: true }
@@ -147,7 +147,7 @@ Rules: explain only with these covered topics and earlier-grade skills (grades 5
 For each problem 1-${WORK.tasks.length}: briefly read the student's work; decide if the final answer is correct (equivalent forms count as correct); if wrong, copy the FIRST wrong line exactly as the student wrote it (error_step); name the error type in Uzbek (2-4 words); explain in Uzbek (Latin script) in 1-2 simple sentences why it is wrong; give a hint in Uzbek that points the student to the right method WITHOUT stating the final answer; give the short correct solution steps (for the teacher). If an earlier-grade skill is the root cause, name it in Uzbek (prerequisite), else null. If a problem is missing or unreadable, set correct false and error_type "O'qib bo'lmadi".
 Also read the student's name if written, and write a 1-2 sentence Uzbek summary.
 Tone: write like a kind, experienced Uzbek teacher talking to a 13-year-old. Short sentences, everyday words, warm and encouraging. Speak to the student as "sen" is too familiar, so use "siz". Do not sound like a machine: no phrases like "tahlil natijasiga ko'ra", "xatolik aniqlandi", no bullet-style fragments, no English words. Start the summary with something the student did well.
-Reply ONLY with JSON: {"student_name": string|null, "summary": string, "problems": [{"n": number, "student_answer": string|null, "correct": boolean, "error_step": string|null, "error_type": string|null, "explanation": string|null, "hint": string|null, "solution": string, "prerequisite": string|null}]}`;
+${LANG === "ru" ? "LANGUAGE: the teacher and student read Russian. Write error_type, explanation, hint, solution, prerequisite and summary in Russian (not Uzbek), same warm tone, address the student as «вы».\n" : ""}Reply ONLY with JSON: {"student_name": string|null, "summary": string, "problems": [{"n": number, "student_answer": string|null, "correct": boolean, "error_step": string|null, "error_type": string|null, "explanation": string|null, "hint": string|null, "solution": string, "prerequisite": string|null}]}`;
 }
 let remoteAI = false; // true when the Netlify check function has at least one AI key
 const blobToB64 = b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(b); });
