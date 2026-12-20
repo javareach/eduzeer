@@ -255,3 +255,9 @@ footer.site .links{display:flex;gap:18px}footer.site a{color:var(--ink);font-wei
 .pagehead h1{max-width:30ch}
 .group{display:flex;flex-direction:column}.group>:last-child:is(button,.btn){margin-top:auto}
 .two{align-items:start}
+
+/* plan for working with state schools */
+.govsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:26px;counter-reset:g}
+.gs{display:flex;gap:14px;align-items:flex-start;border-top:2px solid var(--ink);padding-top:14px}.gs .num{background:var(--navy);margin-top:2px}.gs h3{margin-bottom:6px}.gs p{margin:0;color:var(--soft)}
+ul.plain{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+.tier .pr{font-size:24px}
