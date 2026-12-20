@@ -669,10 +669,42 @@ function setLang(l) {
   location.reload();
 }
 (function startI18n() {
-  const btn = document.getElementById("langBtn");
-  if (btn) {
-    btn.textContent = LANG === "ru" ? "O'zbekcha" : "Русский";
-    btn.onclick = () => setLang(LANG === "ru" ? "uz" : "ru");
+  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), cur = document.getElementById("langCur");
+  if (btn && menu) {
+    let close = function(focusBtn) {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (focusBtn) btn.focus();
+    };
+    if (cur) cur.textContent = LANG === "ru" ? "Русский" : "O'zbekcha";
+    const short = document.getElementById("langShort");
+    if (short) short.textContent = LANG.toUpperCase();
+    btn.setAttribute("aria-label", LANG === "ru" ? "Язык" : "Til");
+    const items = [...menu.querySelectorAll("[data-lang]")];
+    items.forEach((b) => {
+      b.setAttribute("aria-checked", b.dataset.lang === LANG);
+      b.onclick = () => {
+        if (b.dataset.lang === LANG) close();
+        else setLang(b.dataset.lang);
+      };
+    });
+    const open = () => {
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      (items.find((b) => b.dataset.lang === LANG) || items[0]).focus();
+    };
+    btn.onclick = () => menu.hidden ? open() : close();
+    document.addEventListener("click", (e) => {
+      if (!menu.hidden && !e.target.closest(".langsw")) close();
+    });
+    menu.addEventListener("keydown", (e) => {
+      const i = items.indexOf(document.activeElement);
+      if (e.key === "Escape") close(true);
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+      }
+    });
   }
   document.documentElement.lang = LANG;
   if (LANG === "ru") {
