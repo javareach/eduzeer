@@ -182,9 +182,14 @@ function masteryColor(v) {
 let S = { tab: "home", bsbMode: "ali", mine: {}, analyzed: false, ck: "photo", photoAns: null, week: 12, tasks: null, region: "syrdarya", color: "all", answers: {}, role: "teacher", chats: { tutor: [], teacher: [], analyst: [] }, draft: "", essay: "", textRes: null, approved: false, panel: "student", subs: null, selSub: null };
 let sampleFn = null, sampleState = "pending", busy = false, photoBlob = null;
 const VIEWS = ["home", "work", "bsb", "check", "plan", "teacher", "student", "parent", "map", "agents"];
+const VIEW_TITLES = { home: "Eduzeer", work: "Amaliy ish", bsb: "Alining BSB'si", check: "Uy vazifasi", plan: "Yillik reja", teacher: "Sinf paneli", student: "Mening natijalarim", parent: "Ota-onaga hisobot", map: "Xarita", agents: "Yordamchi" };
 function route() {
-  const h = (location.hash || "#home").slice(1);
+  const h = (location.hash || "#home").slice(1), prev = S.tab;
   S.tab = VIEWS.includes(h) ? h : "home";
+  if (prev !== S.tab) {
+    scrollTo(0, 0);
+    document.title = S.tab === "home" ? "Eduzeer" : VIEW_TITLES[S.tab] + " · Eduzeer";
+  }
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + S.tab));
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.getAttribute("href") === "#" + S.tab) a.setAttribute("aria-current", "page");
@@ -195,6 +200,19 @@ function go(tab) {
   location.hash = tab;
   route();
   scrollTo(0, 0);
+}
+function toast(msg, kind) {
+  const box = document.getElementById("toasts");
+  if (!box || !msg) return;
+  const t = document.createElement("div");
+  t.className = "toast" + (kind === "err" ? " err" : "");
+  t.textContent = msg;
+  box.appendChild(t);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => {
+    t.classList.add("out");
+    setTimeout(() => t.remove(), 300);
+  }, kind === "err" ? 6e3 : 4e3);
 }
 ;
 "use strict";
@@ -696,7 +714,7 @@ function renderPhotoRes() {
   const correct = rows.filter((r) => r.ok).length, wrong = rows.filter((r) => !r.ok);
   const g = {};
   wrong.forEach((r) => (g[r.q.cat] = g[r.q.cat] || []).push(r.n));
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Natija: ${esc(a.name || "O'quvchi")}</h3><span class="ring" style="width:70px;height:70px;font-size:20px">${correct}/20</span></div>
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Natija: ${esc(a.name || "O'quvchi")}</h3><span class="ring" style="width:76px;height:76px;font-size:30px">${correct}/20</span></div>
    <div>${Object.entries(g).sort((x, y) => y[1].length - x[1].length).map(([c, ns]) => `<span class="tag" style="--c:${CAT[c][2]};margin:0 6px 6px 0">${esc(CAT[c][0])}: ${ns.length}</span>`).join("")}</div>
    <div class="scroll"><table class="res-t"><thead><tr><th>#</th><th>Javob</th><th>To'g'ri</th><th>Mavzu</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.n}</td><td>${esc(r.a || "—")}</td><td>${r.q.k}</td><td>${esc(sn(r.q.skill))}</td><td style="font-weight:800;color:${r.ok ? "#0E8A62" : "var(--pink)"}">${r.ok ? "✓" : "✗"}</td></tr>`).join("")}</tbody></table></div>
    ${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}
@@ -838,6 +856,7 @@ function renderTeacher() {
   $("warmup").textContent = `Kechagi BSB tahlili: sinfning ${CS.skill_gap_pct.fraction_ops}% kasrlarni qo'shishda xato qildi. Darsni 5 daqiqalik mashq bilan boshlang: 1/4 + 2/3, 5/6 − 1/4, 2/5 + 3/10 (umumiy maxrajga keltirish).`;
   $("tGroups").innerHTML = g.map(([sid, names]) => `<div class="group"><b class="n">${names.length}</b><h3>${esc(sn(sid))}</h3><span class="muted small">${esc(names.join(", "))}</span><button class="btn ghost small" data-set="${sid}">AI bilan mashq tuzish</button></div>`).join("");
   $("tGroups").querySelectorAll("[data-set]").forEach((b) => b.onclick = () => startChat("teacher", `"${sn(b.dataset.set)}" guruhi uchun osondan qiyinga 6 ta topshiriq tuzing, javoblari bilan.`));
+  if ($("thr")) $("thr").textContent = D.threshold;
   $("heat").innerHTML = `<thead><tr><th></th>${D.skills.map((s) => `<th class="sk">${esc(sn(s.id))}</th>`).join("")}<th style="text-align:left;padding-left:10px;vertical-align:bottom">Asosiy bo'shliq</th></tr></thead><tbody>` + CLS.students.map((st, i) => `<tr><td class="n">${esc(st.name)}</td>${D.skills.map((s) => `<td class="c" style="background:${masteryColor(st.mastery[s.id])}" title="${esc(sn(s.id))}: ${st.mastery[s.id]}">${st.mastery[s.id]}</td>`).join("")}<td class="r"${CS.students[i].root_causes.length ? "" : ' style="color:var(--soft);font-weight:400"'}>${esc(CS.students[i].root_causes.map(sn).join(", ") || "Yo'q")}</td></tr>`).join("") + "</tbody>";
   $("classBars").innerHTML = Object.entries(CS.skill_gap_pct).sort((a, b) => b[1] - a[1]).map(([id, v]) => `<div class="bar-r"><span>${esc(sn(id))}</span><span class="t"><i class="${v >= 40 ? "hot" : ""}" style="width:${v}%"></i></span><b>${v}%</b></div>`).join("");
 }
@@ -1204,7 +1223,7 @@ function tasksHtml() {
 function feedbackHtml(r, { showSol = false, teacher = false } = {}) {
   const wrong = r.problems.filter((p) => !p.correct);
   const prereq = [...new Set(wrong.map((p) => p.prerequisite).filter(Boolean))];
-  return `<div class="toolbar" style="justify-content:space-between"><div><b style="font-size:20px">${esc(r.student_name || "O'quvchi")}</b>${r.summary ? `<p class="muted" style="margin:4px 0 0">${esc(r.summary)}</p>` : ""}</div><span class="ring" style="width:76px;height:76px;font-size:22px">${scoreOf(r)}</span></div>
+  return `<div class="toolbar" style="justify-content:space-between"><div><b style="font-size:20px">${esc(r.student_name || "O'quvchi")}</b>${r.summary ? `<p class="muted" style="margin:4px 0 0">${esc(r.summary)}</p>` : ""}</div><span class="ring" style="width:80px;height:80px;font-size:32px">${scoreOf(r)}</span></div>
   ${prereq.length ? `<div class="card tint" style="padding:12px 14px"><b>Nimani takrorlash kerak:</b> ${prereq.map(esc).join("; ")}.</div>` : ""}
   <div class="fb">${r.problems.map((p) => {
     const t = WORK.tasks.find((x) => x.n === p.n) || { q: "", topic: "", week: "" };
@@ -1719,3 +1738,16 @@ function start(saved) {
   initAuth().then(loadTelegram);
 }
 ((_b = (_a = window.claude) == null ? void 0 : _a.hot) == null ? void 0 : _b.ready) ? window.claude.hot.ready(start) : start((_e = (_d = (_c = window.claude) == null ? void 0 : _c.hot) == null ? void 0 : _d.data) != null ? _e : {});
+["wtNote", "wsNote"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el || !window.MutationObserver) return;
+  let last = el.textContent;
+  new MutationObserver(() => {
+    const t = el.textContent.trim(), working = t.endsWith("…");
+    el.classList.toggle("busy", working);
+    if (t && t !== last && !working && !/^Rasm tayyor/.test(t)) toast(t, /saqlanmadi|olmadi|bo'lmadi|ishlamayapti|javob bermadi|ulanmagan|so'rov ko'p|^Avval/i.test(t) ? "err" : "");
+    last = t;
+  }).observe(el, { childList: true, characterData: true, subtree: true });
+});
+const hdr = document.querySelector("header");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });

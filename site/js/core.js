@@ -93,9 +93,20 @@ let sampleFn = null, sampleState = "pending", busy = false, photoBlob = null;
 
 /* ================= routing ================= */
 const VIEWS = ["home", "work", "bsb", "check", "plan", "teacher", "student", "parent", "map", "agents"];
+const VIEW_TITLES = { home: "Eduzeer", work: "Amaliy ish", bsb: "Alining BSB'si", check: "Uy vazifasi", plan: "Yillik reja", teacher: "Sinf paneli", student: "Mening natijalarim", parent: "Ota-onaga hisobot", map: "Xarita", agents: "Yordamchi" };
 function route() {
-  const h = (location.hash || "#home").slice(1); S.tab = VIEWS.includes(h) ? h : "home";
+  const h = (location.hash || "#home").slice(1), prev = S.tab; S.tab = VIEWS.includes(h) ? h : "home";
+  if (prev !== S.tab) { scrollTo(0, 0); document.title = S.tab === "home" ? "Eduzeer" : VIEW_TITLES[S.tab] + " · Eduzeer"; }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + S.tab));
   document.querySelectorAll("nav a").forEach(a => { if (a.getAttribute("href") === "#" + S.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 function go(tab) { location.hash = tab; route(); scrollTo(0, 0); }
+
+/* ================= toasts ================= */
+function toast(msg, kind) {
+  const box = document.getElementById("toasts"); if (!box || !msg) return;
+  const t = document.createElement("div"); t.className = "toast" + (kind === "err" ? " err" : "");
+  t.textContent = msg; box.appendChild(t);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 300); }, kind === "err" ? 6000 : 4000);
+}

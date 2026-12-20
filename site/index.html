@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Asosiy qismga o'tish</a>
 <header>
   <div class="wrap top">
     <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M11 8 L29 32" stroke="#3358D4"/><path d="M29 8 L11 32" stroke="#06B6D4"/></g><circle cx="20" cy="6" r="3.5" fill="#3358D4"/><circle cx="6" cy="20" r="3.5" fill="#2563EB"/><circle cx="34" cy="20" r="3.5" fill="#06B6D4"/><circle cx="20" cy="34" r="3.5" fill="#2563EB"/></svg><b>Edu<i>zeer</i></b></a>
@@ -23,7 +24,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- ================= HOME ================= -->
 <section id="v-home" class="view on">
   <div class="hero"><div class="wrap">
@@ -34,7 +35,7 @@
     </div>
     <div class="sheets" aria-hidden="true">
       <div class="paper p1"><h4>1-varaq: BSB, 7-sinf matematika</h4><div id="heroQs"></div></div>
-      <div class="paper p2"><h4>2-varaq: Alining javoblari, 7B</h4><div id="heroAns"></div><span class="ring">12/20</span></div>
+      <div class="paper p2"><h4>2-varaq: Alining javoblari, 7B</h4><div id="heroAns"></div><span class="ring">12/20</span><div class="pen-note">8 ta xato,<br>bitta sabab: kasrlar<svg viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 90 13, 177 5"/></svg></div></div>
     </div>
   </div></div>
 
@@ -67,7 +68,7 @@
 
   <section class="band"><div class="wrap">
     <h2>O'zingiz sinab ko'ring</h2>
-    <div class="grid4" id="featGrid"></div>
+    <div class="grid4 feats" id="featGrid"></div>
   </div></section>
 
   <section class="band alt"><div class="wrap">
@@ -219,7 +220,7 @@
   <div class="wrap pagehead"><div class="kicker">Ustoz paneli, 7B sinf, Gulistondagi 14-maktab</div><h1 id="tTitle"></h1></div>
   <div class="wrap"><div class="card" style="background:var(--purplebg);border:0"><b style="color:var(--purple)">Ertangi darsni shundan boshlang</b><p id="warmup" style="margin:6px 0 0"></p></div>
     <div class="card" style="margin-top:16px"><h2>Kim bilan nima ustida ishlash kerak</h2><div class="groups" id="tGroups"></div></div>
-    <div class="two" style="margin-top:16px"><div class="card"><h2>O'zlashtirish</h2><div class="scroll"><table class="heat" id="heat"></table></div></div><div class="card"><h2>Qaysi mavzu ko'pchilikka qiyin</h2><div class="bars" id="classBars"></div></div></div>
+    <div class="two" style="margin-top:16px"><div class="card"><h2>O'zlashtirish</h2><div class="scroll"><table class="heat" id="heat"></table></div><p class="legend"><span>Past</span><i aria-hidden="true"></i><span>Yaxshi</span><span class="muted">· <b id="thr">60</b> balldan past bo'lsa, bo'shliq deb hisoblanadi</span></p></div><div class="card"><h2>Qaysi mavzu ko'pchilikka qiyin</h2><div class="bars" id="classBars"></div></div></div>
   </div>
 </section>
 
@@ -288,7 +289,8 @@
   </form>
 </dialog>
 
-<footer class="wrap muted small" style="padding-block:30px;border-top:1px solid var(--line);margin-top:40px">Eduzeer hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.</footer>
+<footer class="site"><div class="wrap"><p><b>Eduzeer</b> hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.</p><p class="links"><a href="https://github.com/javareach/eduzeer" target="_blank" rel="noopener">Kodi GitHub'da</a><a href="/api/health" target="_blank" rel="noopener">Server holati</a></p></div></footer>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
 <!-- scripts -->
 <script src="js/data.js"></script>

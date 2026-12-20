@@ -163,3 +163,95 @@ dialog:not([open]){display:none}
 /* source links */
 .src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .src a:hover{color:var(--purple)}
+
+/* ===== polish: red pen on a notebook ===== */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{letter-spacing:-.025em;text-wrap:balance}h3{letter-spacing:-.01em}p,.lead{text-wrap:pretty}
+.stat b,.sub .sc,.group b.n,.grp b.n,.odgrid b,.heat td,.bar-r b,.hbar b,.ring{font-variant-numeric:tabular-nums}
+::selection{background:var(--purplebg)}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--purple);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:10px}
+main:focus{outline:none}
+
+/* header: see-through, shadow after scrolling, underline for the open section */
+header{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);transition:box-shadow .2s}
+header.scrolled{box-shadow:0 8px 24px -16px rgba(20,26,51,.45)}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{position:relative;border-radius:8px;transition:color .15s,background-color .15s}
+nav a:hover{color:var(--ink);background:var(--panel)}
+nav a[aria-current=page]{color:var(--purple);background:none;box-shadow:none}
+nav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--purple)}
+.psw button{transition:background-color .2s,color .2s}
+@media(max-width:880px){nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}}
+@media(max-width:560px){.top{gap:8px}.brand b{font-size:19px}.brand svg{width:28px;height:28px}.psw button{padding:6px 11px;min-height:40px}#authBtn,#pwBtn{padding:6px 11px}}
+
+/* buttons respond to hover and press */
+.btn{transition:transform .08s,filter .15s,background-color .15s,box-shadow .15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px -3px rgba(20,26,51,.4)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.ghost{box-shadow:none}.btn.ghost:hover{filter:none;background:color-mix(in srgb,currentColor 9%,transparent)}
+.btn[disabled]{box-shadow:none;filter:saturate(.4);transform:none}
+.seg button,.mode button,.chips button,.opts button,.sub,.role{transition:border-color .15s,background-color .15s,color .15s}
+.chips button:hover,.mode button:hover{border-color:var(--purple);color:var(--ink)}
+.sub:hover{border-color:color-mix(in srgb,var(--purple) 45%,var(--line))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--purplebg)}
+
+/* a section fades in when you open it */
+.view.on{animation:viewIn .22s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+
+/* hero: notebook grid on navy, the grade written in red pen */
+.hero{background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,var(--navy)}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+.ring{font-family:"Caveat",cursive;font-weight:500;font-size:38px;border-width:3px;border-radius:48% 52% 46% 54%/54% 46% 52% 48%;transform:rotate(-8deg);background:transparent}
+.paper .ring{animation:stamp .5s .5s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(1.6)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.pen-note{position:absolute;right:12px;top:156px;width:46%;font-family:"Caveat",cursive;font-size:25px;line-height:1;color:#D1342A;transform:rotate(-5deg);text-align:center;animation:fadeIn .4s 1s both}
+.pen-note svg{display:block;width:100%;height:12px;margin-top:4px}
+.pen-note path{fill:none;stroke:#D1342A;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .6s 1.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeIn{from{opacity:0}}
+@media(max-width:560px){.pen-note{font-size:20px;top:150px;right:6px}}
+
+/* numbers in the stat blocks are marked like a teacher grades: red pen on ruled paper */
+.stat.card{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:14px 2px 0}
+.stat b{font-family:"Caveat",cursive;font-weight:500;font-size:60px;line-height:.95;margin-bottom:6px;transform:rotate(-2deg);transform-origin:left bottom}
+.grid3,.grid4{gap:22px}
+
+/* feature links: quieter, 3 per row */
+.feats{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+@media(min-width:900px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feat{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;transition:border-color .15s,background-color .15s}
+.feat>:not(.ico){grid-column:2}.feat .ico{grid-row:1/span 3;width:40px;height:40px;border-radius:11px}
+.feat:hover{transform:none;border-color:var(--purple);background:var(--panel)}
+
+/* card headings: smaller than page titles */
+.card h2{font-size:clamp(20px,2vw,24px);margin-bottom:14px}
+.pagehead h1{max-width:22ch}
+.kicker{font-size:14px}
+
+/* heatmap legend */
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:12px 0 0;color:var(--soft)}
+.legend i{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(255,92,138),rgb(200,163,216) 45%,rgb(200,230,215) 55%,rgb(127,224,176))}
+
+/* status note shows that work is in progress */
+.note.busy{color:var(--ink);border-style:solid;border-color:var(--purple);display:flex;align-items:center;gap:10px}
+.note.busy::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--purplebg);border-top-color:var(--purple);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* short pop-up messages */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(calc(100% - 32px),480px);pointer-events:none}
+.toast{background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;font-size:15px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);animation:toastIn .25s ease-out;transition:opacity .25s,transform .25s;pointer-events:auto}
+.toast.err{background:var(--pink);border-color:transparent}.toast.out{opacity:0;transform:translateY(8px)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding-block:28px;color:var(--soft);font-size:14px}
+footer.site .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}footer.site p{margin:0;max-width:60ch}
+footer.site .links{display:flex;gap:18px}footer.site a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+
+@media(max-width:560px){section.band{padding-block:40px}.pagehead{padding-block:24px 14px}}
+.ring{width:96px;height:96px;font-size:34px;letter-spacing:-.5px;white-space:nowrap}
+.ring,.pen-note,.stat b,.wrongline{font-family:"Caveat","Segoe Print","Bradley Hand",cursive}
+.paper .ring{right:12px;top:48px}
+@media(max-width:560px){.paper .ring{width:78px;height:78px;font-size:28px;right:8px}}
+.pagehead h1{max-width:30ch}
+.group{display:flex;flex-direction:column}.group>:last-child:is(button,.btn){margin-top:auto}
+.two{align-items:start}

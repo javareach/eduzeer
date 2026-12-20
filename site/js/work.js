@@ -51,7 +51,7 @@ function tasksHtml() { return WORK.tasks.map(t => `<div class="t6"><b>${t.n}.</b
 function feedbackHtml(r, { showSol = false, teacher = false } = {}) {
   const wrong = r.problems.filter(p => !p.correct);
   const prereq = [...new Set(wrong.map(p => p.prerequisite).filter(Boolean))];
-  return `<div class="toolbar" style="justify-content:space-between"><div><b style="font-size:20px">${esc(r.student_name || "O'quvchi")}</b>${r.summary ? `<p class="muted" style="margin:4px 0 0">${esc(r.summary)}</p>` : ""}</div><span class="ring" style="width:76px;height:76px;font-size:22px">${scoreOf(r)}</span></div>
+  return `<div class="toolbar" style="justify-content:space-between"><div><b style="font-size:20px">${esc(r.student_name || "O'quvchi")}</b>${r.summary ? `<p class="muted" style="margin:4px 0 0">${esc(r.summary)}</p>` : ""}</div><span class="ring" style="width:80px;height:80px;font-size:32px">${scoreOf(r)}</span></div>
   ${prereq.length ? `<div class="card tint" style="padding:12px 14px"><b>Nimani takrorlash kerak:</b> ${prereq.map(esc).join("; ")}.</div>` : ""}
   <div class="fb">${r.problems.map(p => { const t = WORK.tasks.find(x => x.n === p.n) || { q: "", topic: "", week: "" };
     if (p.correct) return `<div class="fbc good"><div class="hd"><span class="mk" style="background:var(--green)">✓</span><b>${p.n}. ${esc(t.q)}</b><span class="tag" style="--c:var(--green)">To'g'ri</span><span class="muted small">${esc(t.topic)}</span></div>${teacher && p.student_answer ? `<span class="small muted">Javob: ${esc(p.student_answer)}</span>` : ""}</div>`;

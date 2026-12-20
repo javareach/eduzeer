@@ -9,7 +9,7 @@ function renderPhotoRes() {
   const rows = BSB.map((q, i) => ({ n: i + 1, a: a.answers[i], ok: a.answers[i] === q.k, q }));
   const correct = rows.filter(r => r.ok).length, wrong = rows.filter(r => !r.ok);
   const g = {}; wrong.forEach(r => (g[r.q.cat] = g[r.q.cat] || []).push(r.n));
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Natija: ${esc(a.name || "O'quvchi")}</h3><span class="ring" style="width:70px;height:70px;font-size:20px">${correct}/20</span></div>
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Natija: ${esc(a.name || "O'quvchi")}</h3><span class="ring" style="width:76px;height:76px;font-size:30px">${correct}/20</span></div>
    <div>${Object.entries(g).sort((x, y) => y[1].length - x[1].length).map(([c, ns]) => `<span class="tag" style="--c:${CAT[c][2]};margin:0 6px 6px 0">${esc(CAT[c][0])}: ${ns.length}</span>`).join("")}</div>
    <div class="scroll"><table class="res-t"><thead><tr><th>#</th><th>Javob</th><th>To'g'ri</th><th>Mavzu</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n}</td><td>${esc(r.a || "—")}</td><td>${r.q.k}</td><td>${esc(sn(r.q.skill))}</td><td style="font-weight:800;color:${r.ok ? "#0E8A62" : "var(--pink)"}">${r.ok ? "✓" : "✗"}</td></tr>`).join("")}</tbody></table></div>
    ${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}

@@ -50,3 +50,18 @@ function start(saved) {
   initAuth().then(loadTelegram);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+/* status notes also pop up as a short message, because the note can be far from the button */
+["wtNote", "wsNote"].forEach(id => {
+  const el = document.getElementById(id); if (!el || !window.MutationObserver) return;
+  let last = el.textContent;
+  new MutationObserver(() => {
+    const t = el.textContent.trim(), working = t.endsWith("…");
+    el.classList.toggle("busy", working);
+    if (t && t !== last && !working && !/^Rasm tayyor/.test(t)) toast(t, /saqlanmadi|olmadi|bo'lmadi|ishlamayapti|javob bermadi|ulanmagan|so'rov ko'p|^Avval/i.test(t) ? "err" : "");
+    last = t;
+  }).observe(el, { childList: true, characterData: true, subtree: true });
+});
+/* header gets a shadow once the page scrolls */
+const hdr = document.querySelector("header");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), { passive: true });
