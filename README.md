@@ -23,6 +23,7 @@ Built for Open Data Challenge 2027. Eduzeer looks at the **mistakes**, not the s
 | **eMaktab export**: the teacher downloads class results as a CSV for Excel, with 5-point grades, to copy into the school journal | `site/js/export.js` |
 | Annual plan, teacher dashboard, student progress + adaptive diagnostic, parent report | `site/js/plan.js`, `teacher.js`, `student.js`, `parent.js` |
 | **Two languages**: O'zbekcha / Русский switch in the header. The page is written in Uzbek; in Russian every text, including text the scripts add later, is swapped from a dictionary, data uses its own Russian names, and AI answers come in Russian. The choice is remembered | `site/js/i18n.js` |
+| **AI cost per student**: Claude Haiku 5.5 by default (`CLAUDE_MODEL` to change) — about 11 so'm per notebook check and 240 so'm per student a month (8 checks + 20 assistant questions), ~6% of the tariff; typed answers are checked without AI | `netlify/functions/check.mjs`, `chat.mjs` |
 | AI helpers for students, teachers and the ministry: the model calls tools that read the class, BSB, plan and map data | `site/js/agents.js`, `netlify/functions/chat.mjs` |
 
 ## Demo accounts (class 7B)

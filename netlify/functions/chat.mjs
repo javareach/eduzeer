@@ -6,7 +6,8 @@
 // that support tools) or Claude if ANTHROPIC_API_KEY is set.
 import { clientIp, overLimit } from "../lib/ratelimit.mjs";
 
-const CLAUDE_MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
+// Haiku 5.5: ≈ 11 so'm per notebook check, ≈ 240 so'm per student a month. Set CLAUDE_MODEL to override.
+const CLAUDE_MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
 const RATE_LIMIT = Number(process.env.CHAT_RATE_LIMIT || 120);
 const MAX_BYTES = 120_000;
 

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta name="eduzeer-version" content="e8721eea29">
+<meta name="eduzeer-version" content="3f02bc1f3d">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduzeer</title>
 <meta name="claude:search" content="Eduzeer is a school learning-gap platform prototype in Uzbek. It opens with a sample unit test where a student scores 12 of 20 and shows what the 8 mistakes have in common, then offers working screens for checking handwritten or typed homework with similarity and AI-writing checks, a teacher's annual plan, a teacher dashboard, student progress, a parent report, a regional gap map and three AI assistants. White and deep navy design with notebook-blue and red-pen accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Hanken+Grotesk:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=e8721eea29">
+<link rel="stylesheet" href="css/style.css?v=3f02bc1f3d">
 <script>try{if(localStorage.getItem("eduzeer.lang")==="ru"){document.documentElement.classList.add("ru-wait");document.documentElement.lang="ru";setTimeout(function(){document.documentElement.classList.remove("ru-wait")},2000)}}catch(e){}</script>
 </head>
 <body>
@@ -107,6 +107,15 @@
     </div>
     <p class="lead"><b>Bozor:</b> 551 xususiy maktab, 157 471 o'quvchi (bir yilda +40%). Hammasi Eduzeer'dan foydalansa, yiliga taxminan 6 mlrd so'm. <b>Start:</b> Sirdaryo, 17 xususiy maktab, 4 249 o'quvchi.</p>
     <p class="src">Manbalar: <a href="https://stat.uz/img/news/umumij-urta-talim-lotin_p98371.pdf" target="_blank" rel="noopener">Milliy statistika qo'mitasi, 31.03.2026</a> (xususiy maktablar soni); <a href="https://siat.stat.uz/data/2720/?lang=en" target="_blank" rel="noopener">stat.uz (SIAT), nodavlat maktab o'quvchilari</a> (157 471 va Sirdaryo 4 249; 2024/25 da 112 093). Bizning hisob: 157 471 o'quvchi × ~4 300 so'm × 9 oy ≈ 6 mlrd so'm; dollarda taxminan $3–4 / o'quvchi / yil.</p>
+    <h3 style="margin-top:34px">AI xarajati: bir o'quvchiga oyiga ≈ 240 so'm</h3>
+    <p class="lead" style="margin-top:6px">Bu tarif narxining taxminan 6 foizi. Hisob: oyiga 8 ta daftar tekshiruvi va AI yordamchiga 20 ta savol. Yozilgan javoblarni tekshirish bepul, uni AI'siz tekshiruvimiz qiladi.</p>
+    <div class="scroll"><table class="cmp"><thead><tr><th>Model</th><th>Bir o'quvchiga oyiga</th><th>Tarif narxidan ulushi</th><th>Bitta daftar tekshiruvi</th></tr></thead><tbody>
+      <tr><td><b>Claude Haiku 5.5</b> (biz ishlatamiz)</td><td><b>≈ 237 so'm</b></td><td>≈ 6%</td><td>≈ 11 so'm</td></tr>
+      <tr><td>Gemini 2.5 Flash-Lite</td><td>≈ 213 so'm</td><td>≈ 5%</td><td>≈ 9 so'm</td></tr>
+      <tr><td>GPT-5 mini</td><td>≈ 771 so'm</td><td>≈ 19%</td><td>≈ 37 so'm</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td>≈ 4 736 so'm</td><td>≈ 118% — zarar</td><td>≈ 212 so'm</td></tr>
+    </tbody></table></div>
+    <p class="src">Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a>, <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">OpenAI</a> (dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.</p>
   </div></section>
 
 
@@ -326,7 +335,7 @@
 <footer class="site"><div class="wrap"><p><b>Eduzeer</b> hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.</p><p class="links"><a href="https://github.com/javareach/eduzeer" target="_blank" rel="noopener">Kodi GitHub'da</a><a href="/api/health" target="_blank" rel="noopener">Server holati</a></p></div></footer>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=e8721eea29"></script>
-<script src="js/app.js?v=e8721eea29"></script>
+<script src="js/data.js?v=3f02bc1f3d"></script>
+<script src="js/app.js?v=3f02bc1f3d"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
 // All services with a key are tried in order, so one outage does not stop the check.
 import { clientIp, overLimit } from "../lib/ratelimit.mjs";
 import { signResult } from "../lib/proof.mjs";
-const CLAUDE_MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
+// Haiku 5.5: ≈ 11 so'm per notebook check, ≈ 240 so'm per student a month. Set CLAUDE_MODEL to override.
+const CLAUDE_MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5";
 const GEMINI_MODELS = [process.env.GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"].filter(Boolean);
 const MAX_IMAGE = 4_500_000; // base64 characters (~3.3 MB image)
 

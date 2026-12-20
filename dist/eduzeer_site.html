@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta name="eduzeer-version" content="e8721eea29">
+<meta name="eduzeer-version" content="3f02bc1f3d">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduzeer</title>
@@ -395,6 +395,15 @@ ul.plain{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
     </div>
     <p class="lead"><b>Bozor:</b> 551 xususiy maktab, 157 471 o'quvchi (bir yilda +40%). Hammasi Eduzeer'dan foydalansa, yiliga taxminan 6 mlrd so'm. <b>Start:</b> Sirdaryo, 17 xususiy maktab, 4 249 o'quvchi.</p>
     <p class="src">Manbalar: <a href="https://stat.uz/img/news/umumij-urta-talim-lotin_p98371.pdf" target="_blank" rel="noopener">Milliy statistika qo'mitasi, 31.03.2026</a> (xususiy maktablar soni); <a href="https://siat.stat.uz/data/2720/?lang=en" target="_blank" rel="noopener">stat.uz (SIAT), nodavlat maktab o'quvchilari</a> (157 471 va Sirdaryo 4 249; 2024/25 da 112 093). Bizning hisob: 157 471 o'quvchi × ~4 300 so'm × 9 oy ≈ 6 mlrd so'm; dollarda taxminan $3–4 / o'quvchi / yil.</p>
+    <h3 style="margin-top:34px">AI xarajati: bir o'quvchiga oyiga ≈ 240 so'm</h3>
+    <p class="lead" style="margin-top:6px">Bu tarif narxining taxminan 6 foizi. Hisob: oyiga 8 ta daftar tekshiruvi va AI yordamchiga 20 ta savol. Yozilgan javoblarni tekshirish bepul, uni AI'siz tekshiruvimiz qiladi.</p>
+    <div class="scroll"><table class="cmp"><thead><tr><th>Model</th><th>Bir o'quvchiga oyiga</th><th>Tarif narxidan ulushi</th><th>Bitta daftar tekshiruvi</th></tr></thead><tbody>
+      <tr><td><b>Claude Haiku 5.5</b> (biz ishlatamiz)</td><td><b>≈ 237 so'm</b></td><td>≈ 6%</td><td>≈ 11 so'm</td></tr>
+      <tr><td>Gemini 2.5 Flash-Lite</td><td>≈ 213 so'm</td><td>≈ 5%</td><td>≈ 9 so'm</td></tr>
+      <tr><td>GPT-5 mini</td><td>≈ 771 so'm</td><td>≈ 19%</td><td>≈ 37 so'm</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td>≈ 4 736 so'm</td><td>≈ 118% — zarar</td><td>≈ 212 so'm</td></tr>
+    </tbody></table></div>
+    <p class="src">Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a>, <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">OpenAI</a> (dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.</p>
   </div></section>
 
 
@@ -840,6 +849,16 @@ const RU = {
   "Eduzeer": "Eduzeer",
   "hakaton uchun qilingan demo. O'quvchi, sinf va hudud natijalari o'ylab topilgan, haqiqiy statistika manbalari esa har bir bo'limda yozilgan.": "— демо для хакатона. Результаты учеников, классов и регионов придуманы, а источники реальной статистики указаны в каждом разделе.",
   "Kodi GitHub'da": "Код на GitHub",
+  "AI xarajati: bir o'quvchiga oyiga ≈ 240 so'm": "Расходы на ИИ: ≈ 240 сумов на ученика в месяц",
+  "Bu tarif narxining taxminan 6 foizi. Hisob: oyiga 8 ta daftar tekshiruvi va AI yordamchiga 20 ta savol. Yozilgan javoblarni tekshirish bepul, uni AI'siz tekshiruvimiz qiladi.": "Это около 6% цены тарифа. Расчёт: 8 проверок тетради и 20 вопросов ИИ-помощнику в месяц. Проверка введённых ответов бесплатна — её делает наша проверка без ИИ.",
+  "Model": "Модель",
+  "Bir o'quvchiga oyiga": "На ученика в месяц",
+  "Tarif narxidan ulushi": "Доля от цены тарифа",
+  "Bitta daftar tekshiruvi": "Одна проверка тетради",
+  "(biz ishlatamiz)": "(используем мы)",
+  "≈ 118% — zarar": "≈ 118% — убыток",
+  "Bizning hisob: bitta tekshiruv ≈ 2 700 kirish va 1 200 chiqish tokeni, bitta savol ≈ 3 750 va 500 token; 1 $ = 12 168 so'm (Markaziy bank, 18.12.2026). Narxlar:": "Наш расчёт: одна проверка ≈ 2 700 входных и 1 200 выходных токенов, один вопрос ≈ 3 750 и 500; 1 $ = 12 168 сумов (ЦБ, 18.12.2026). Цены:",
+  "(dekabr 2026). Bepul tariflar ishlatilmaydi: bolalarning daftar rasmlari model o'qitishga ketmasligi kerak.": "(декабрь 2026). Бесплатные тарифы не используем: фото детских тетрадей не должны идти на обучение моделей.",
   "Saytning yangi versiyasi chiqdi.": "Вышла новая версия сайта.",
   "Yangilash": "Обновить",
   "Server holati": "Состояние сервера",
@@ -1183,6 +1202,7 @@ const RU_RULES = [
   [/^(\d\d?:\d\d), namuna$/, (m, t) => `${t}, образец`],
   [/^((?:\d+\. )?)(Ixchamlang|Yeching|Ko'paytiring|Soddalashtiring): (.+)$/, (m, p, v, x) => `${p}${RU_VERB[v]}: ${x}`],
   [/^Javob: (.+)$/, (m, x) => `Ответ: ${x}`],
+  [/^≈ ([\d\s]+) so'm$/, (m, n) => `≈ ${n} сумов`],
   [/^([\d\s]+) so'm$/, (m, n) => `${n} сум`],
   [/^(\d+)-sinf$/, (m, n) => `${n} класс`],
   [/^(\d+)-savol$/, (m, n) => `Вопрос ${n}`],
